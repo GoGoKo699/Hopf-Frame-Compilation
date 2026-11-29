@@ -1305,9 +1305,11 @@ outer/middle representation. The defect is not a unitary invariant
 under arbitrary resynthesis, and increasing it by harmless middle
 padding does not establish a construction. The paid result is not a
 growing native-depth lower bound: a wide outer band can already have
-extensive defect. That remaining regime at square-root count,
-unmatched exterior Cliffords, and noncommuting middle insertions
-still require further arguments. The theorem also does not count
+extensive defect. [Section 10](#terminal-quotient-all-defects) removes
+that remaining defect dependence under the smaller fixed-error threshold
+of [Section 9](#terminal-quotient-exact-return). Unmatched exterior
+Cliffords and noncommuting middle insertions still require further arguments.
+The theorem also does not count
 raw decisions that leave arbitrary garbage or supply an efficient
 native compiler.
 
@@ -1319,3 +1321,678 @@ the entire eight-member affine probe profile with the decoder and
 retains the literal phase carry. The pointwise Clifford gap,
 completion lemma, growing-defect count and actual-band update are
 analytic.
+
+<a id="terminal-quotient-exact-return"></a>
+
+## 9. Complete return becomes exact at a fixed error
+
+Retain the allocation and actual outer-band normal form of Section 8.
+Write $`B=H_sA_\Gamma C`$, so
+$`V=B^\dagger D_pB`$. The middle exponent p is weighted cubic modulo
+eight, including its actual orientations and literal scalar. Put
+
+```math
+ \kappa=\frac{1-1/\sqrt2}{2},\qquad
+ \eta_*=\frac{\kappa}{4\sqrt2}
+       =\frac{\sqrt2-1}{16}.
+```
+
+Suppose the actual completed word satisfies
+
+```math
+ \|VJ-J(U\otimes I_b)\|_{\rm op}\le\eta\lt\eta_*.
+```
+
+Then there is a logical unitary $`U_*`$ such that
+
+```math
+ VJ=J(U_*\otimes I_b),\qquad
+ \|U_*-U\|_{\rm op}\le\eta
+```
+
+exactly. This conclusion is independent of the crossing defect, width
+and number of commuting middle bands. It concerns the initialized
+sector; the rejected clean sector can have different dirty action.
+In particular, its strict threshold holds when the actual initialized
+error is at most $`2^{-L}`$ with $`L\ge6`$,
+since $`\eta_*\gt1/64`$. This observation concerns the actual
+returned-word error, before any additional loss in a frame-to-query reduction.
+It asserts exact return to $`U_*`$, not exact equality to the promised U.
+
+Use the full physical trace normalization
+
+```math
+ \|K\|_{2,\tau}^2=2^{-w}\mathrm{Tr}(K^\dagger K).
+```
+
+The normalized Choi vector $`|K\rangle\!\rangle`$ has this
+Euclidean norm. For a Clifford it is a normalized stabilizer state:
+its computational support is affine and its nonzero amplitudes have
+equal modulus. These are the stabilizer facts of
+[F44, Section V, Theorem 5(ii)](https://arxiv.org/pdf/quant-ph/0304125),
+also used in the [four-layer Choi gap](FOUR_LAYER_SCALAR_GAP.md#a-gap-for-the-choi-vectors).
+In affine coordinates their phases have the form
+
+```math
+ \omega_8^\gamma i^{\ell(t)}(-1)^{q(t)},
+```
+
+where the exponent is weighted quadratic, with even linear and
+four-divisible quadratic coefficients modulo eight. For a Hermitian
+Clifford the common phase is an eighth root. Indeed a nonzero matrix
+entry and its transposed conjugate force the square of the common
+phase to be a fourth root. The operators below are literal Hermitian
+Clifford images, so no freely chosen continuous phase is supplied.
+
+### Two elementary phase facts
+
+A nonzero Boolean polynomial of degree at most d has support density
+at least $`2^{-d}`$ on its binary domain. To prove this, choose a
+variable on which it depends and write $`f=x_jg+h`$. The nonzero
+polynomial g has degree at most $`d-1`$. Wherever g is one, the
+two values of f obtained by varying $`x_j`$ differ. Induction,
+starting with the constant-one polynomial, gives the bound.
+
+For a weighted-cubic exponent
+
+```math
+ \begin{aligned}
+ h(x)&=\gamma+\sum_i a_i x_i+
+       2\sum_{i\lt j}b_{ij}x_ix_j\\
+     &\quad+4\sum_{i\lt j\lt k}c_{ijk}x_ix_jx_k\pmod8,
+ \end{aligned}
+```
+
+its three Boolean digits have degrees at most 1, 2 and 4. One direct
+carry proof works in $`\mathbb F_2[t]/(t^8)`$. Choose nonnegative
+coefficient representatives; coefficients below degree eight depend only
+on the exponent modulo eight. The identity
+$`(1+t)^n=\prod_j(1+t^{2^j})^{n_j}`$ for the binary digits of n
+shows that the coefficient of $`t^{2^j}`$ in
+$`(1+t)^{h(x)}`$ is digit j. A monomial $`x_I`$
+with coefficient a contributes the factor
+
+```math
+ (1+t)^{a x_I}=1+x_I\bigl((1+t)^a-1\bigr).
+```
+
+Its first possible positive t-degree is at least 1, 2 or 4 for
+$`|I|=1,2,3`$, respectively. Thus every term contributing to
+the coefficient of $`t^k`$ has Boolean degree at most k.
+Multilinear reduction cannot increase that degree. This proves the
+digit bounds, including the possible degree-four high-bit carry.
+Affine restriction preserves the weighted-cubic form, as in Section 7.
+
+There is also a stronger average bound for a nonzero weighted-cubic
+phase on an affine domain:
+
+```math
+ \mathbb E_x|1-\omega_8^{h(x)}|^2\ge2\kappa
+ \quad\text{unless }h=0\pmod8\text{ identically}.
+```
+
+If h modulo two is nonzero, it is affine and takes an odd value on
+at least half the domain. Each odd residue has phase energy at least
+$`2-\sqrt2=4\kappa`$. If that parity vanishes, divide by
+two. A nonzero next parity has degree at most two, density at least
+one quarter, and phase energy at least two. If it also vanishes,
+the remaining parity after division by four has degree at most three,
+density at least one eighth, and phase energy four. The last two
+cases give mean energy at least one half.
+
+### A full-space Clifford commutator gap
+
+For any Clifford Q, multiplication by $`D_p^\dagger`$ on the
+right turns $`[D_p,Q]`$ into $`D_pQD_p^\dagger-Q`$.
+On Q's affine Choi support S this multiplies its flat amplitudes by
+$`\omega_8^{p(y)-p(y')}-1`$. The difference exponent is
+weighted cubic after an affine parametrization of S. Consequently
+
+```math
+ \|[D_p,Q]\|_{2,\tau}^2
+ =\mathbb E_{(y,y')\in S}
+       |1-\omega_8^{p(y)-p(y')}|^2
+ \in\{0\}\cup[2\kappa,\infty).
+```
+
+In particular, a nonzero commutator has operator norm at least
+$`\sqrt{2\kappa}`$.
+
+For zero clean inputs, every dirty Hermitian Pauli has a Hermitian
+Clifford image $`Q_D=BDB^\dagger`$, because there is only one
+actual outer T band. The completed-return bound gives
+$`\|[D_p,Q_D]\|_{\rm op}\le2\eta`$. The gap therefore
+forces all these commutators to vanish. In this zero-clean case the
+original, weaker requirement $`\eta\lt\kappa`$ already suffices.
+
+### One clean input returns exactly first
+
+For one clean input, let $`Z_c`$ be its input Z and put
+
+```math
+ Q_c=BZ_cB^\dagger,\qquad
+ \Pi=BJJ^\dagger B^\dagger=\frac{I+Q_c}{2}.
+```
+
+The completed approximation bounds clean leakage by eta. Write V
+in its two terminal clean sectors. Unitarity gives equal norms for
+the two off-diagonal blocks: their squared singular spectra are the
+deficiencies of the occupied square block in its two multiplication
+orders. Hence, on the entire physical space,
+
+```math
+ \|[V,Z_c]\|_{\rm op}\le2\eta,\qquad
+ \|[D_p,Q_c]\|_{\rm op}\le2\eta.
+```
+
+The Hermitian Clifford $`Q_c`$ is covered by the full-space
+gap. Thus $`[D_p,Q_c]=0`$ exactly. This first step alone
+also holds under $`\eta\lt\kappa`$.
+
+### A two-Clifford Choi gap on the occupied sector
+
+The remaining step uses a gap for the sum of two normalized Clifford
+Choi states u and v, with their literal eighth-root common phases.
+Let h be weighted cubic on their ambient binary coordinates and set
+
+```math
+ f=(\omega_8^h-1)\frac{u+v}{2}.
+```
+
+Then
+
+```math
+ f=0\quad\text{or}\quad \|f\|^2\ge\frac{\kappa^2}{16}.
+```
+
+Here are all support cases. Let S and T be the affine supports of u
+and v.
+
+If their dimensions differ, the ratio of nonzero amplitude magnitudes
+is a nontrivial integer power of $`\sqrt2`$. At every point of
+either support the reverse triangle inequality gives, for that
+component,
+
+```math
+ |u+v|\ge(1-1/\sqrt2)|u|=2\kappa|u|,
+```
+
+and likewise with v. If f is nonzero, h is nonzero on at least one
+support. The average phase-energy bound on that support gives
+$`\|f\|^2\ge2\kappa^3\ge\kappa^2/16`$.
+This also covers a mismatch lying only in the larger support outside
+the smaller one.
+
+Now suppose both supports have dimension d. Disjoint supports give
+the stronger bound $`\kappa/2`$ directly. Otherwise let
+$`I=S\cap T`$.
+
+If h is nonzero at a point of $`S\setminus I`$, choose an
+affine Boolean function vanishing on I and equal to one at that
+point. Multiply it by a digit of h nonzero there. The product is a
+nonzero polynomial of degree at most five, is supported outside I,
+and has density at least $`1/32`$ in S. Only u contributes
+there. The phase energy is at least $`4\kappa`$ and the
+squared amplitude of $`(u+v)/2`$ is $`2^{-d}/4`$,
+so $`\|f\|^2\ge\kappa/32\ge\kappa^2/16`$.
+The same argument applies to $`T\setminus I`$.
+
+It remains that h vanishes off I, while f is nonzero at some point
+of I. On I, the equal-amplitude phase ratio $`\rho=v/u`$ has
+a weighted-quadratic exponent
+$`\gamma+2\ell+4q`$ modulo eight. Its non-cancellation
+locus $`\rho\ne-1`$ is a union of supports of Boolean
+polynomials of degree at most two. If gamma is odd, that locus is
+all of I. If gamma is even, divide the exponent by two: its low bit
+is affine and its high bit is quadratic. The ratio differs from
+minus one when the low bit is one or the high bit is zero.
+
+Choose such a non-cancellation witness at a point where f is nonzero,
+and extend it to S by an affine retraction onto I. Multiply it by
+a digit of h nonzero at that point. The latter vanishes outside I,
+so the product remains supported on I. It is a nonzero polynomial
+of degree at most six and therefore has density at least
+$`1/64`$ in S. At every point of its support,
+
+```math
+ |1-\omega_8^h|^2\ge4\kappa,\qquad
+ |u+v|^2\ge4\kappa\,2^{-d}.
+```
+
+Thus $`\|f\|^2\ge4\kappa^2/64=\kappa^2/16`$.
+This argument also covers $`S=T`$.
+
+### All initialized dirty commutators vanish
+
+For a dirty Hermitian Pauli, abbreviate its image by
+$`Q=Q_D`$. It commutes with $`Q_c`$, and both Q and
+$`QQ_c`$ are Hermitian Cliffords. Exact clean return gives
+
+```math
+ [D_p,Q]\Pi D_p^\dagger
+   =D_pQ\Pi D_p^\dagger-Q\Pi,\qquad
+ Q\Pi=\frac{Q+QQ_c}{2}.
+```
+
+Its normalized Choi vector is precisely the preceding f, with u and
+v the normalized Choi vectors of Q and $`QQ_c`$ and
+$`h(y,y')=p(y)-p(y')`$. A nonzero occupied commutator
+therefore has $`\|[D_p,Q]\Pi\|_{2,\tau}\ge\kappa/4`$.
+
+The original completed-return estimate gives the opposite bound
+
+```math
+ \begin{aligned}
+ \|[D_p,Q]\Pi\|_{2,\tau}
+ &\le\sqrt{\frac{\mathrm{rank}\,\Pi}{2^w}}\,
+       \|[D_p,Q]\Pi\|_{\rm op}\\
+ &\le\sqrt2\,\eta\lt\frac{\kappa}{4}.
+ \end{aligned}
+```
+
+Hence $`[D_p,Q_D]\Pi=0`$ for every dirty Pauli. Each
+uses the same completed-return estimate; no error is accumulated
+over a generating path.
+
+Conjugating back, the exactly preserved occupied clean block commutes
+with the full dirty matrix algebra. It is therefore
+$`U_*\otimes I_b`$. Its unitarity follows from exact clean
+return. The original approximation then gives
+$`\|U_*-U\|_{\rm op}\le\eta`$, completing the claim.
+
+<a id="terminal-quotient-all-defects"></a>
+
+## 10. A short whole-profile description at every defect
+
+Keep the grammar, allocation $`w=a+b+c`$, $`c\in\{0,1\}`$, actual axes,
+literal phases, and affine probe family of Section 8. The allowed middle span
+$`M`$ is fixed in advance for an insertion sequence. For every completed word
+with exact initialized return to $`U_*`$, its entire initialized affine
+probe profile has a description of length
+
+```math
+O\bigl(w(a+r+1)+(a+1)^3+r^2\bigr).
+```
+
+By [Section 9](#terminal-quotient-exact-return), the conclusion also holds
+under the complete error bound $`\eta\lt\eta_*=(\sqrt2-1)/16`$.
+It describes the actual initialized operation $`U_*`$, with
+$`\|U_*-U\|_{\rm op}\le\eta`$.
+
+This bound is independent of the original crossing defect and the number or
+actual T-count of commuting middle bands. The decoder may take exponential
+time. The phase record has a fixed pullback update under each actual allowed
+middle band. That record is defined through intermediate words that fail
+return; only the final return licenses its whole-profile interpretation.
+
+### First quotient and a completion with maximal intersection
+
+Apply Section 8's fixed quotient to the original normal form
+$`B_1=H_{s_1}A_1C_1`$. Let $`L_{A,1}`$ be the retained outer-axis span and
+let $`E_1`$ be the original intersection, of dimension $`\delta_1`$. In the
+first canonical coordinates, $`E_1`$ is the span of the defect Z coordinates.
+The first quotient has the form
+
+```math
+R_1y=(y_{\rm def},R_{01}y_{\rm rem}),\qquad
+\mathrm{rank}R_{01}=k_{01}\le2(a+c).
+```
+
+With its fixed section $`L_1`$, replace the middle phase by
+$`p_1'(y)=p_1(L_1R_1y)`$. Section 8 proves equality on every initialized
+column. Thus the replaced completed word still has exactly the same initialized
+action $`J(U_*\otimes I_b)`$.
+
+The quotient replacements below are semantic surrogate operators used for
+initialized-column equalities and the description argument. No new paid native
+implementation or resource count is assigned to them. The weighted-cubic
+phase algebra used in Section 8 applies to these surrogates directly.
+
+Define the fixed isotropic allowed span
+
+```math
+M_1'=H_{s_1}\{Z^{R_1^{\mathsf T}t}:t\in\mathbb F_2^{\delta_1+k_{01}}\}H_{s_1}.
+```
+
+The replaced middle belongs to this span. A weighted cubic can be
+written as a finite sum of signed parity phases: use
+$`2xy=x+y-(x\oplus y)`$ and the corresponding three-variable
+identity for $`4xyz`$. Thus it lies in the same algebraic middle
+class, with no resource bound asserted for such a replacement. The identity
+defect rows are exactly the commuting outer directions $`E_1`$. Only the $`k_{01}`$
+remaining rows can pair nontrivially with $`L_{A,1}`$, and
+
+```math
+h:=\mathrm{rank}\bigl(\omega|_{L_{A,1}\times M_1'}\bigr)
+\le k_{01}\le2(a+c).
+```
+
+This is a pairing-rank assertion. It does **not** assert that the intrinsic
+parameter $`\dim L_{A,1}-\dim(L_{A,1}\cap M_1')`$ is small when $`M_1'`$
+is nonmaximal.
+
+To obtain the needed normal form, put
+$`K_A=L_{A,1}\cap(M_1')^\perp`$. The sum $`M_1'+K_A`$ is isotropic.
+Choose a Lagrangian completion $`L_{F,2}`$ containing that sum. Then
+
+```math
+L_{A,1}\cap L_{F,2}=K_A.
+```
+
+Indeed the inclusion from right to left is by construction; the reverse follows
+because every vector of $`L_{F,2}`$ commutes with $`M_1'`$. Thus crossing
+against this completion has rank exactly $`h`$. This deliberately maximizes
+the completion intersection, rather than minimizing it as in Section 8's
+intrinsic-defect presentation.
+
+Cancel each individual actual outer factor that commutes with $`M_1'`$.
+Such an axis lies in $`K_A\subseteq L_{F,2}`$, hence it also commutes with
+the entire padded allowed span $`L_{F,2}`$. Cancellation therefore remains
+valid for every phase in that fixed span. Removing these radical axes does not
+change the image of the pairing map or its rank $`h`$.
+
+Use the actual-axis normal-form argument on the remaining independent outer
+axes, now against $`L_{F,2}`$. Write their number as $`q_2=h+\Delta`$.
+After absorbing the coordinate change into $`C_2`$, their actual word is
+
+```math
+A_2=\prod_{i=1}^hT(Z_i)^{\epsilon_i}
+\prod_{j=1}^{\Delta}
+T\!\left(Z_{h+j}\prod_{i=1}^hZ_i^{\Gamma_{ji}}\right)^{\epsilon_{h+j}}.
+```
+
+The original rotations and their actual inverses are preserved. The completion
+defect $`\Delta`$ may be large, but $`h\le2(a+c)`$, so even the uncompressed
+matrix $`\Gamma`$ has only $`O(w(a+c))`$ bits.
+
+Every choice in this paragraph depends only on the original outer word,
+allocation, and fixed allowed middle span. The first quotient, $`M_1'`$, the
+completion, cancellations, and actual-axis normal form are all independent of
+the current phase polynomial.
+
+### A second fixed quotient
+
+Use the padded fixed allowed middle $`L_{F,2}`$, which is Lagrangian, in
+Section 8 again. Its normal form is
+
+```math
+V_2=C_2^\dagger A_2^\dagger H_hD_{p_2}H_hA_2C_2.
+```
+
+The second quotient has
+
+```math
+R_2y=(z,R_{02}y_{\rm rem}),\qquad
+z\in\mathbb F_2^\Delta,\qquad k_{02}:=\mathrm{rank}R_{02}\le2(a+c).
+```
+
+Replace $`p_2`$ by $`p_2'(y)=\bar p_2(z,R_{02}y_{\rm rem})`$ using the
+fixed second section. This again leaves every initialized column unchanged.
+Write the resulting completed word as $`V_3`$. It has
+$`V_3J=J(U_*\otimes I_b)`$ exactly.
+
+The defect Paulis $`Z_{\rm def}^v`$, $`v\in\mathbb F_2^\Delta`$, commute
+with $`A_2`$, $`H_h`$, and the middle. Their original-input images
+
+```math
+E(v)=C_2^\dagger Z_{\rm def}^vC_2
+```
+
+therefore commute with the whole completed word.
+
+### A conserved dirty eigenspace leaves a small defect slice
+
+Let $`K\le\mathbb F_2^\Delta`$ be the kernel of the map taking $`E(v)`$
+to its logical and clean Pauli labels. Equivalently, keep the defect Paulis
+commuting with all $`2(a+c)`$ logical and clean Pauli generators. Then
+
+```math
+d:=\dim K\ge\Delta-2(a+c),\qquad
+\ell:=\Delta-d\le2(a+c).
+```
+
+For every $`v\in K`$, $`E(v)`$ is a signed Pauli acting only on the dirty
+register. This map is injective on binary labels: a nonzero canonical Z label
+cannot become a scalar under Clifford conjugation. The literal operators form
+an abelian group without $`-I`$, since they are conjugates of the standard
+Z group. Their common +1 dirty eigenspace is therefore nonempty and has
+dimension $`2^{b-d}`$.
+
+This is a mathematical restriction used to describe an exactly returned
+logical operation. It is not a supplied clean resource, an implementation
+step, a reset, or a postselection claim.
+
+In the canonical coordinates its sector is simply
+
+```math
+z\in K^\perp.
+```
+
+Choose a fixed full-column-rank generator matrix
+$`L_z\in\mathbb F_2^{\Delta\times\ell}`$ for $`K^\perp`$, and write
+$`z=L_zt`$. This costs $`O(w(a+c))`$ bits. No full
+$`\Delta\times\Delta`$ change-of-basis matrix is recorded. Let $`\iota`$
+be the computational isometry substituting this linear section while leaving
+the nondefect coordinates fixed.
+
+Every logical Pauli image, the clean Pauli image, the retained outer word and
+the surrogate middle preserve the sector. For a preserving Pauli its defect X mask belongs to
+$`\mathrm{im}L_z`$. A fixed Gaussian-elimination left inverse recovers
+the corresponding t translation; its defect Z mask restricts by
+$`z_{\rm mask}\mapsto L_z^{\mathsf T}z_{\rm mask}`$. Thus its restricted
+matrix is a Pauli with an explicitly determined literal phase.
+
+Under this restriction the outer word becomes a diagonal weighted cubic
+$`A_s=D_\alpha`$ depending on only the h pivot bits and the $`\ell`$ free
+defect bits. Each actual outer T parity has been restricted before its
+coefficients are combined modulo eight. Therefore
+
+```math
+\alpha\text{ has }h+\ell\le4(a+c)\text{ variables}.
+```
+
+The twice-quotiented middle restricts to
+
+```math
+\beta_s(t,v)=\bar p_2(L_zt,v),\qquad v=R_{02}y_{\rm rem},
+```
+
+with $`\ell+k_{02}\le4(a+c)`$ variables. Both phase polynomials retain
+their literal constants and have dense weighted-cubic descriptions of length
+$`O((a+1)^3)`$. Dense storage here is a description of the restricted
+operator; it does not replace the original native word or claim a cheap
+physical synthesis of the coefficients.
+
+The restricted central word is explicitly
+
+```math
+W_s=D_\alpha^\dagger H_hD_{\beta_s(t,R_{02}y_{\rm rem})}H_hD_\alpha.
+```
+
+### Factor the original dirty trace before selecting the slice
+
+Use unsigned XZ monomials to avoid concealing phases during tensor
+factorization. Write
+
+```math
+\begin{aligned}
+P_z&=i^{\phi(z)}P_a(z)\otimes P_b(z),\\
+S&=i^{\phi_S}S_a\otimes S_b\otimes S_c.
+\end{aligned}
+```
+
+If the clean X mask of $`S_c`$ is nonzero, every initialized coefficient is
+zero. Otherwise the clean expectation is one. Exact return gives
+
+```math
+\begin{aligned}
+\beta(z)&=i^{\phi(z)+\phi_S}
+\tau_b(P_b(z)S_b)\,\alpha_L(z),\\
+\alpha_L(z)&=\tau_a\bigl(P_a(z)U_*^\dagger S_aU_*\bigr).
+\end{aligned}
+```
+
+The dirty trace is zero unless both binary Pauli labels match. When they
+match, it is the directly computable XZ multiplication sign
+$`(-1)^{z_b(z)\cdot x_{S,b}}`$. This matching condition concerns the
+original dirty labels and costs $`O(w(r+1))`$ bits to record. Arbitrary
+dirty probes are therefore handled before selecting the mathematical sector.
+
+The surviving logical coefficient can be evaluated on any nonempty dirty
+eigenspace because the actual returned operation is $`U_*\otimes I_b`$.
+Record the affine Pauli images
+$`C_2(P_a(z)\otimes I)C_2^\dagger`$, the fixed image
+$`C_2(S_a\otimes I)C_2^\dagger`$, and $`C_2Z_cC_2^\dagger`$ when c=1.
+Restrict them through $`\iota`$ to $`\mathcal P_s(z)`$,
+$`\mathcal S_s`$, and the clean image defining $`\Pi_s`$.
+For c=0 set $`\Pi_s=I`$. The decoder evaluates
+
+```math
+\alpha_L(z)=
+\frac{\mathrm{Tr}\bigl(
+\Pi_s\mathcal P_s(z)W_s^\dagger\mathcal S_sW_s\bigr)}
+{\mathrm{Tr}\Pi_s}.
+```
+
+The denominator normalizes the logical register and all remaining dirty
+coordinates. No remaining dirty-Pauli basis or full Clifford tableau is
+needed. The selected group is purely dirty, has rank d, and has a nonzero joint
++1 space. Its restriction is independent of the c clean constraints. Hence
+
+```math
+\mathrm{Tr}\Pi_s=2^{w-d-c}=2^{a+b-d}\gt0.
+```
+
+Record the original literal input phase digits separately from the Clifford
+cocycle of the logical Pauli images, then perform their modulo-four additions
+in the decoder. No claim is made that the combined high phase bit remains
+quadratic; the existing carry counterexample still applies. The separate
+phase records cost $`O(r^2)`$.
+
+### Description length and the fixed actual-band update
+
+The record comprises the original matching data and phases, the needed
+logical/output/clean Pauli images, the small-rank embeddings $`L_z`$ and
+$`R_{02}`$, dimensions and orientations as needed, and the two dense cubic
+phase records. Its length is
+
+```math
+O\bigl(w(a+r+1)+(a+1)^3+r^2\bigr).
+```
+
+All coordinate, quotient, completion, and eigensector choices are fixed by the
+original outer word, input allocation, and original allowed middle span.
+They do not depend on the current middle polynomial. Composition of the two
+quotient sections, the fixed commuting-coordinate map, and the defect section
+is a fixed affine pullback. An actual added band with signed parity phase e
+updates only the middle cubic record by the pullback of e, with constants and
+orientations retained. A band in the original fixed allowed span always maps
+into the fixed padded second span. Intermediate words need not return; the
+decoder's equality is asserted only for a completed word with return.
+
+For a fully explicit input convention, give actual band phases in the fixed
+original commuting coordinates, as in Section 8, and record the composed
+affine section rather than a second large basis tableau. If the original
+commuting coordinate dimension is $`m\le w`$, it has the form
+
+```math
+\begin{gathered}
+\lambda_0+\Lambda(t,v),\qquad
+\Lambda\in\mathbb F_2^{m\times(\ell+k_{02})},\\
+\ell+k_{02}\le4(a+c).
+\end{gathered}
+```
+
+The section maps the small variables into the original commuting coordinates;
+the phase pullback goes in the opposite direction. The explicit update is
+
+```math
+\beta_s(t,v)\longmapsto\beta_s(t,v)
+ +e\bigl(\lambda_0+\Lambda(t,v)\bigr)\pmod8.
+```
+
+More explicitly, let $`\theta`$ be the fixed affine map taking second
+diagonal coordinates to the first quotient's commuting eigenbits. With
+$`L_2`$ the second quotient section, the retained phase is
+
+```math
+ \beta_s(t,v)=p_1\!\left(L_1\theta\!\left(L_2(L_zt,v)\right)\right).
+```
+
+The composition inside $`p_1`$ is the displayed affine section. If phases
+are supplied in the original full diagonal basis, take $`m=w`$.
+The affine shift retains the signs introduced by the fixed Clifford changes
+of commuting generators. This matrix and constant cost $`O(w(a+1))`$ bits,
+already included above. Intermediate large coordinate maps are composed before
+encoding; they are not separately stored.
+
+At $`N=2^r`$, $`w=O(\sqrt N)`$, and $`a=O(\log N)`$, the length is
+$`o(N)`$. Thus this full matched-outer/commuting-middle family has only
+$`2^{o(N)}`$ initialized profiles, at all crossing defects and even without
+a cap on the middle T count. It cannot realize the robust signs of typical
+prescribed N-entry tables. This closes the extensive-defect escape within
+the stated grammar. It does not extend the update to noncommuting insertions,
+remove the matching exterior restriction, or prove a growing unrestricted
+native-depth bound.
+
+### Large actual axis records can remain invisible to every initialized probe
+
+Complete return does not force the raw axis matrix to be short. For
+$`m\ge1`$, take m pivot wires x, m defect wires z and one clean wire c,
+with optional logical spectators. Let every row of
+$`\Gamma\in\mathbb F_2^{m\times m}`$ be nonzero and use the actual axes
+
+```math
+ Z_{x_i},\qquad Z_{z_j}\prod_i Z_{x_i}^{\Gamma_{ji}}.
+```
+
+They are one native band: conjugating the single-wire T band by the
+CNOT network from x to z gives exactly these independent axes. Set
+$`C=I`$ and
+
+```math
+ \begin{gathered}
+ p(x,z,c)=4c\sum_{i=1}^m x_i z_i\pmod8,\\
+ F=H_xD_pH_x,\qquad V=A_\Gamma^\dagger F A_\Gamma.
+ \end{gathered}
+```
+
+All outer factors and $`H_x`$ preserve c. On clean zero, $`D_p=I`$,
+so $`VJ=J`$ for every Gamma. The middle axes span
+$`M=\langle X_{x_i},Z_{z_i},Z_c\rangle`$. Every actual outer axis
+crosses M, and $`s=\delta=m`$. Thus
+$`(2^m-1)^m=2^{\Theta(m^2)}`$ different raw matrices give the same
+initialized operation and every profile.
+
+On the active 2m+1 wires, the middle has no nonzero translation period. A translation
+$`(\alpha,\beta,\gamma)`$ with $`\gamma=1`$ fails already on c=0.
+For $`\gamma=0`$ its phase difference is
+
+```math
+ 4c\bigl(\alpha\cdot z+\beta\cdot x+\alpha\cdot\beta\bigr)\pmod8,
+```
+
+which vanishes identically only when $`\alpha=\beta=0`$. The Pauli
+centralizer of $`D_p`$ on those wires is exactly the diagonal Lagrangian.
+Optional spectator wires add their full Pauli space to the centralizer.
+In either allocation, a representation in a commuting span of dimension
+less than 2m+1 would make that span's symplectic orthogonal too large
+to fit in this centralizer. The extensive defect is therefore not harmless
+middle-span padding.
+
+The seven-parity emission of each CCZ gives $`T_F=7m`$,
+total $`T=11m`$, width $`2m+1`$ before logical spectators, and
+$`G=4|\Gamma|+O(m)`$. These are actual gate costs; no small physical
+synthesis is inferred from the constant initialized profile. The control
+explains why the theorem compresses the joint returned profile rather than
+trying to bound raw outer-axis information.
+
+The [exact fixtures](../../tests/test_native_layer_count_distribution.py)
+check phase-digit carries, coherent cancellation on an occupied sector,
+and the original dirty-trace filter before a conserved slice, retaining
+actual native inverses and a fixed-section band update. The uniform
+two-Clifford gap, two quotient reductions, all-size control and profile
+count are analytic. This closes the extensive-defect regime within the
+matched-outer commuting grammar. An unmatched exterior Clifford or a
+noncommuting actual insertion with its suffix requires a further argument;
+the general native-depth frontier is unchanged.
