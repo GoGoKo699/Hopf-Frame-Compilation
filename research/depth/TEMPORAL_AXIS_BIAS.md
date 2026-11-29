@@ -1537,8 +1537,8 @@ squared amplitude of $`(u+v)/2`$ is $`2^{-d}/4`$,
 so $`\|f\|^2\ge\kappa/32\ge\kappa^2/16`$.
 The same argument applies to $`T\setminus I`$.
 
-It remains that h vanishes off I, while f is nonzero at some point
-of I. On I, the equal-amplitude phase ratio $`\rho=v/u`$ has
+It remains that h vanishes on both supports outside I, while f is nonzero
+at some point of I. On I, the equal-amplitude phase ratio $`\rho=v/u`$ has
 a weighted-quadratic exponent
 $`\gamma+2\ell+4q`$ modulo eight. Its non-cancellation
 locus $`\rho\ne-1`$ is a union of supports of Boolean
@@ -1892,7 +1892,7 @@ decoder's equality is asserted only for a completed word with return.
 
 For a fully explicit input convention, give actual band phases in the fixed
 original commuting coordinates, as in Section 8, and record the composed
-affine section rather than a second large basis tableau. If the original
+affine map rather than a second large basis tableau. If the original
 commuting coordinate dimension is $`m\le w`$, it has the form
 
 ```math
@@ -1903,8 +1903,9 @@ commuting coordinate dimension is $`m\le w`$, it has the form
 \end{gathered}
 ```
 
-The section maps the small variables into the original commuting coordinates;
-the phase pullback goes in the opposite direction. The explicit update is
+The map sends the small variables into the original commuting coordinates;
+the phase pullback goes in the opposite direction. This composite map need not
+be injective; it supplies the arguments of the actual band phase. The explicit update is
 
 ```math
 \beta_s(t,v)\longmapsto\beta_s(t,v)
@@ -1919,7 +1920,7 @@ $`L_2`$ the second quotient section, the retained phase is
  \beta_s(t,v)=p_1\!\left(L_1\theta\!\left(L_2(L_zt,v)\right)\right).
 ```
 
-The composition inside $`p_1`$ is the displayed affine section. If phases
+The composition inside $`p_1`$ is the displayed affine map. If phases
 are supplied in the original full diagonal basis, take $`m=w`$.
 The affine shift retains the signs introduced by the fixed Clifford changes
 of commuting generators. This matrix and constant cost $`O(w(a+1))`$ bits,
