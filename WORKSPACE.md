@@ -13,13 +13,12 @@ This checkpoint owns the current question and next action. Use the proof homes f
 
 ## Current checkpoint
 
-The verified starting point is [revision #294](https://github.com/GoGoKo699/Hopf-Frame-Compilation/pull/294) at [832a47c](https://github.com/GoGoKo699/Hopf-Frame-Compilation/commit/832a47c20d43739eb475d2b1c4cfb529dbc2bb89).
-The [two-level test](research/depth/TEMPORAL_AXIS_BIAS.md#two-level-terminal-recurrence) covers arbitrary words by a paid observable echo,
-but stops direct iteration of the Clifford-gap and conserved-Pauli-slice proof.
-Exact return does not preserve those premises; a new surrogate must respect the actual transformed code.
-The all-defect short-profile result remains intact, and the general depth frontier is unchanged.
-The screened three-stage source remains stopped; a constructive advance needs
-a changed complete work response or a proved different recovery at its actual cost.
+The verified starting point is [revision #295](https://github.com/GoGoKo699/Hopf-Frame-Compilation/pull/295) at [3303cb7](https://github.com/GoGoKo699/Hopf-Frame-Compilation/commit/3303cb761003e76df3cbbbeb9a62e2c8ddac72d2).
+The [two-level test](research/depth/TEMPORAL_AXIS_BIAS.md#two-level-terminal-recurrence) covers arbitrary words by a paid observable echo and stops the inherited gap/slice iteration.
+The all-defect short-profile result and general depth frontier are unchanged.
+No new mechanism is selected. The next pass must identify an operator or counting construction and its scaling gain.
+Construction remains primary; joint-record compatibility is only an iterative reopening condition.
+The screened three-stage source stays stopped; direct terminal profile counting remains admissible.
 
 <a id="current-depth-frontier"></a>
 
@@ -43,7 +42,7 @@ $`G=O_L(N)`$ and the complete return contract. Optimal depth remains the destina
 a growing lower bound is an independent way to narrow that gap.
 The precision and larger-clean results retain their separate parameter regimes.
 
-### 1. Main construction: a uniform decision at its recovered cost
+### 1. Main construction: select a mechanism at its recovered cost
 
 The [one-clean decision interface](research/depth/PRESCRIBED_SCALAR_TABLES.md#one-clean-decision-source)
 allows raw garbage, nonflat accepted spectra and nonzero marked acceptance.
@@ -75,10 +74,11 @@ $`2^{\Omega(2^p)}`$ emitted visits, outside the
 [shared-layer discovery budget](research/depth/POLYNOMIAL_OVERHEAD_INDICATOR_FUSION.md#fixed-singly-exponential-source-overhead).
 Stop retuning those signal walls, including native-angle variants.
 
-**Next constructive obligation:** change the complete work interaction and
-first prove separation on the full and single-hole sectors, then every required
-bank and arbitrary work input. Retaining the fixed stages instead requires a
-specified nonmonotone spectral or raw-source recovery with complete separation
+**Mechanism-selection gate:** specify a changed complete work operator and
+first test its full-bank and single-hole sectors. Passing a mean test does not
+establish uniform coherent sign on every bank and arbitrary work.
+Retaining the fixed stages requires a specified nonmonotone spectral or
+raw-source recovery with complete separation
 and paid costs. Equal means do not exclude those mechanisms; no such recovery
 has been established. An added stage needs an analytic improvement recurrence
 before finite search. For exactly inactive rows, the [transported error budget](research/depth/COHERENT_COUNTER_SOURCE.md#shared-row-operator-budget)
@@ -128,16 +128,16 @@ even with unrestricted middle T-count. Large raw axis matrices can give identica
 The allowed-band update pulls back phases in fixed commuting coordinates without
 intermediate return; it is not an update for an arbitrary new native band.
 
-**Next unpaid operation: a surrogate compatible with the transformed code.** The
-[nested observable echo](research/depth/TEMPORAL_AXIS_BIAS.md#two-level-terminal-recurrence) already covers arbitrary Clifford boundaries,
-with doubled T-count/depth and error at most twice the original error. Its exact coherent path
-update closes, but the available record bounds reach O(N) at square-root count and width.
-At the second level, transported Pauli images can leave every finite hierarchy level and
-all nonidentity physical dirty Pauli symmetries can disappear despite exact terminal return.
-Do not iterate the old gap or slice premises. Specify a joint observable and transformed-code
-record, and prove that its surrogate equality survives the actual noncommuting update and suffix.
-It must pass the returned controls without inner-word return, then keep information o(N)
-with a quantitative error budget over increasing depth. Same-code equality alone is insufficient.
+**Lower-bound scout: a quantitative restriction on completed profiles.** The
+[nested observable echo](research/depth/TEMPORAL_AXIS_BIAS.md#two-level-terminal-recurrence) covers arbitrary Clifford boundaries with doubled T-count,
+depth and error bounds. Its exact update closes, but the available record bounds reach O(N)
+at square-root count and width. The old gap and physical-slice iteration remains paused;
+a joint record is a reopening condition, with no compression mechanism yet.
+An iterative surrogate must respect the actual transformed code, update and suffix,
+without inner-word return. A direct final-profile cover may depend on the completed
+word and suffix without an append rule. Either approach needs an explicit
+depth-dependent bound giving o(N) profile bits at fixed error and a source of that saving.
+Check its valid range against the returned controls and the known upper compiler at admitted resource constants.
 
 Keep [large-rank exact cancellation](research/depth/ROBUST_DECISION_BIAS.md#exact-cancellation-at-large-crossing-rank)
 and [constant-depth Gauss basis bias](research/depth/GAUSS_SUM_QUERY_ENCODING.md#constant-depth-raw-decisions)
@@ -147,8 +147,8 @@ no growing depth bound at fixed L and square-root T-count.
 
 ### Work cycle and decision points
 
-1. Write one candidate's full operator, register allocation and proposed scaling mechanism. Check its reopening condition in the route register.
-2. Derive an all-size identity or resource/error recurrence. For a recursive proposal, inspect two symbolic levels before assuming it iterates. Use small exact fixtures to test specific identities or counterexamples.
+1. Before extending a route, specify one candidate's full operator or record, allocation, valid parameter range and source of scaling gain. Check its reopening condition in the route register.
+2. Derive an all-size operator or covering estimate and its paid resource/error bounds. For a recursive proposal, inspect two symbolic levels before assuming it iterates. Use small exact fixtures to test specific identities or counterexamples.
 3. Audit the complete native costs, actual inverse and arbitrary dirty/reference action. A successful component must pass the existing full-frame transfer at its actual requested tolerance.
 4. Choose explicitly: continue a qualifying mechanism, revise a concrete failed premise, or retire the candidate. Keep the joint construction and lower-bound investigations independent of the phase outcome.
 5. Integrate only established results and decision-relevant failures in their existing homes, run the required checks, and replace this checkpoint with the next unpaid operation.

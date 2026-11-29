@@ -2013,9 +2013,10 @@ can lose every nonidentity conserved pure-dirty Pauli.
 These are failures of the proposed invariant, not of terminal-conditioned
 compression in general. In particular, the centralizer controls implement identity
 on the initialized code and have trivial initialized profiles. Pause direct
-iteration of the Clifford-gap and conserved-Pauli-slice proof. A different
-record must use the actual terminal code and preserve its relation to the
-observable under the proposed update.
+iteration of the Clifford-gap and conserved-Pauli-slice proof. An iterative
+surrogate must preserve its relation to the actual transformed code under the
+proposed update. A direct completed-word profile cover need not provide an
+intermediate substitution rule.
 
 ### Every returned logical probe has a nested observable echo
 
@@ -2297,12 +2298,17 @@ Section 9 threshold for the doubled-error echo.
 available. A qualifying description-length recurrence is not. The inherited
 Clifford-gap premise and the physical conserved-Pauli premise do not survive
 the second level, and same-code replacement alone cannot repair them. Stop
-direct iteration of those premises. The next admissible lower-bound attempt
-must specify a joint observable and transformed-code record, explain why its
-terminal surrogate survives the actual noncommuting update, and bound both
-its length and its error over an increasing-depth range. It must pass the
-controls above without requiring return of inner words. No growing general
-depth bound, nor impossibility of a different compression, follows here.
+direct iteration of those premises. Reopening this iterative branch requires
+a specified record and an identified source of sublinear information savings.
+Any terminal surrogate used by its update must respect the actual transformed
+code and suffix, with length and error bounds on a stated depth range and no
+return promise for inner words. A direct terminal whole-profile covering
+argument may instead depend on the actual completed word and suffix without
+an appendable record. Either proposal must remain consistent with the known
+general upper construction wherever its resource constants and depth range
+include that construction. A compatible joint observable/code record is a
+reopening condition, not an established compression mechanism. No growing
+general depth bound, nor impossibility of a different compression, follows here.
 
 The [bounded exact fixtures](../../tests/test_native_layer_count_distribution.py)
 check the signed one-wire identity, the one- and two-dirty-wire returned blocks
