@@ -610,6 +610,183 @@ class NativeLayerCountDistributionTests(unittest.TestCase):
         # adding them creates the cubic high bit abc.
         self.assertEqual(sum(high_bits) % 2, 1)
 
+    def test_two_band_signed_involution_identity(self):
+        root_half = Q2(0, Fraction(1, 2))
+        x = [[CZ, CO], [CO, CZ]]
+        y = [[CZ, -CI], [CI, CZ]]
+        z = [[CO, CZ], [CZ, -CO]]
+        q1 = scale(add(y, z), root_half)
+        q2 = add(scale(z, root_half), scale(add(x, y), Fraction(1, 2)))
+        x_band = [('H', 0), ('T', 0), ('H', 0)]
+        z_band = [('T', 0)]
+        z_word = [('S', 0), ('S', 0)]
+        self.assertEqual(native_columns(1, x_band + z_word + _adjoint(x_band)), q1)
+        self.assertEqual(native_columns(
+            1, z_band + x_band + z_word + _adjoint(x_band) + _adjoint(z_band)), q2)
+        for axis, expected in ((x, scale(x, -1)), (y, z), (z, y)):
+            self.assertEqual(multiply(multiply(q1, axis), q1), expected)
+
+        # This exact eight-member identity supplies the induction step in
+        # the analytic hierarchy obstruction; it is not a finite search
+        # over hierarchy levels or a test of general profile compression.
+        for alpha, beta, gamma in product((-1, 1), repeat=3):
+            with self.subTest(signs=(alpha, beta, gamma)):
+                q = add(scale(z, alpha * root_half),
+                        scale(add(scale(x, beta), scale(y, gamma)), Fraction(1, 2)))
+                image = add(scale(z, alpha * beta * root_half),
+                            scale(add(scale(x, -1), scale(y, beta * gamma)),
+                                  Fraction(1, 2)))
+                self.assertEqual(multiply(q, q), eye(2))
+                self.assertEqual(multiply(multiply(q, x), q), image)
+                for axis in (eye(2), x, y, z):
+                    for orientation in (-1, 1):
+                        self.assertNotEqual(q, scale(axis, orientation))
+
+    def test_two_level_returned_controlled_parity_centralizers(self):
+        root_half = Q2(0, Fraction(1, 2))
+        x = [[CZ, CO], [CO, CZ]]
+        y = [[CZ, -CI], [CI, CZ]]
+        z = [[CO, CZ], [CZ, -CO]]
+        q1 = scale(add(y, z), root_half)
+        q2 = add(scale(z, root_half), scale(add(x, y), Fraction(1, 2)))
+
+        def tensor(left, right):
+            return [[a * b for a in row_a for b in row_b]
+                    for row_a in left for row_b in right]
+
+        def pauli(width, px, pz):
+            result = [[CZ for _ in range(1 << width)] for _ in range(1 << width)]
+            for column in range(1 << width):
+                result[column ^ px][column] = CO * (-1) ** (column & pz).bit_count()
+            return result
+
+        for dirty in (1, 2):
+            with self.subTest(dirty=dirty):
+                width, clean = dirty + 1, dirty
+                size, dim = 1 << width, 1 << dirty
+                x_band = ([('H', i) for i in range(dirty)]
+                          + [('T', i) for i in range(dirty)]
+                          + [('H', i) for i in range(dirty)])
+                z_band = [('T', i) for i in range(dirty)]
+                middle = [gate for i in range(dirty)
+                          for gate in [('H', i), ('CX', clean, i), ('H', i)]]
+                first_word = x_band + middle + _adjoint(x_band)
+                second_word = z_band + first_word + _adjoint(z_band)
+                first = native_columns(width, first_word)
+                second = native_columns(width, second_word)
+                for matrix, one_wire in ((first, q1), (second, q2)):
+                    block = [[CO]]
+                    for _ in range(dirty):
+                        block = tensor(block, one_wire)
+                    expected = [[CZ for _ in range(size)] for _ in range(size)]
+                    for row in range(dim):
+                        expected[row][row] = CO
+                        for column in range(dim):
+                            expected[dim + row][dim + column] = block[row][column]
+                    # Every physical column is exact. In particular the
+                    # clean-zero block returns arbitrary dirty/reference
+                    # inputs, while the rejected clean block is nontrivial.
+                    self.assertEqual(matrix, expected)
+
+                dirty_centralizers = []
+                for matrix in (first, second):
+                    centralizer = []
+                    for px, pz in product(range(dim), repeat=2):
+                        p = pauli(width, px, pz)
+                        if multiply(matrix, p) == multiply(p, matrix):
+                            centralizer.append((px, pz))
+                    dirty_centralizers.append(centralizer)
+                self.assertEqual(dirty_centralizers[0],
+                                 [(px, 0) for px in range(dim) if px.bit_count() % 2 == 0])
+                self.assertEqual(dirty_centralizers[1], [(0, 0)])
+                physical_centralizer = []
+                for px, pz in product(range(size), repeat=2):
+                    p = pauli(width, px, pz)
+                    if multiply(second, p) == multiply(p, second):
+                        physical_centralizer.append((px, pz))
+                self.assertEqual(physical_centralizer, [(0, 0), (0, 1 << clean)])
+                for word, t_count in ((first_word, 2 * dirty),
+                                      (second_word, 4 * dirty)):
+                    self.assertEqual(sum(g[0] in ('T', 'TDG') for g in word), t_count)
+                    self.assertEqual(sum(g[0] not in ('T', 'TDG') for g in word),
+                                     7 * dirty)
+                self.assertEqual(native_columns(width, second_word + _adjoint(second_word)),
+                                 eye(size))
+
+    def test_returned_control_has_logical_observable_echo(self):
+        # Two arbitrary dirty wires, one clean control, one logical target.
+        # Literal parity/Toffoli/uncompute makes this a compiler observable
+        # W^dagger Z_logical W, including its paid native inverse.
+        dirty, clean, logical, width = 2, 2, 3, 4
+        size = 1 << width
+        x_band = ([('H', i) for i in range(dirty)]
+                  + [('T', i) for i in range(dirty)]
+                  + [('H', i) for i in range(dirty)])
+        z_band = [('T', i) for i in range(dirty)]
+        parity = [('CX', i, 0) for i in range(1, dirty)]
+        toffoli = [('H', logical), ('CX', 0, logical), ('TDG', logical),
+                   ('CX', clean, logical), ('T', logical), ('CX', 0, logical),
+                   ('TDG', logical), ('CX', clean, logical), ('T', 0),
+                   ('T', logical), ('H', logical), ('CX', clean, 0),
+                   ('T', clean), ('TDG', 0), ('CX', clean, 0)]
+        controlled_parity = parity + toffoli + _adjoint(parity)
+        expected = [[CZ for _ in range(size)] for _ in range(size)]
+        for column in range(size):
+            flip = ((column >> clean) & 1) * ((column & 3).bit_count() % 2)
+            expected[column ^ (flip << logical)][column] = CO
+        self.assertEqual(native_columns(width, controlled_parity), expected)
+        compiler = (z_band + x_band + controlled_parity
+                    + _adjoint(x_band) + _adjoint(z_band))
+        code_indices = [column for column in range(size) if not column & (1 << clean)]
+        self.assertEqual(native_columns(width, compiler, columns=code_indices),
+                         native_columns(width, [], columns=code_indices))
+        logical_z = [('S', logical), ('S', logical)]
+        observable = compiler + logical_z + _adjoint(compiler)
+        middle = [gate for i in range(dirty)
+                  for gate in [('H', i), ('CX', clean, i), ('H', i)]]
+        direct = (z_band + x_band + middle + _adjoint(x_band)
+                  + _adjoint(z_band) + logical_z)
+        self.assertEqual(native_columns(width, observable), native_columns(width, direct))
+        for word, t_count, clifford_count in (
+                (compiler, 4 * dirty + 7, 6 * dirty + 6),
+                (observable, 8 * dirty + 14, 12 * dirty + 14)):
+            self.assertTrue(all(g[0] in ('H', 'S', 'CX', 'T', 'TDG') for g in word))
+            self.assertEqual(sum(g[0] in ('T', 'TDG') for g in word), t_count)
+            self.assertEqual(sum(g[0] in ('H', 'S', 'CX') for g in word), clifford_count)
+
+    def test_initialized_surrogate_equality_is_not_clifford_congruence(self):
+        # Dirty 0 is arbitrary, logical 1, clean 2. Both compilers return
+        # all work before and after the same Clifford update. Their actual
+        # Pauli echoes agree only on the original initialized code.
+        width, logical, clean = 3, 1, 2
+        code_indices = range(4)
+        clean_x = [('H', clean), ('S', clean), ('S', clean), ('H', clean)]
+        logical_x = [('H', logical), ('S', logical), ('S', logical), ('H', logical)]
+        logical_z = [('S', logical), ('S', logical)]
+        identity_code = native_columns(width, [], columns=code_indices)
+        logical_z_code = native_columns(width, logical_z, columns=code_indices)
+        for compiler, updated_logical, sign in (
+                ([], [], 1), ([('CX', clean, logical)], logical_x, -1)):
+            with self.subTest(compiler=compiler):
+                self.assertEqual(native_columns(width, compiler, columns=code_indices),
+                                 identity_code)
+                echo = compiler + logical_z + _adjoint(compiler)
+                expected_echo = logical_z + ([('S', clean), ('S', clean)] if compiler else [])
+                self.assertEqual(native_columns(width, echo), native_columns(width, expected_echo))
+                self.assertEqual(native_columns(width, echo, columns=code_indices), logical_z_code)
+
+                # X is its own inverse, emitted entirely in H and S.
+                updated = clean_x + compiler + clean_x
+                updated_inverse = clean_x + _adjoint(compiler) + clean_x
+                updated_echo = updated + logical_z + updated_inverse
+                self.assertTrue(all(g[0] in ('H', 'S', 'CX') for g in updated_echo))
+                self.assertEqual(native_columns(width, updated, columns=code_indices),
+                                 native_columns(width, updated_logical, columns=code_indices))
+                self.assertEqual(native_columns(width, updated_echo),
+                                 native_columns(width, clean_x + echo + clean_x))
+                self.assertEqual(native_columns(width, updated_echo, columns=code_indices),
+                                 scale(logical_z_code, sign))
+
     def test_isotropic_layers_and_augmented_rank(self):
         rng = Random(773)
         for width in range(1, 8):

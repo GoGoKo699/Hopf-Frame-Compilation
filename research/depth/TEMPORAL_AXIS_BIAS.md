@@ -1994,6 +1994,319 @@ and the original dirty-trace filter before a conserved slice, retaining
 actual native inverses and a fixed-section band update. The uniform
 two-Clifford gap, two quotient reductions, all-size control and profile
 count are analytic. This closes the extensive-defect regime within the
-matched-outer commuting grammar. An unmatched exterior Clifford or a
-noncommuting actual insertion with its suffix requires a further argument;
-the general native-depth frontier is unchanged.
+matched-outer commuting grammar. The next section tests a noncommuting
+extension, including coverage of arbitrary Clifford boundaries; the general
+native-depth frontier is unchanged.
+
+<a id="two-level-terminal-recurrence"></a>
+
+## 11. Two noncommuting levels do not preserve the current short-record proof
+
+The unrestricted observable problem has a matched nested representation, with
+paid inverse and error costs. Its exact path record updates through any number
+of actual bands, but the available description bound is not sublinear at the
+square-root count and width budgets. The stronger structure used in Sections
+9–10 fails already at two noncommuting levels: a transported Pauli can leave
+every finite Clifford-hierarchy level, and a completed exactly returned word
+can lose every nonidentity conserved pure-dirty Pauli.
+
+These are failures of the proposed invariant, not of terminal-conditioned
+compression in general. In particular, the centralizer controls implement identity
+on the initialized code and have trivial initialized profiles. Pause direct
+iteration of the Clifford-gap and conserved-Pauli-slice proof. A different
+record must use the actual terminal code and preserve its relation to the
+observable under the proposed update.
+
+### Every returned logical probe has a nested observable echo
+
+Let W be any native word on $`w=a+b+c`$ wires, with $`c\in\{0,1\}`$, and
+let J append its clean zeros. Suppose only the finished word satisfies
+
+```math
+ \|WJ-J(U\otimes I_b)\|_{\rm op}\le\eta.
+```
+
+Choose the single-wire logical output $`S=Z_t`$ and set
+$`O=W^\dagger S W`$. The actual inverse has the same initialized error:
+with $`A=U\otimes I_b`$,
+$`W^\dagger J-JA^\dagger=W^\dagger(JA-WJ)A^\dagger`$.
+Since S preserves the initialized code, replacing the two actual calls gives
+
+```math
+ \|OJ-J((U^\dagger Z_tU)\otimes I_b)\|_{\rm op}\le2\eta.
+```
+
+Only unitaries propagate the error vectors; no initialized estimate is applied
+to leaked input. This includes arbitrary dirty inputs and external references.
+If W has resources $`(T,G,d,w)`$, the literal echo has
+$`T_O=2T`$, $`D_{T,O}\le2d`$, the same width, and
+$`G_O\le4G+2`$: reverse every native gate, emit each inverse elementary
+phase gate as $`S^3`$, and emit the inserted Z as two S gates. This is an actual
+circuit bound, not a free inverse or extra clean allocation.
+
+Write the original word as $`W=C_dT_dC_{d-1}\cdots T_1C_0`$, with
+matrix products acting rightmost first. Pull the Clifford walls to the left:
+
+```math
+ \begin{gathered}
+ D_j=C_{j-1}\cdots C_0,\qquad E_j=D_j^\dagger T_jD_j,\qquad
+ C_{\rm tot}=C_d\cdots C_0,\\
+ W=C_{\rm tot}E_d\cdots E_1,\qquad
+ O=E_1^\dagger\cdots E_d^\dagger P E_d\cdots E_1,\qquad
+ P=C_{\rm tot}^\dagger Z_t C_{\rm tot}.
+ \end{gathered}
+```
+
+Each $`E_j`$ retains the actual independent signed axes of one native band.
+The central signed Hermitian Pauli P costs O(w) bits. No independent exterior
+Clifford tableau is needed for this observable representation. All original
+walls remain paid in the physical word. Thus arbitrary original boundaries
+are covered; the remaining issue is composite outer depth. Return of O is a
+terminal consequence of W's return, not a promise for any inner nested word.
+
+### The exact joint update closes, but its current size bound is too large
+
+Relabel the outside-conjugation order as $`F_1=E_d,\ldots,F_d=E_1`$ and
+define $`Q_0=P`$, $`Q_j=F_j^\dagger Q_{j-1}F_j`$. Use the literal XZ
+section of Section 1 and write $`Q_j=\sum_q c_j(q)\sigma_q`$. For the
+actual axis matrix $`A_j`$, activation vector $`\alpha_j(q)`$, and the
+literal band phase $`\Phi_j(q,u)`$ with the inverse orientation, the update is
+
+```math
+ c_j(q')=\sum_{\substack{q,u:\ q'=q+A_ju\\u\le\alpha_j(q)}}
+ c_{j-1}(q)\,2^{-|\alpha_j(q)|/2}i^{\Phi_j(q,u)}.
+```
+
+This includes all histories reaching the same label before taking any trace
+or norm. At the first two levels, a history $`(u,v)`$ has label
+$`p+A_1u+A_2v`$, with
+
+```math
+ \alpha_2(p+A_1u)=\alpha_2(p)+M_{21}u,\qquad
+ (M_{21})_{ki}=\omega((A_2)_k,(A_1)_i).
+```
+
+Its coefficient is the product of the two displayed band factors, with the
+second phase evaluated at $`p+A_1u`$. All colliding pairs are summed. In
+particular, replacing the first packet by an independent distribution or
+discarding its phases is not this update.
+
+Store the signed actual axes in one physical frame, their band delimiters,
+P, the affine terminal probe labels, and their separate literal phase records.
+For an r-bit affine probe family as above, this gives the exact bound and
+capacity update
+
+```math
+ \begin{aligned}
+ B_j&=O\bigl(w(T_{\le j}+r+1)+r^2\bigr),\\
+ B_{j+1}&\le B_j+O(wt_{j+1}),\qquad
+ T_{\le j}=\sum_{i\le j}t_i.
+ \end{aligned}
+```
+
+The second line describes an appendable encoding with fixed seed P and
+terminal probe coordinates; it is not a recurrence for minimum description
+length. If a new boundary Clifford changes that frame or seed, first recode
+the axes and endpoints.
+The resulting size bound does not assert that the new Clifford action can be
+transmitted to the previous record in $`O(wt_{j+1})`$ bits or applied
+physically for free. Compute Pauli products and their signs from the recorded
+labels. With one clean bit,
+the initialized trace is the sum of the two full-space Pauli contractions
+coming from $`I+Z_c`$; no clean-projector term may be dropped. This is a joint
+record with the actual terminal probes, rather than separately compressed
+prefix and suffix packets. Its decoder may take exponential time.
+
+Alternatively, applying Section 2 from scratch to the completed contraction
+gives $`O(T^2+(r+1)T+r^2)`$ bits, using at most two clean-projector terms.
+That terminal encoding is not asserted to have the append rule above.
+Neither available bound is o(N) when $`T,w=\Theta(\sqrt N)`$ and
+$`r=O(\log N)`$. This is a limit of the proved upper bounds, not an
+$`\Omega(N)`$ lower bound on terminal-conditioned descriptions.
+
+The exact update adds no error. If a replacement update approximates the
+current operator in normalized Hilbert–Schmidt norm with new error at most
+$`\delta_j`$ after exact conjugation, the cumulative error satisfies
+$`e_j\le e_{j-1}+\delta_j`$. Compression by J increases that norm by at
+most $`2^{c/2}`$, and projection onto an orthonormal probe family is
+contractive. This supplies error bookkeeping, not a small encoding or the
+fixed nonzero gap required to reuse Section 9. The additive bound concerns
+whole-operator error; it does not follow for a record that approximates only
+the previous terminal profile.
+
+### A one-wire second-level image leaves every finite hierarchy level
+
+Use the literal native convention
+$`T_P=e^{i\pi/8}e^{-i\pi P/8}`$, so $`T_Z=T`$ and $`T_X=HTH`$.
+The two nested images are
+
+```math
+ q_1=T_X^\dagger ZT_X=\frac{Y+Z}{\sqrt2},\qquad
+ q_2=T_Z^\dagger q_1T_Z=\frac{Z}{\sqrt2}+\frac{X+Y}{2}.
+```
+
+The first is a Hermitian Clifford: it sends $`(X,Y,Z)`$ to
+$`(-X,Z,Y)`$. For the second, define eight Hermitian involutions
+
+```math
+ q_{\alpha,\beta,\gamma}
+ =\frac{\alpha Z}{\sqrt2}+\frac{\beta X+\gamma Y}{2},\qquad
+ \alpha,\beta,\gamma\in\{\pm1\}.
+```
+
+No member is a Pauli, and direct multiplication gives the closed identity
+
+```math
+ q_{\alpha,\beta,\gamma}Xq_{\alpha,\beta,\gamma}
+ =q_{\alpha\beta,-1,\beta\gamma}.
+```
+
+Define $`\mathcal C_1`$ as the Pauli group up to scalar and
+$`\mathcal C_{k+1}`$ by conjugation of each Pauli into $`\mathcal C_k`$.
+If any family member belonged to a finite $`\mathcal C_k`$, repeated use
+of the identity would produce a family member in $`\mathcal C_1`$, a
+contradiction. Thus $`q_2`$ is outside every finite level. Clifford changes
+of coordinates preserve each hierarchy level, so changing the Pauli frame
+does not repair this premise.
+
+Consequently the Hermitian-Clifford comparison used by Section 9 cannot be
+iterated by assigning a larger finite hierarchy level at each new band. This
+does not say that every possible phase or path representation fails. In
+particular, lack of a flat representation in one chosen basis would not be
+a basis-independent obstruction; it is not used here.
+
+### Exact terminal return does not preserve an extensive Pauli symmetry
+
+For arbitrary $`b\ge1`$, take b dirty wires and one clean wire c. Put
+
+```math
+ \begin{gathered}
+ F=\prod_{i=1}^b\mathrm{CZ}_{c,i}
+   =|0\rangle\langle0|_c\otimes I
+    +|1\rangle\langle1|_c\otimes Z^{\otimes b},\\
+ E_X=\bigotimes_{i=1}^bT_{X_i},\qquad
+ E_Z=\bigotimes_{i=1}^bT_{Z_i},\\
+ V_1=E_X^\dagger F E_X,\qquad V_2=E_Z^\dagger V_1E_Z.
+ \end{gathered}
+```
+
+The same arbitrary-band conjugation update gives
+$`V_j=\mathrm{diag}(I,q_j^{\otimes b})`$ in the clean basis.
+Both $`V_jJ=J`$ exactly on arbitrary dirty and reference inputs. The
+central F is Clifford and diagonal. The words have respectively 2b and 4b
+actual T gates, two and four displayed T bands, and 7b elementary Clifford
+gates when each CZ is emitted as H–CNOT–H. The Z band commutes with F but
+does not commute with its first conjugate; these are two noncommuting levels.
+
+For $`V_1`$, the pure-dirty Pauli centralizer consists of
+$`\{X^v:|v|\text{ is even}\}`$, of binary rank $`b-1`$. Indeed each
+local $`q_1`$ has nonzero Y and Z coefficients, so a commuting Pauli has
+only I or X factors, with an even number of X factors. For $`V_2`$, the
+expansion of $`q_2^{\otimes b}`$ has a nonzero coefficient on every word
+in $`\{X,Y,Z\}^b`$. Holding all sites but one fixed shows that a commuting
+Pauli must have identical commutation signs against X, Y and Z on each
+site. Only I has that property. Thus the pure-dirty centralizer is trivial.
+
+The full physical Pauli centralizer of $`V_2`$ is exactly
+$`\langle Z_c\rangle`$, modulo scalar. A clean-diagonal Pauli reduces to
+the dirty test just given. A clean-flipping Pauli would require an invertible
+dirty Pauli R to satisfy $`R=Rq_2^{\otimes b}`$, hence
+$`q_2^{\otimes b}=I`$, which is false. Logical spectators only add their
+own full Pauli spaces. The small centralizer dimension is invariant under
+Clifford coordinate changes. Exact terminal return therefore does not force
+the large full-space Pauli subgroup needed for a direct conserved-slice update.
+
+This example also occurs in the universally covering observable class. Add
+one logical target $`\ell`$. Let R toggle it by
+$`c\,\bigoplus_i y_i`$: compute the dirty parity into the first dirty
+wire, apply one exact Toffoli controlled by that wire and c, and uncompute.
+With $`K=E_XE_Z`$ and $`W=K^\dagger R K`$,
+
+```math
+ WJ=J,\qquad W^\dagger Z_\ell W=Z_\ell\otimes V_2.
+```
+
+The native W uses $`4b+7`$ T gates, $`6b+6`$ elementary Clifford gates,
+width $`b+2`$, and T-depth at most nine using the seven-T Toffoli word.
+Its literal observable echo uses $`8b+14`$ T gates,
+$`12b+14`$ Clifford gates and depth at most eighteen. The full physical
+Pauli centralizer of that observable is
+$`\langle Z_\ell,Z_c\rangle`$: its clean-zero block forces the logical
+Pauli to commute with $`Z_\ell`$, its clean-one block gives the same dirty
+test, and a clean flip would require $`q_2^{\otimes b}=\pm I`$.
+All resources are linear in b; the bare $`V_2`$ is not itself a nontrivial
+Pauli echo, since its normalized trace is 1/2. The logical-target lift avoids
+that trace mismatch without assuming any additional clean input.
+
+The conserved subgroup in Section 10 belongs to a semantic surrogate, which
+may change the rejected clean sector. These examples do not exclude such a
+new surrogate: identity already represents both initialized operations. They
+exclude inferring the same physical Pauli-slice premise from terminal return
+alone at the second actual level.
+
+### Same-code surrogate equalities need a new compatibility argument
+
+Even exact equality on all initialized columns is not by itself preserved by
+an arbitrary change of exterior word. With one clean c and one logical
+$`\ell`$, take $`W_0=I`$ and $`W_1=\mathrm{CNOT}_{c\to\ell}`$.
+Both $`W_iJ=J`$, and their observables
+$`O_0=Z_\ell`$, $`O_1=Z_cZ_\ell`$ obey $`O_iJ=JZ_\ell`$.
+Conjugate both compilers by the same permitted Clifford $`X_c`$.
+The new words again return all work exactly, with logical actions I and
+$`X_\ell`$. Their actual observable echoes are $`X_cO_iX_c`$, since
+$`X_c`$ commutes with $`Z_\ell`$. On J they are respectively
+$`+Z_\ell`$ and $`-Z_\ell`$, giving coefficients +1 and -1 for input
+probe $`Z_\ell`$. Optional dirty wires remain arbitrary spectators.
+
+Thus substituting an arbitrary same-code representative and then wrapping it
+with a new outer word is unsound. Section 10's fixed allowed-span update has
+its own compatibility proof; this counterexample does not invalidate it or
+assert that its particular stored records coincide. A new terminal-conditioned
+surrogate may depend on the actual future transformed code. It must establish
+that dependence and its description cost, rather than silently reusing an
+equality proved only on the previous code.
+
+### The fixed-accuracy target and the continuation decision
+
+For the [deepest-corner frame](BOOLEAN_QUERY_FRAME_REDUCTION.md#1-a-legal-complete-frame-subfamily),
+$`U_f^\dagger Z_tU_f=(-1)^{f(x)}Z_t`$ directly. With s address bits and
+one logical target, its table size is $`M=2^s=N/2`$ when $`N=2^{s+1}`$
+is the frame dimension. Use the orthonormal
+Walsh probes $`P_z=Z_{\rm addr}^zZ_t`$ on the initialized space, and put
+$`\beta_W(z)=\tau_{a+b}(P_zJ^\dagger OJ)`$. The echo error and Bessel's
+inequality give
+
+```math
+ \sum_z|\beta_W(z)-\widehat{(-1)^f}(z)|^2\le4\eta^2.
+```
+
+By Parseval, a whole-profile description with additional normalized
+$`L^2`$ error delta gives a decoded real function approximating the sign
+table with error at most $`\varepsilon=2\eta+\delta`$, taking the real
+part if needed. Threshold it at zero, with a fixed choice at equality. Every wrong sign contributes at least
+one to squared error. If $`\varepsilon\lt1/\sqrt2`$, wrong signs occupy
+at most $`\varepsilon^2M`$ table entries. A Hamming-ball
+count then bounds the tables covered by each decoded profile by
+$`2^{M H_2(\varepsilon^2)+o(M)}`$, with binary entropy $`H_2`$. Hence
+an $`o(N)=o(M)`$-bit record would exclude typical tables at this tolerance. At
+$`L\ge6`$, one may take $`\eta\le1/64`$ and $`\delta=1/4`$, giving
+$`\varepsilon\le9/32`$. This reduction does not invoke the smaller
+Section 9 threshold for the doubled-error echo.
+
+**Decision.** Coverage, an exact coherent update, and error bookkeeping are
+available. A qualifying description-length recurrence is not. The inherited
+Clifford-gap premise and the physical conserved-Pauli premise do not survive
+the second level, and same-code replacement alone cannot repair them. Stop
+direct iteration of those premises. The next admissible lower-bound attempt
+must specify a joint observable and transformed-code record, explain why its
+terminal surrogate survives the actual noncommuting update, and bound both
+its length and its error over an increasing-depth range. It must pass the
+controls above without requiring return of inner words. No growing general
+depth bound, nor impossibility of a different compression, follows here.
+
+The [bounded exact fixtures](../../tests/test_native_layer_count_distribution.py)
+check the signed one-wire identity, the one- and two-dirty-wire returned blocks
+and Pauli centralizers, a literal logical-target lift with its native ledger,
+and the same-code Clifford counterexample. The hierarchy induction, all-size
+centralizer proof, universal echo reduction and description/error bounds are
+analytic.
