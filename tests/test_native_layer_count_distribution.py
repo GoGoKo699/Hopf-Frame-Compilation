@@ -384,6 +384,32 @@ class NativeLayerCountDistributionTests(unittest.TestCase):
         expected[2][2] = CO
         self.assertEqual(projector, expected)
 
+    def test_weighted_cubic_carry_and_clifford_phase_gap(self):
+        root_half = Q2(0, Fraction(1, 2))
+        kappa = (Q2(1) - root_half) / 2
+        omega = CQ2(root_half, root_half)
+        roots = [CO]
+        for _ in range(7):
+            roots.append(roots[-1] * omega)
+
+        # A linear exponent can have a quartic high binary digit.
+        # Four literal T gates give p(x)=|x|, whose high bit is AND_4.
+        phase = native_columns(4, [('T', j) for j in range(4)])
+        self.assertEqual(phase, [[roots[row.bit_count()] if row == col else CZ
+                                 for col in range(16)] for row in range(16)])
+        high_digit = [(x.bit_count() >> 2) & 1 for x in range(16)]
+        self.assertEqual(high_digit, [0] * 15 + [1])
+        self.assertEqual(sum(high_digit) % 2, 1)  # fourth Boolean derivative
+
+        # The full Clifford gap is attained: H has flat affine support,
+        # and the normalized squared commutator with a literal T is 2*kappa.
+        t_gate = native_columns(1, [('T', 0)])
+        hadamard = native_columns(1, [('H', 0)])
+        difference = add(multiply(t_gate, hadamard),
+                         scale(multiply(hadamard, t_gate), -1))
+        energy = sum((entry.abs2() for row in difference for entry in row), Q2()) / 2
+        self.assertEqual(energy, 2 * kappa)
+
     def test_deficient_crossing_nonaffine_terminal_quotient(self):
         # Clean 0, dirty 1 and 3, logical 2. The clean projector has
         # non-affine support, and the middle phase is periodic only there.
@@ -493,6 +519,29 @@ class NativeLayerCountDistributionTests(unittest.TestCase):
         self.assertEqual(multiply(commutator, b_code),
                          [[CZ] * 8 for _ in range(size)])
 
+        # Q Pi=(Q+Q Q_c)/2 is a coherent sum of two Clifford images.
+        # Both global commutators are nonzero but cancel on the occupied code.
+        self.assertEqual(multiply(actual_phase, clean_image),
+                         multiply(clean_image, actual_phase))
+        partner = multiply(shift, clean_image)
+        partner_commutator = add(multiply(actual_phase, partner),
+                                 scale(multiply(partner, actual_phase), -1))
+        self.assertEqual(partner_commutator, scale(commutator, -1))
+        self.assertEqual(trace(multiply(adjoint(shift), partner)), CZ)
+        self.assertEqual(multiply(commutator, projector), scale(eye(size), 0))
+
+        # An extra actual dirty T preserves the clean sector but gives a
+        # nonzero occupied control, above the two-Clifford gap kappa^2/16.
+        bad_phase = native_columns(width, middle + [('T', 3)])
+        bad_commutator = add(multiply(bad_phase, shift),
+                             scale(multiply(shift, bad_phase), -1))
+        occupied_bad = multiply(bad_commutator, projector)
+        energy = sum((entry.abs2() for row in occupied_bad for entry in row), Q2()) / size
+        self.assertEqual(energy, 2 * kappa)
+        self.assertGreaterEqual(energy, kappa * kappa / 16)
+        self.assertEqual(multiply(bad_phase, clean_image),
+                         multiply(clean_image, bad_phase))
+
         native = native_columns(width, b_word + middle + _adjoint(b_word))
         logical = native_columns(width, [('T', 2)])
         code = [[row[j] for j in code_indices] for row in native]
@@ -503,6 +552,21 @@ class NativeLayerCountDistributionTests(unittest.TestCase):
         self.assertEqual(native_columns(width, b_word + [('T', 3)] + _adjoint(b_word)),
                          native_columns(width, [('T', 3)]))
 
+        # Z_1 is a conserved pure-dirty defect axis. Freeze its +1 slice
+        # mathematically, then use the same section y_1=y_3=0 for an actual
+        # added logical T band. Its emitted inverse restores the prior word.
+        self.assertEqual(conjugate(b_matrix, pauli(0, 2)), pauli(0, 2))
+        section = [(t & 1) | ((t & 2) << 1) for t in range(4)]
+        self.assertEqual([phase(y) % 8 for y in section], [0, 0, 1, 1])
+        self.assertEqual([(phase(y) + ((y >> 2) & 1)) % 8 for y in section],
+                         [0, 0, 2, 2])
+        updated_word = b_word + middle + [('T', 2)] + _adjoint(b_word)
+        self.assertEqual(native_columns(width, updated_word, columns=code_indices),
+                         native_columns(width, [('S', 2)], columns=code_indices))
+        self.assertEqual(native_columns(
+            width, b_word + middle + [('T', 2), ('TDG', 2)] + _adjoint(b_word),
+            columns=code_indices), code)
+
         observable = pauli(6, 2, CI)  # Y_dirty1 X_logical2
         c_matrix = native_columns(width, c_word)
         outer_matrix = native_columns(width, outer)
@@ -511,20 +575,37 @@ class NativeLayerCountDistributionTests(unittest.TestCase):
         decoded_middle = multiply(multiply(adjoint(quotient_phase), conjugate(
             outer_matrix, recorded_observable)), quotient_phase)
         direct_observable = multiply(multiply(adjoint(code), observable), code)
-        values, high_bits = [], []
+        frozen_indices = [i for i, y in enumerate(code_indices) if not y & 2]
+        logical_observable = multiply(multiply(adjoint(code), pauli(4, 0)), code)
+        logical_bias = []
+        for bit in (0, 1):
+            logical_probe = pauli(bit << 2, 0)
+            on_code = [[logical_probe[i][j] for j in code_indices] for i in code_indices]
+            product_on_code = multiply(on_code, logical_observable)
+            logical_bias.append(sum((product_on_code[i][i] for i in frozen_indices), CZ) / 4)
+        self.assertEqual(logical_bias, [CZ, CQ2(root_half)])
+        values, frozen_values, high_bits = [], [], []
         for a, b, c in product((0, 1), repeat=3):
             probe = pauli((a << 1) | (b << 2), c << 1, i_power[a * c])
             recorded = pauli((a << 1) | (b << 2), (c << 1) | (b << 2),
                              i_power[(a * c + b) % 4])
             self.assertEqual(conjugate(c_matrix, probe), recorded)
             probe_code = [[probe[i][j] for j in code_indices] for i in code_indices]
-            direct = trace(multiply(probe_code, direct_observable)) / 8
+            product_on_code = multiply(probe_code, direct_observable)
+            direct = trace(product_on_code) / 8
             decoded = trace(multiply(multiply(projector, conjugate(
                 outer_matrix, recorded)), decoded_middle)) / 8
             self.assertEqual(direct, decoded)
+            # Exact return permits freezing only after the original dirty
+            # trace filter: the dirty probe must match the output Y_1 label.
+            self.assertEqual(direct, logical_bias[b] if a == c == 1 else CZ)
             values.append(direct)
+            frozen_values.append(sum((product_on_code[i][i] for i in frozen_indices), CZ) / 4)
             high_bits.append((a * c + b) // 2)
         self.assertEqual(values, [CZ] * 7 + [CQ2(root_half)])
+        # Omitting that filter gives a spurious imaginary coefficient:
+        # X_1 Y_1=i Z_1 has expectation i on the frozen +1 eigenslice.
+        self.assertEqual(frozen_values, [CZ] * 6 + [CI * root_half, CQ2(root_half)])
         # Original phase ac and Clifford cocycle b are separate records;
         # adding them creates the cubic high bit abc.
         self.assertEqual(sum(high_bits) % 2, 1)

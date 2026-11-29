@@ -13,13 +13,13 @@ This checkpoint owns the current question and next action. Use the proof homes f
 
 ## Current checkpoint
 
-The verified starting point is the [single-hole and transverse-profile cycle](https://github.com/GoGoKo699/Hopf-Frame-Compilation/pull/291) at [f875c51](https://github.com/GoGoKo699/Hopf-Frame-Compilation/commit/f875c515e60caabf9dc0b4b7fcaa12c16ca3e531).
-Complete return now gives an exactly updatable profile description at arbitrary
-crossing defect, including non-affine one-clean support. Retaining the actual
-middle T-count forces typical returned tables to have defect of square-root order
-at the project's simultaneous count and width budgets. The general depth frontier
-is unchanged. Next, compress that extensive-defect case. The screened three-stage
-source remains stopped for its threshold recovery; a constructive advance needs
+The verified starting point is the [crossing-defect cycle](https://github.com/GoGoKo699/Hopf-Frame-Compilation/pull/292) at [bf15bb4](https://github.com/GoGoKo699/Hopf-Frame-Compilation/commit/bf15bb4be5e6dd4fe6cbfde27a5341587de3e6bb).
+The matched-outer, commuting-middle family now has a short whole-profile
+description at every defect. A fixed-error rigidity lemma forces exact work
+return to a nearby logical unitary; two quotients and a conserved dirty
+eigenspace remove the extensive-defect escape. The general depth frontier
+is unchanged. Next, handle a noncommuting actual band with its actual suffix.
+The screened three-stage source remains stopped; a constructive advance needs
 a changed complete work response or a proved different recovery at its actual cost.
 
 <a id="current-depth-frontier"></a>
@@ -109,7 +109,7 @@ premise, a complete spectral estimate and a paid precision recurrence. Its actua
 public relative word must meet the [component-rank requirement](research/depth/ROBUST_DECISION_BIAS.md#the-same-components-constrain-literal-phase-precision).
 Do not start the private-angle obligation before the public mechanism passes.
 
-### 3. Independent lower bound: include the actual inserted band before compressing
+### 3. Independent lower bound: extend beyond a commuting middle
 
 Start from the [returned-query probe identity](research/depth/BOOLEAN_QUERY_FRAME_REDUCTION.md#4-what-a-growing-lower-bound-would-now-need).
 For a completed word $`W=REL`$, the object is the whole probe profile
@@ -119,24 +119,24 @@ belongs to W; do not impose it on L or on an intermediate stripped word.
 
 The [inserted-band controls](research/depth/TEMPORAL_AXIS_BIAS.md#actual-band-relative-contraction)
 show that one actual band can repair a full-rank mismatch inside exact return.
-The [defect-dependent terminal quotient](research/depth/TEMPORAL_AXIS_BIAS.md#terminal-quotient-crossing-defect)
-now covers any commuting middle around one actual outer native T band with a
-common outer Clifford. At most one clean input and the stated fixed complete-error
-threshold suffice even when the clean support is non-affine. Cancel individually
-commuting outer factors against a fixed allowed middle span before measuring its
-intersection defect delta. A global quotient section updates under every actual
-allowed band without intermediate return; it records only supported phase periods.
-At $`w,T_F=O(\sqrt N)`$ and $`a,r=O(\log N)`$, typical returned tables need
-$`\delta=\Omega(\sqrt N)`$. Dense cubic storage also gives the separate
-cube-root defect requirement when middle T-count is unrestricted.
+The [all-defect terminal count](research/depth/TEMPORAL_AXIS_BIAS.md#terminal-quotient-all-defects)
+covers any commuting middle around one actual outer native T band and a common
+outer Clifford. With at most one clean input and complete error
+$`\eta\lt(\sqrt2-1)/16`$, return is exact to a logical $`U_*`$ within eta of
+the target. Two supported quotients and a conserved pure-dirty eigenspace give
+$`O(w(a+r+1)+(a+1)^3+r^2)`$ bits for the whole affine profile.
+The fixed record updates under every actual allowed middle band without
+intermediate return. At $`w=O(\sqrt N)`$ and $`a,r=O(\log N)`$,
+only $`2^{o(N)}`$ profiles occur, even with unrestricted middle T-count.
+Large raw axis matrices can still give identical initialized profiles.
 
-**Next unpaid operation:** compress the extensive-intersection case
-$`\delta=\Theta(\sqrt N)`$ at the paid count and width, using complete return
-beyond the retained monomial dirty subgroup. The current axis and phase records
-can still cost linear-in-N information. Compress the actual whole profile with
-an update and explicit error/count dependence. Large defect supplies no source.
-Preserve each actual native axis; unmatched exterior Cliffords and noncommuting
-middle insertions also remain open. Online prefix packing does not settle this terminal-conditioned problem; sum coherent collisions with the actual suffix.
+**Next unpaid operation:** specify one noncommuting actual insertion and its
+suffix, then derive a whole-profile description and update at the paid count,
+width and complete-error bounds. Sum coherent collisions with that suffix;
+complete return belongs only to the finished word. The existing two-Clifford
+gap cannot be assumed after a new noncommuting insertion. An unmatched exterior
+Clifford is a separate remaining escape. A useful extension must still give
+sublinear table information. Online prefix packing does not settle this terminal-conditioned problem.
 
 Keep [large-rank exact cancellation](research/depth/ROBUST_DECISION_BIAS.md#exact-cancellation-at-large-crossing-rank)
 and [constant-depth Gauss basis bias](research/depth/GAUSS_SUM_QUERY_ENCODING.md#constant-depth-raw-decisions)
