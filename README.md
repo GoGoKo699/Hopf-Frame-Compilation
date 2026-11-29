@@ -221,6 +221,7 @@ Hopf geometry and gradient records originate in
 [Hopf-ansatz](https://github.com/GoGoKo699/Hopf-ansatz) and
 [Hopf-QBP](https://github.com/GoGoKo699/Hopf-QBP); this repository supplies
 the complete-frame compiler claims and their scoped consequences.
+The project is currently under collaboration.
 Contact Ruge Lin at [gogoko699@gmail.com](mailto:gogoko699@gmail.com).
 Citation metadata is in [CITATION.cff](CITATION.cff); code is under the
 [MIT license](LICENSE).
