@@ -13,12 +13,11 @@ This checkpoint owns the current question and next action. Use the proof homes f
 
 ## Current checkpoint
 
-The verified starting point is the [crossing-defect cycle](https://github.com/GoGoKo699/Hopf-Frame-Compilation/pull/292) at [bf15bb4](https://github.com/GoGoKo699/Hopf-Frame-Compilation/commit/bf15bb4be5e6dd4fe6cbfde27a5341587de3e6bb).
-The matched-outer, commuting-middle family now has a short whole-profile
-description at every defect. A fixed-error rigidity lemma forces exact work
-return to a nearby logical unitary; two quotients and a conserved dirty
-eigenspace remove the extensive-defect escape. The general depth frontier
-is unchanged. Next, handle a noncommuting actual band with its actual suffix.
+The verified starting point is the [all-defect cycle](https://github.com/GoGoKo699/Hopf-Frame-Compilation/pull/293) at [b6f296c](https://github.com/GoGoKo699/Hopf-Frame-Compilation/commit/b6f296c71bbf645e9021c7ed8136d5578652a752).
+Revision retains its exact-return and short-profile results within the matched-outer,
+commuting-middle family at every defect. The general depth frontier is unchanged.
+Before extending the word, test the same terminal-conditioned description and error update
+at two symbolic noncommuting levels; decide whether to iterate or change the invariant.
 The screened three-stage source remains stopped; a constructive advance needs
 a changed complete work response or a proved different recovery at its actual cost.
 
@@ -120,30 +119,31 @@ belongs to W; do not impose it on L or on an intermediate stripped word.
 The [inserted-band controls](research/depth/TEMPORAL_AXIS_BIAS.md#actual-band-relative-contraction)
 show that one actual band can repair a full-rank mismatch inside exact return.
 The [all-defect terminal count](research/depth/TEMPORAL_AXIS_BIAS.md#terminal-quotient-all-defects)
-covers any commuting middle around one actual outer native T band and a common
-outer Clifford. With at most one clean input and complete error
-$`\eta\lt(\sqrt2-1)/16`$, return is exact to a logical $`U_*`$ within eta of
-the target. Two supported quotients and a conserved pure-dirty eigenspace give
-$`O(w(a+r+1)+(a+1)^3+r^2)`$ bits for the whole affine profile.
-The fixed record updates under every actual allowed middle band without
-intermediate return. At $`w=O(\sqrt N)`$ and $`a,r=O(\log N)`$,
-only $`2^{o(N)}`$ profiles occur, even with unrestricted middle T-count.
-Large raw axis matrices can still give identical initialized profiles.
+covers a commuting middle around one actual outer native T band and a common outer
+Clifford. With at most one clean input and complete error $`\eta\lt(\sqrt2-1)/16`$,
+return is exact to a logical $`U_*`$ within eta of the target. Two quotients and a
+conserved dirty eigenspace give $`O(w(a+r+1)+(a+1)^3+r^2)`$ profile bits.
+At $`w=O(\sqrt N)`$ and $`a,r=O(\log N)`$, only $`2^{o(N)}`$ profiles occur,
+even with unrestricted middle T-count. Large raw axis matrices can give identical profiles.
+The allowed-band update pulls back phases in fixed commuting coordinates without
+intermediate return; it is not an update for an arbitrary new native band.
 
-**Next unpaid operation:** specify one noncommuting actual insertion and its
-suffix, then derive a whole-profile description and update at the paid count,
-width and complete-error bounds. Sum coherent collisions with that suffix;
-complete return belongs only to the finished word. The existing two-Clifford
-gap cannot be assumed after a new noncommuting insertion. An unmatched exterior
-Clifford is a separate remaining escape. A useful extension must still give
-sublinear table information. Online prefix packing does not settle this terminal-conditioned problem.
+**Next unpaid operation: test whether a recurrence is feasible.** Specify the completed-word class,
+a terminal-conditioned whole-profile record, and quantitative description-length and error updates.
+Charge the actual insertion, suffix, Clifford walls and unmatched boundaries; sum coherent collisions.
+Apply the same proposed update at two symbolic levels using only the finished word's return.
+Continue only if the same structural hypotheses survive and the recurrence keeps table information
+sublinear at the paid count and width budgets over an increasing-depth range. If the second level
+works only after imposing new matching, commuting or prefix-return assumptions, record that failure
+and pause the extension. The existing two-Clifford gap cannot be assumed at the next level.
+Two levels test feasibility, not induction: a growing unrestricted claim also needs coverage of all
+admissible words and a proved recurrence at the actual error. Online prefix packing does not settle this.
 
 Keep [large-rank exact cancellation](research/depth/ROBUST_DECISION_BIAS.md#exact-cancellation-at-large-crossing-rank)
 and [constant-depth Gauss basis bias](research/depth/GAUSS_SUM_QUERY_ENCODING.md#constant-depth-raw-decisions)
 as controls. Arbitrary Clifford walls and large connected components remain allowed.
-Retain a constant-band calculation as a scaling mechanism only when it exposes
-an iterable argument. The [precision tradeoff](research/depth/PRECISION_COUNT_DEPTH_TRADEOFF.md)
-alone gives no growing depth bound at fixed L and square-root T-count.
+The [precision tradeoff](research/depth/PRECISION_COUNT_DEPTH_TRADEOFF.md) alone gives
+no growing depth bound at fixed L and square-root T-count.
 
 ### Work cycle and decision points
 
