@@ -13,11 +13,11 @@ This checkpoint owns the current question and next action. Use the proof homes f
 
 ## Current checkpoint
 
-The verified starting point is the [all-defect cycle](https://github.com/GoGoKo699/Hopf-Frame-Compilation/pull/293) at [b6f296c](https://github.com/GoGoKo699/Hopf-Frame-Compilation/commit/b6f296c71bbf645e9021c7ed8136d5578652a752).
-Revision retains its exact-return and short-profile results within the matched-outer,
-commuting-middle family at every defect. The general depth frontier is unchanged.
-Before extending the word, test the same terminal-conditioned description and error update
-at two symbolic noncommuting levels; decide whether to iterate or change the invariant.
+The verified starting point is [revision #294](https://github.com/GoGoKo699/Hopf-Frame-Compilation/pull/294) at [832a47c](https://github.com/GoGoKo699/Hopf-Frame-Compilation/commit/832a47c20d43739eb475d2b1c4cfb529dbc2bb89).
+The [two-level test](research/depth/TEMPORAL_AXIS_BIAS.md#two-level-terminal-recurrence) covers arbitrary words by a paid observable echo,
+but stops direct iteration of the Clifford-gap and conserved-Pauli-slice proof.
+Exact return does not preserve those premises; a new surrogate must respect the actual transformed code.
+The all-defect short-profile result remains intact, and the general depth frontier is unchanged.
 The screened three-stage source remains stopped; a constructive advance needs
 a changed complete work response or a proved different recovery at its actual cost.
 
@@ -128,16 +128,16 @@ even with unrestricted middle T-count. Large raw axis matrices can give identica
 The allowed-band update pulls back phases in fixed commuting coordinates without
 intermediate return; it is not an update for an arbitrary new native band.
 
-**Next unpaid operation: test whether a recurrence is feasible.** Specify the completed-word class,
-a terminal-conditioned whole-profile record, and quantitative description-length and error updates.
-Charge the actual insertion, suffix, Clifford walls and unmatched boundaries; sum coherent collisions.
-Apply the same proposed update at two symbolic levels using only the finished word's return.
-Continue only if the same structural hypotheses survive and the recurrence keeps table information
-sublinear at the paid count and width budgets over an increasing-depth range. If the second level
-works only after imposing new matching, commuting or prefix-return assumptions, record that failure
-and pause the extension. The existing two-Clifford gap cannot be assumed at the next level.
-Two levels test feasibility, not induction: a growing unrestricted claim also needs coverage of all
-admissible words and a proved recurrence at the actual error. Online prefix packing does not settle this.
+**Next unpaid operation: a surrogate compatible with the transformed code.** The
+[nested observable echo](research/depth/TEMPORAL_AXIS_BIAS.md#two-level-terminal-recurrence) already covers arbitrary Clifford boundaries,
+with doubled T-count/depth and error at most twice the original error. Its exact coherent path
+update closes, but the available record bounds reach O(N) at square-root count and width.
+At the second level, transported Pauli images can leave every finite hierarchy level and
+all nonidentity physical dirty Pauli symmetries can disappear despite exact terminal return.
+Do not iterate the old gap or slice premises. Specify a joint observable and transformed-code
+record, and prove that its surrogate equality survives the actual noncommuting update and suffix.
+It must pass the returned controls without inner-word return, then keep information o(N)
+with a quantitative error budget over increasing depth. Same-code equality alone is insufficient.
 
 Keep [large-rank exact cancellation](research/depth/ROBUST_DECISION_BIAS.md#exact-cancellation-at-large-crossing-rank)
 and [constant-depth Gauss basis bias](research/depth/GAUSS_SUM_QUERY_ENCODING.md#constant-depth-raw-decisions)
