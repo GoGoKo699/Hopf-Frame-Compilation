@@ -25,6 +25,16 @@ def _gram_rank(axes, width):
                  for a in axes)
 
 
+def _pauli_cone(axes, width, probes, *, backward=False):
+    order = range(len(axes) - 1, -1, -1) if backward else range(len(axes))
+    reached = set()
+    for i in order:
+        if (any(_pair(axes[i], probe, width) for probe in probes)
+                or any(_pair(axes[i], axes[j], width) for j in reached)):
+            reached.add(i)
+    return reached
+
+
 def _profiles(total, maximum):
     if total == 0:
         yield ()
@@ -786,6 +796,95 @@ class NativeLayerCountDistributionTests(unittest.TestCase):
                                  native_columns(width, clean_x + echo + clean_x))
                 self.assertEqual(native_columns(width, updated_echo, columns=code_indices),
                                  scale(logical_z_code, sign))
+
+    def test_exact_causal_pruning_with_transported_inverse_probe(self):
+        width, address, target, dirty, clean = 4, 0, 1, 2, 3
+        axes = (1 << dirty, 1 << (width + target),
+                (1 << target) | (1 << (width + dirty)),
+                1 << dirty, 1 << (width + clean))
+        mixed_frame = [('CX', dirty, target), ('H', target)]
+        rotations = ([('H', dirty), ('TDG', dirty), ('H', dirty)],
+                     [('T', target)],
+                     _adjoint(mixed_frame) + [('TDG', target)] + mixed_frame,
+                     [('H', dirty), ('T', dirty), ('H', dirty)],
+                     [('TDG', clean)])
+        outer = [('CX', target, address), ('S', target)]
+        probe = [('X', target)]
+        forward = _pauli_cone(axes, width, (1 << target,))
+        backward = _pauli_cone(axes, width, (1 << target,), backward=True)
+        self.assertEqual(forward, {1, 2, 3})
+        self.assertEqual(backward, {1})
+
+        word = [gate for rotation in rotations for gate in rotation] + outer
+        forward_word = [gate for i in sorted(forward) for gate in rotations[i]] + outer
+        actual = native_columns(width, _adjoint(word) + probe + word)
+        self.assertEqual(actual, native_columns(
+            width, _adjoint(forward_word) + probe + forward_word))
+        self.assertNotEqual(actual, native_columns(width, probe))
+
+        # C P C† is the input probe for the actual reverse orientation.
+        # Its transported label is P after removing the emitted C†.
+        inverse_probe = _adjoint(outer) + probe + outer
+        backward_word = [gate for i in sorted(backward) for gate in rotations[i]] + outer
+        self.assertEqual(native_columns(width, word + inverse_probe + _adjoint(word)),
+                         native_columns(width, backward_word + inverse_probe
+                                        + _adjoint(backward_word)))
+
+    def test_two_boundary_trace_pruning_and_returned_pair_sign(self):
+        width, address, target, dirty, clean = 4, 0, 1, 2, 3
+        p_word, q_word = [('X', target)], [('X', address)]
+
+        def pair_observable(wire_count, word):
+            pauli_image = _adjoint(word) + p_word + word
+            return native_columns(wire_count, (q_word + pauli_image) * 2)
+
+        def parity_rotation(controls, gate):
+            parity = [('CX', i, target) for i in controls]
+            return parity + [(gate, target)] + _adjoint(parity)
+
+        # The first clean rotation is outside F. The final one is outside B.
+        # The middle X_clean rotation needs the clean terminal probe, even
+        # though the address translator commutes with its axis.
+        triple_z = sum(1 << (width + i) for i in (address, target, clean))
+        axes = (1 << clean, triple_z, 1 << clean, 1 << (width + clean))
+        rotations = ([('H', clean), ('TDG', clean), ('H', clean)],
+                     parity_rotation((address, clean), 'TDG'),
+                     [('H', clean), ('T', clean), ('H', clean)],
+                     [('T', clean)])
+        measured_z = [1 << (width + i) for i in (address, target, clean)]
+        forward = _pauli_cone(axes, width, (1 << target,))
+        backward = _pauli_cone(axes, width, [1 << address, *measured_z], backward=True)
+        self.assertEqual(forward, {1, 2, 3})
+        self.assertEqual(backward, {0, 1, 2})
+        word = [gate for rotation in rotations for gate in rotation]
+        reduced = [gate for i in sorted(forward & backward) for gate in rotations[i]]
+        full = pair_observable(width, word)
+        restricted = pair_observable(width, reduced)
+
+        def walsh_trace(matrix, mask):
+            return sum((matrix[x][x] * (-1)**(mask & x).bit_count()
+                        for x in range(1 << width)), CZ)
+
+        for mask in range(1 << width):
+            if not mask & (1 << dirty):
+                self.assertEqual(walsh_trace(full, mask), walsh_trace(restricted, mask))
+        root_half = Q2(0, Fraction(1, 2))
+        self.assertEqual([full[x][x] for x in (0, 1, 4, 5)],
+                         [CI * root_half, -CI * root_half] * 2)
+        self.assertEqual(pair_observable(width, rotations[1])[0][0], CI)
+
+        # A returned deepest corner with f=x_address*x_second_address.
+        # Its literal exponent is -2f+4f*target modulo eight, with the
+        # phase-sensitive address derivative (-1)^x_second_address.
+        second_address = 4
+        returned = [('T', target)]
+        returned += parity_rotation((address,), 'TDG')
+        returned += parity_rotation((second_address,), 'TDG')
+        returned += parity_rotation((address, second_address), 'T')
+        for orientation in (returned, _adjoint(returned)):
+            observable = pair_observable(width + 1, orientation)
+            for x in range(1 << (width + 1)):
+                self.assertEqual(observable[x][x], CO * (-1)**(x >> second_address))
 
     def test_isotropic_layers_and_augmented_rank(self):
         rng = Random(773)

@@ -13,12 +13,14 @@ This checkpoint owns the current question and next action. Use the proof homes f
 
 ## Current checkpoint
 
-The verified starting point is [revision #295](https://github.com/GoGoKo699/Hopf-Frame-Compilation/pull/295) at [3303cb7](https://github.com/GoGoKo699/Hopf-Frame-Compilation/commit/3303cb761003e76df3cbbbeb9a62e2c8ddac72d2).
-The [two-level test](research/depth/TEMPORAL_AXIS_BIAS.md#two-level-terminal-recurrence) covers arbitrary words by a paid observable echo and stops the inherited gap/slice iteration.
-The all-defect short-profile result and general depth frontier are unchanged.
-No new mechanism is selected. The next pass must identify an operator or counting construction and its scaling gain.
-Construction remains primary; joint-record compatibility is only an iterative reopening condition.
-The screened three-stage source stays stopped; direct terminal profile counting remains admissible.
+The verified starting point is [PR #297](https://github.com/GoGoKo699/Hopf-Frame-Compilation/pull/297) at [b517532](https://github.com/GoGoKo699/Hopf-Frame-Compilation/commit/b517532ea717f04a28b3c59142fd9fdd5b162c67).
+The latest research pass paid a [reference-side triangle](research/depth/BOUNDED_DENSITY_DEPTH.md#signed-carleson-paraproduct)
+with constant scalar and reference call multiplicity and proved necessary [two-sided causal overlap](research/depth/TEMPORAL_AXIS_BIAS.md#two-boundary-cones-of-returned-probes)
+for typical returned corners. The [Gaussian-boundary](research/depth/PRESCRIBED_SCALAR_TABLES.md#table-dependent-gaussian-endpoints)
+and [commuting-copy](research/depth/CLIFFORD_SEED_COPY_STRUCTURE.md#commuting-axis-clifford-seed-copy)
+tests narrow two proposed construction classes. The general depth gap remains open.
+The next constructive experiment needs genuinely interleaved address and work action
+or a different assembly of the relative frame. The screened three-stage source stays stopped.
 
 <a id="current-depth-frontier"></a>
 
@@ -65,35 +67,34 @@ with a common exponent across fixed tolerances. A mildly shrinking gap can
 qualify; a constant gap, exact marked cancellation and constant raw depth are
 not all independent prerequisites. Charge native signal accuracy before recovery.
 
-**Decision on the tested work family:** the [full-bank and single-hole comparison](research/depth/BANK_COUPLED_SELECTOR_DYNAMICS.md#single-hole-signed-gap)
-has opposite lookup charges and exponentially close mean observables for every
-bank-independent physical signal-wall choice. The exact polar word has a constant
-wrong sign on the unmarked sector for every $`p\ge6`$. The retained same-signal
-two-reflection recovery at a centered or single ordered threshold needs
-$`2^{\Omega(2^p)}`$ emitted visits, outside the
-[shared-layer discovery budget](research/depth/POLYNOMIAL_OVERHEAD_INDICATOR_FUSION.md#fixed-singly-exponential-source-overhead).
-Stop retuning those signal walls, including native-angle variants.
+The [three-stage family](research/depth/BANK_COUPLED_SELECTOR_DYNAMICS.md#single-hole-signed-gap)
+stays stopped. The full-bank and single-hole means are exponentially close
+despite opposite charges, and the ordered-threshold recovery exceeds the
+source budget. Test a changed full work operator on those sectors first.
+A repair of the fixed stages needs a different recovery with uniform
+separation and paid costs. A mean test gives only an initial screen.
+The [transported error budget](research/depth/COHERENT_COUNTER_SOURCE.md#shared-row-operator-budget)
+applies when a candidate proves the stated exactly inactive row structure.
 
-**Mechanism-selection gate:** specify a changed complete work operator and
-first test its full-bank and single-hole sectors. Passing a mean test does not
-establish uniform coherent sign on every bank and arbitrary work.
-Retaining the fixed stages requires a specified nonmonotone spectral or
-raw-source recovery with complete separation
-and paid costs. Equal means do not exclude those mechanisms; no such recovery
-has been established. An added stage needs an analytic improvement recurrence
-before finite search. For exactly inactive rows, the [transported error budget](research/depth/COHERENT_COUNTER_SOURCE.md#shared-row-operator-budget)
-and [localization identity](research/depth/COHERENT_COUNTER_SOURCE.md#orthogonal-completed-row-errors)
-remain necessary tools; they are not premises for an arbitrary joint word.
+The bounded alternative is a **prescribed-table** decision retaining
+$`T,w=O(2^{a/2})`$ and $`G=O(2^a)`$ after recovery. At constant gap
+the [square-root transfer](research/depth/PRESCRIBED_SCALAR_TABLES.md#square-root-width-signed-gap-transfer)
+accepts depth $`O(\log a/\log\log a)`$. A single fixed interior with
+[short endpoint descriptions](research/depth/PRESCRIBED_SCALAR_TABLES.md#table-dependent-gaussian-endpoints)
+fails even when both Gaussian endpoints depend on the table. Test an interior
+that changes jointly with the address, or interleave separate table-bearing
+operations with address operations. Specify the complete initialized-code
+sign before paying recovery. For a Clifford field seed, the
+[copy obstruction](research/depth/CLIFFORD_SEED_COPY_STRUCTURE.md#commuting-axis-clifford-seed-copy)
+requires leaving the commuting-axis class, including dependent
+axes arranged into more physical bands.
 
-The bounded alternative is one **prescribed-table** decision with table dependence
-inside its non-Clifford computation. It must retain $`T,w=O(2^{a/2})`$ and
-$`G=O(2^a)`$ after recovery. The [square-root transfer](research/depth/PRESCRIBED_SCALAR_TABLES.md#square-root-width-signed-gap-transfer)
-can use depth $`O(\log a/\log\log a)`$ at a constant gap. This tighter count
-budget cannot automatically absorb growing amplification multiplicity.
-Compiling the table does not supply a clean quantum truth-table bank.
-The tested [asymmetric boundary repair](research/depth/PRESCRIBED_SCALAR_TABLES.md#calibrated-asymmetric-decision-source)
-still has identical responses on opposite required signs for a dense repeated-row
-family. Further work must change that complete interior action, not merely its boundary order.
+There is also a [direct relative-frame component](research/depth/BOUNDED_DENSITY_DEPTH.md#signed-carleson-paraproduct).
+A bounded martingale phase pays the balanced-reference triangle at any fixed
+tolerance with constantly many scalar and reference calls. The reverse
+triangle still uses target conditional roots. Its representation or a
+different assembly must be paid. A [universal uniformly overlapping reference](research/depth/BOUNDED_DENSITY_DEPTH.md#uniform-root-overlap-supplies-lookup)
+would already supply arbitrary scalar lookup.
 
 ### 2. Phase synthesis stays paused under its specific reopening condition
 
@@ -110,34 +111,31 @@ Do not start the private-angle obligation before the public mechanism passes.
 
 ### 3. Independent lower bound: extend beyond a commuting middle
 
-Start from the [returned-query probe identity](research/depth/BOOLEAN_QUERY_FRAME_REDUCTION.md#4-what-a-growing-lower-bound-would-now-need).
-For a completed word $`W=REL`$, the object is the whole probe profile
-$`\langle R^\dagger SR,E(LP_zL^\dagger)E^\dagger\rangle_{\rm HS}`$.
-Its description may use the actual band E and actual suffix R. Complete return
-belongs to W; do not impose it on L or on an intermediate stripped word.
+The [returned-query identity](research/depth/BOOLEAN_QUERY_FRAME_REDUCTION.md#4-what-a-growing-lower-bound-would-now-need)
+uses the completed word and the actual suffix. The [all-defect theorem](research/depth/TEMPORAL_AXIS_BIAS.md#terminal-quotient-all-defects)
+gives a sublinear whole-profile description at square-root width for a matched
+outer band and commuting middle. Its exact-return argument has at most one
+clean input and error below $`(\sqrt2-1)/16`$. Its fixed-coordinate update
+applies within that middle span.
 
-The [inserted-band controls](research/depth/TEMPORAL_AXIS_BIAS.md#actual-band-relative-contraction)
-show that one actual band can repair a full-rank mismatch inside exact return.
-The [all-defect terminal count](research/depth/TEMPORAL_AXIS_BIAS.md#terminal-quotient-all-defects)
-covers a commuting middle around one actual outer native T band and a common outer
-Clifford. With at most one clean input and complete error $`\eta\lt(\sqrt2-1)/16`$,
-return is exact to a logical $`U_*`$ within eta of the target. Two quotients and a
-conserved dirty eigenspace give $`O(w(a+r+1)+(a+1)^3+r^2)`$ profile bits.
-At $`w=O(\sqrt N)`$ and $`a,r=O(\log N)`$, only $`2^{o(N)}`$ profiles occur,
-even with unrestricted middle T-count. Large raw axis matrices can give identical profiles.
-The allowed-band update pulls back phases in fixed commuting coordinates without
-intermediate return; it is not an update for an arbitrary new native band.
+**Lower-bound scout: compress a completed two-sided probe.** In a
+typical returned corner, a target flip and an output address translation
+have a [four-factor probe](research/depth/TEMPORAL_AXIS_BIAS.md#two-boundary-cones-of-returned-probes)
+whose exact contraction uses only the intersection of the forward cone and
+the reverse cone from the translator and terminal Z probes. Every such
+intersection needs square-root-scale occurrences, with
+$`q^2-\sum_j q_j^2=\Omega(N)`$ for an intersection of size q at square-root total count. A control
+with separated large one-sided cones shows why the intersection matters.
+The next question is whether exact return or correlations in this actual
+contraction permit an $`o(N)`$ record at fixed error over an explicit
+growing depth range. Raw cone size cannot make that estimate. Check its
+range against the known upper compiler.
 
-**Lower-bound scout: a quantitative restriction on completed profiles.** The
-[nested observable echo](research/depth/TEMPORAL_AXIS_BIAS.md#two-level-terminal-recurrence) covers arbitrary Clifford boundaries with doubled T-count,
-depth and error bounds. Its exact update closes, but the available record bounds reach O(N)
-at square-root count and width. The old gap and physical-slice iteration remains paused;
-a joint record is a reopening condition, with no compression mechanism yet.
-An iterative surrogate must respect the actual transformed code, update and suffix,
-without inner-word return. A direct final-profile cover may depend on the completed
-word and suffix without an append rule. Either approach needs an explicit
-depth-dependent bound giving o(N) profile bits at fixed error and a source of that saving.
-Check its valid range against the returned controls and the known upper compiler at admitted resource constants.
+The [nested observable echo](research/depth/TEMPORAL_AXIS_BIAS.md#two-level-terminal-recurrence)
+is still available. The old gap and physical-slice iteration stays
+paused. An iterative surrogate needs compatibility with the actual
+transformed code, update and suffix. A direct cover of completed profiles
+can depend on the suffix without an append rule.
 
 Keep [large-rank exact cancellation](research/depth/ROBUST_DECISION_BIAS.md#exact-cancellation-at-large-crossing-rank)
 and [constant-depth Gauss basis bias](research/depth/GAUSS_SUM_QUERY_ENCODING.md#constant-depth-raw-decisions)

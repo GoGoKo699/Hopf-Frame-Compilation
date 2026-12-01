@@ -1473,3 +1473,211 @@ Taking fixed sufficiently small epsilon and eta shows that
 a universal shallow comparable-reference compiler at the frame
 budgets would already give the scalar source for every table.
 Relative correction pays the target once a reference is available.
+
+<a id="signed-carleson-paraproduct"></a>
+
+## 16. A bounded phase for one relative-frame triangle
+
+Fix the balanced positive reference on the full dyadic tree. A real coefficient sequence with bounded dyadic Carleson energy defines a signed triangular operator that admits a constant-call block encoding from a scalar-table compiler at fixed tolerance. This supplies one orientation of the relative-frame triangle without a comparable-density assumption.
+
+### The signed reference-side triangle
+
+Give each leaf mass $`2^{-n}`$ and let $`m_v`$ denote the mass of subtree $`I_v`$. Write $`q_v`$ for its positive normalized constant vector and $`h_v`$ for its Haar marker, with negative sign on the left child. Let $`H`$ have the global root and all these markers as columns. Treat the global root column as an extra ancestor of every marker, including the marker at the root node.
+
+For coefficients satisfying
+```math
+\sum_{v\subseteq u}m_v|a_v|^2\le m_u \qquad\text{for every subtree }I_u,
+```
+define $`P_a`$ by entries $`a_v\langle q_v,h_u\rangle`$ at strict ancestry, retaining the extra root as a column and assigning its row zero. Equivalently, $`(P_a z)_v=a_v\langle q_v,Hz\rangle`$. The finite dyadic maximal inequality and Carleson embedding give $`\|P_a\|\le2`$. The estimate also applies to complex coefficients. A factor $`C^2`$ in the Carleson bound gives $`\|P_a\|\le2C`$. This uses signed Haar synthesis $`Hz`$ and the [retained conditional root estimate](../endpoint/BOUNDED_DIAGONAL_FACTORIZATION.md#positive-conditional-root-stability).
+
+For an arbitrary positive-magnitude target frame $`W_\mu`$, let $`q_v^\mu,h_v^\mu`$ be its normalized local root and marker. They are determined by the prescribed local angles even where the global subtree mass is zero. The strict lower triangle of $`K=W_\mu^\dagger H`$ is $`P_a`$ for $`a_v=\langle h_v^\mu,q_v\rangle`$. Set $`s_v=\langle q_v^\mu,q_v\rangle`$. The vector $`(s_v,a_v)`$ is an orthogonal rotation of $`(s_{v0}/\sqrt2,s_{v1}/\sqrt2)`$, since the target angle rotates its two normalized child roots. Thus
+```math
+m_v a_v^2=m_{v0}s_{v0}^2+m_{v1}s_{v1}^2-m_vs_v^2.
+```
+At leaves $`s=1`$, so the subtree sum is $`m_u(1-s_u^2)`$. This includes singular target continuations. The argument with target masses bounds the strict lower triangle of $`K^\dagger`$ by 2 through its own signed average, first for a strictly positive target and then by continuity for singular angles at every finite $`n`$. This second averaging operator uses target conditional roots.
+
+Taking entrywise absolute values can lose the bound. For instance, keep balanced upper levels and make every deepest pair deterministic. Then $`|a_v|=1/\sqrt2`$ on each deepest marker. Spread a unit positive marker vector equally in squared norm across the $`n-1`$ upper marker levels, and equally across the markers within each level. For each deepest row, replacing signed ancestor entries by their absolute values adds all $`n-1`$ contributions and gives norm at least $`\sqrt{n-1}/2`$.
+
+### Encode the coefficients by a bounded martingale phase
+
+Fix $`0\lt t\le1`$. Define $`B(x)`$ by summing, over the internal nodes on the path to leaf $`x`$, increments $`+a_v`$ on the right and $`-a_v`$ on the left. Let $`B_v=\mathbb E_v B`$ under the uniform conditional law. Thus $`B_{v\pm}=B_v\pm a_v`$, and martingale orthogonality and the Carleson assumption give $`\mathbb E_v|B-B_v|^2\le1`$. Set
+```math
+f(x)=e^{itB(x)},\qquad \beta_v=e^{-itB_v}\mathbb E_v f,\qquad u_v=\beta_v-1.
+```
+The centered exponential remainder gives $`|u_v|\le t^2/2`$, and $`|\beta_v|\le1`$. At leaves $`u_v=0`$. Write $`M_v=(\beta_{v+}+\beta_{v-})/2`$, $`D_v=(\beta_{v+}-\beta_{v-})/2`$, and $`E_v=M_v-\beta_v`$. Then
+```math
+\beta_v=\cos(ta_v)M_v+i\sin(ta_v)D_v,\qquad
+|E_v|\le t^2a_v^2/2+t|a_v||D_v|.
+```
+The conditional difference in $`|u|^2`$ is
+```math
+\tfrac12(|u_{v+}|^2+|u_{v-}|^2)-|u_v|^2
+ =|D_v|^2+|E_v|^2+2\mathrm{Re}(\overline{u_v}E_v)
+ \ge\tfrac12|D_v|^2-t^4a_v^2.
+```
+Indeed $`2|u_v||E_v|\le(t^4/2)a_v^2+t^3|a_v||D_v|`$, then use $`2xy\le x^2+y^2`$ and $`t\le1`$. Telescoping this inequality on each subtree, with terminal values zero, proves
+```math
+\sum_{v\subseteq u}m_v|D_v|^2\le2t^4m_u.
+```
+
+Set $`c_v=\langle h_v,D_fq_v\rangle`$, where $`D_f`$ multiplies leaf coordinates by $`f`$. The signed child means give
+```math
+e^{-itB_v}c_v=\cos(ta_v)D_v+i\sin(ta_v)M_v.
+```
+The Carleson norm of $`r_v=e^{-itB_v}c_v/(it)-a_v`$ is at most $`\sqrt2t+t^2/2+t^2/6\le3t`$. The first term follows by the conditional telescoping estimate. The others use $`|M_v-1|\le t^2/2`$, $`|a_v|\le1`$, and the sine remainder. The Carleson norm is the supremum over $`u`$ of $`(m_u^{-1}\sum_{v\subseteq u}m_v|r_v|^2)^{1/2}`$. Therefore
+```math
+\left\|P_a-\frac{-i}{t}D_{e^{-itB_v}}P_c\right\|\le6t.
+```
+Use row multiplier 1 on the extra root. The complex coefficients $`b_v=c_v/t`$ satisfy the same Carleson bound by subtree Haar Parseval and the Lipschitz bound for unit phases:
+```math
+\sum_{v\subseteq u}m_v|c_v|^2
+ =m_u\mathbb E_u|f-\mathbb E_u f|^2
+ \le m_u\mathbb E_u|f-e^{itB_u}|^2\le t^2m_u.
+```
+
+### Separate strict ancestry with a fixed number of masks
+
+Let $`A=H^\dagger D_fH/t`$. Its strict lower triangle equals $`P_b`$ by restriction of a signed ancestor Haar vector to a descendant interval. The matrix is complex symmetric because $`H`$ is real. Incomparable nodes have zero overlap. The periodic mask proof in [the bounded-density compiler](#bounded-density-scalar-transfer) applies to $`|b_v|^2`$ with Carleson constant one.
+
+Choose a fixed bin width $`\lambda\gt 0`$. Assign each node a nondecreasing bin label from its cumulative ancestor energy including itself. Give the extra root label zero. Use a common offset in $`(0,\lambda/2)`$ that avoids all bin boundaries. At finite $`n`$ one can test $`N+1`$ rational offsets in parallel by certified refinement, since at most one offset per energy is excluded.
+
+Write $`P_s`$ for the entries of $`P_b`$ whose row label exceeds the column label by $`s`$. The $`s=0`$ block has norm at most $`2\sqrt\lambda`$ by Carleson embedding within each same-label packet. Distinct packets of the same label have disjoint top intervals. For $`s\ge1`$, each input packet wavelet is constant on a first-exit subtree, and the energy at an exit overshoots its first boundary by at most 1. Retained output rows need at least $`(s-1)\lambda-1`$ further energy. At each stop of accumulated energy at least 4, the stopped subtrees have total mass at most a quarter of the starting mass by the Carleson estimate, with overshoot at most 1. For each subsequent stop repeat from the new root. The final Carleson estimate on the union of stopped subtrees gives
+```math
+\|P_s\|\le2^{-k_s},\qquad k_s=\max\{0,\lfloor((s-1)\lambda-1)/5\rfloor\}.
+```
+The input bound uses signed Haar synthesis within each packet. Transpose preserves spectral norm for a complex matrix, so the same bound applies if a periodic mask passes an upper block.
+
+For even $`M`$, let $`\Pi_r`$ select entries with label $`r\bmod M`$. Select ordered residue pairs with row minus column in $`\{1,\ldots,M/2-1\}\pmod M`$. Then
+```math
+\widetilde P_b
+ =\sum_{(r-s)\bmod M\in\{1,\ldots,M/2-1\}}\Pi_r A\Pi_s,\qquad
+\|\widetilde P_b-P_b\|\le2\sqrt\lambda +2\sum_{s\ge M/2}2^{-k_s}.
+```
+Fix $`\lambda`$ and $`M`$ for this error at most $`\epsilon/4`$, and choose $`t\le\epsilon/24`$ for the coefficient estimate. The operator
+```math
+A_{\rm mask}=-\frac{i}{t}D_{e^{-itB_v}}
+ \sum_{(r-s)\bmod M\in\{1,\ldots,M/2-1\}}\Pi_rH^\dagger D_fH\Pi_s
+```
+has $`\|A_{\rm mask}-P_a\|\le\epsilon/2`$. Its number $`J`$ of terms depends only on $`\epsilon`$.
+
+### Native block encoding and the remaining triangle
+
+Suppose each prescribed $`a`$-bit Boolean sign table, at each fixed accuracy, has a full initialized-isometry source with a uniformly bounded clean count, $`T,w=O(2^{a/2})`$, $`G=O(2^a)`$, and a nondecreasing native depth envelope $`d(a)`$. Use the lifted table on $`a+1`$ bits, an output Hadamard, and [bounded-clean promotion](DIRTY_PROMOTION_OF_CLEAN_QUERIES.md#4-approximate-clean-return-still-gives-a-full-operator-query) to obtain a complete XOR on arbitrary target and helper inputs at the same asymptotic resource orders and zero initialized inputs. The balanced compiler supplies $`H`$ at any fixed tolerance used below with one initialized reference qubit and $`O_\epsilon(\log\log(n+4))`$ depth. Include its actual adjoint.
+
+Each $`\Pi_r`$ is a compression of an XOR into an initialized projection flag. Its truth bit is one precisely when the logical label is outside the selected residue. Use separate row and column flags. Approximate the two unit-modulus diagonals by fixed angle-grid macros. A phase $`e^{i\theta g(x)}`$ uses a synthesized $`U_\theta=e^{-i\theta Z/2}`$ on a dedicated initialized pulse bit. Apply it in the chronological word $`U_\theta^\dagger,Q_g,U_\theta,Q_g^\dagger`$. This returns the ideal pulse and cancels the common synthesis phase. Include a constant-size term enable in each Boolean table. The inactive ideal macro is identity on occupied flags. For a selected $`H^\dagger D_fH`$, guard $`D_f`$ alone. This avoids controlling the native reference word. Replace the approximate diagonal macros by their ideal operators first. The reference word and its actual adjoint then cancel on disabled terms. On enabled ideal trajectories the other primitives leave the dedicated reference bit initialized.
+
+Let $`J'`$ be the least power of two at least $`J`$. Prepare a uniform selector on $`J'`$ labels, use an enabled term at each valid label, flip one projection flag at padding labels to give zero compression, and reverse the actual selector. Reuse the same projection and pulse flags across SELECT factors. The scalar $`-i`$ is the literal Clifford word $`YXZ=-iI`$. The ideal compression equals $`A_{\rm mask}/\alpha`$ with $`\alpha=J'/t`$. Reserve $`\epsilon/(2\alpha)`$ for the sum of errors in the finitely many elementary operator or initialized-isometry substitutions. The residual from the masked operator is at most $`\epsilon/2`$. Thus the actual compression $`\widehat A`$ satisfies $`\|\alpha\widehat A-P_a\|\le\epsilon`$. The ideal hybrid returns the reference and pulse flags at their respective boundaries. The projection and selector registers are acceptance flags. Their return outside acceptance is not assumed.
+
+At fixed tolerance the whole block encoding uses a fixed number of initialized bits and scalar/reference calls, $`T,w=O_\epsilon(\sqrt N)`$, $`G=O_\epsilon(N)`$, and $`D_T=O_\epsilon(d(n+C_\epsilon)+\log\log(n+4))`$, including actual inverses. All extra enable bits and flags have bounded arity. Classical preprocessing is certified and terminates, with no efficiency requirement.
+
+### Why the reverse triangle needs a different assembly
+
+The reverse triangle uses the target conditional roots. The same local
+multiplication coefficient can become small in the target basis. With
+child fractions $`\ell,r`$, a bounded diagonal phase g has
+$`|\langle h_v^\mu,D_gq_v^\mu\rangle|\le2\sqrt{\ell r}`$.
+If each child is internally balanced and $`\ell\to0`$, the desired
+reverse coefficient $`|\langle h_v,q_v^\mu\rangle|`$ instead tends
+to $`1/\sqrt2`$. A constant number of these local multiplication
+coefficients with bounded normalization cannot supply it.
+
+Recovering the whole relative unitary from a fixed-error approximation
+to the reference-side triangle and diagonal is also unstable. Fix every
+proper-subtree rotation to the same angle $`\theta\in(0,\pi/4)`$.
+The two child root overlaps against the balanced reference both equal
+$`s=((\cos\theta+\sin\theta)/\sqrt2)^{n-1}`$. Compare top angles
+$`\alpha\in(0,\pi/4)`$ and $`\beta=\pi/2-\alpha`$. The two relative
+diagonals agree, including the global root and top marker, which have
+diagonal entry $`s(\cos\alpha+\sin\alpha)/\sqrt2`$. All proper
+triangle rows agree. The sole differing entry is in the top-marker
+row and global-root column, of absolute difference
+$`\sqrt2s(\cos\alpha-\sin\alpha)`$. Yet the two relative unitaries
+are at distance $`2\sin((\beta-\alpha)/2)`$, the distance of the
+top plane rotations, since the rest of their frame words coincide.
+This rules out a dimension-uniform stable reconstruction from just
+those two blocks at fixed precision. It leaves target-dependent
+references and assembly using more of the prescribed frame data open.
+A paid representation of the reverse triangle is the next operation
+for this decomposition.
+
+<a id="uniform-root-overlap-supplies-lookup"></a>
+
+### Uniform conditional overlap already supplies scalar lookup
+
+Fix $`0\lt\sigma\le1`$. Suppose a terminating reference compiler supplies,
+for each strictly positive target, a positive reference whose normalized
+local roots overlap the target's by at least sigma on every subtree.
+At every fixed requested tolerance suppose it emits the reference with
+one clean input, $`T,w=O(\sqrt N)`$, $`G=O(N)`$, and nondecreasing native
+depth envelope $`d(n)`$, including the actual inverse. Then arbitrary
+Boolean scalar signs have a zero-clean compiler at every fixed tolerance
+with the same asymptotic budgets and depth $`O(d(a+O_\sigma(1)))`$ on a
+address bits.
+
+Set $`s=\sigma/2`$ and choose a fixed $`k`$ with $`(1-s^2)^k\le s^2/2`$.
+For an arbitrary table $`f(x)`$ on $`a`$ bits, append $`k`$ logical bits.
+Below prefix $`x`$, set every target angle to $`\vartheta`$ for $`f(x)=0`$
+and to $`\pi/2-\vartheta`$ for $`f(x)=1`$. Choose a fixed positive
+$`\vartheta\lt \sigma/(2\sqrt k)`$ and balanced angles above those blocks.
+At any subtree within block $`x`$ the target local root is a product,
+within distance $`\sigma/2`$ of its extreme leaf with all bits $`f(x)`$.
+Indeed the squared distance at height $`j\le k`$ is
+$`2(1-\cos^j\vartheta)\le j\vartheta^2`$. Hence each reference local root has amplitude at
+least $`s`$ on that extreme leaf.
+
+Write $`q_x`$ for the reference root on the whole block and
+$`p_x=|\langle x0^k,q_x\rangle|^2`$. Then $`p_x\ge s^2`$ for
+$`f(x)=0`$. For $`f(x)=1`$, every subtree visited along the all-zero
+path has rightmost leaf mass at least $`s^2`$, so each left transition
+has conditional mass at most $`1-s^2`$. Multiplying gives $`p_x\le s^2/2`$.
+Both estimates hold for every admissible reference.
+
+Let $`H`$ be the complete reference and $`\Pi=I_x\otimes |0^k\rangle\langle0^k|`$.
+The exact projector and its reflection are
+```math
+P=H\Pi H^\dagger=\bigoplus_x|q_x\rangle\langle q_x|,\qquad
+I-2P=H(I-2\Pi)H^\dagger .
+```
+The upper layers act within the initial zero-suffix span. The remaining
+layers map each block anchor to its local root. This proves the projector
+identity even when the reference mixes the prefix in its upper layers.
+
+Set $`\theta=3s^2/4`$. Apply $`H^\dagger`$ and rotate a decision bit c
+by an angle selected by $`\Pi`$. Choose the two fixed rotations so that
+the expectation of $`Z_c`$ from c zero is $`1-\theta`$ on the
+selected branch and $`-\theta`$ on its complement. This is a
+fixed-arity controlled rotation. If J initializes the suffix,
+reference bit and c, then
+```math
+J^\dagger V^\dagger Z_c VJ
+=\mathrm{diag}_x(p_x-\theta)\otimes I_{\mathrm{work}}.
+```
+This ideal decision word V gives the correct sign and a gap of
+at least $`s^2/4`$.
+
+Apply the [same-signal signed-gap filter](PRESCRIBED_SCALAR_TABLES.md#one-clean-decision-source)
+with $`S=2JJ^\dagger-I`$ and $`R=V^\dagger Z_c V`$. The two-reflection
+proof uses the plus-one space of S as the initialized code. The
+Hermitian part of RS commutes with both reflections and restricts
+to the displayed compressed observable on the code. The Jordan-block
+calculation and the complete error estimate therefore use phases
+$`e^{i\phi S}`$ on the fixed-size zero code. To pay their literal phase,
+apply $`e^{i\phi S\otimes Z_p}`$ on one extra zero tag p using its
+commuting Pauli Z expansion. This uses $`k+3`$ initialized bits,
+independent of the filter degree.
+
+Replace the ideal reference and its inverse by the emitted word and
+its actual inverse. Every ideal step preserves the dedicated
+reference bit in zero, even when the suffix and decision bit are
+occupied. The reference compiler's error bound applies on this
+larger code at every substitution. At fixed final tolerance the
+filter degree and clean allocation are fixed, so sufficiently small
+fixed substitution errors give the complete filtered sign.
+
+Apply this to the explicit lifted table $`t f(x)`$, conjugate by Hadamards
+on $`t`$, and use [bounded-clean XOR promotion](DIRTY_PROMOTION_OF_CLEAN_QUERIES.md#4-approximate-clean-return-still-gives-a-full-operator-query).
+Its sector cover charges the formerly initialized suffix and signals
+as arbitrary dirty work and returns them. The final Pauli echo converts
+the promoted XOR to a zero-clean scalar sign. All source calls and
+reversals are paid. Their arity is at most $`a+k+1`$, and all multiplicities
+and local overheads are fixed by $`\sigma`$ and the requested tolerance.

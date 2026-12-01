@@ -16,6 +16,59 @@ def _choi_state(program):
 
 
 class FixedBoundaryDecisionTests(unittest.TestCase):
+    def test_asymmetric_gaussian_endpoints_and_relative_choi_decoder(self):
+        identity = np.eye(2, dtype=complex)
+        pauli_x = np.array([[0, 1], [1, 0]], dtype=complex)
+        pauli_y = np.array([[0, -1j], [1j, 0]], dtype=complex)
+        pauli_z = np.diag([1., -1.])
+        hadamard = (pauli_x + pauli_z) / np.sqrt(2)
+        phase = np.diag([1., 1j])
+        controlled_z = (np.eye(4), np.diag([1., 1., 1., -1.]))
+        signal = np.kron(pauli_z, identity)
+        initialization = np.eye(4)[:, :2]
+
+        for table in range(4):
+            input_constant, output_mask = divmod(table, 2)
+            orientation = (-1) ** (input_constant ^ output_mask)
+            program = np.kron(np.diag([1., np.exp(1j * orientation * np.pi / 4)]),
+                              identity)
+            choi = _choi_state(program)
+            input_anchor = np.kron(pauli_y, (identity, pauli_z)[input_constant])
+            output_anchor = np.kron(pauli_x, identity)
+            input_anchored_program = _choi_state(program @ input_anchor)
+            output_anchored_program = _choi_state(output_anchor @ program)
+            for address in range(4):
+                with self.subTest(table=table, address=address):
+                    x, y = divmod(address, 2)
+                    input_round = x ^ input_constant
+                    output_round = y ^ (output_mask * x)
+                    input_frame = (controlled_z[input_round]
+                                   @ np.kron(phase @ hadamard, identity)
+                                   @ np.kron((identity, pauli_x)[y], identity))
+                    output_frame_adjoint = (controlled_z[output_round]
+                                            @ np.kron(hadamard, identity))
+                    source = output_frame_adjoint.conj().T @ program @ input_frame
+                    input_probe = input_frame @ signal @ input_frame.conj().T
+                    output_probe = (output_frame_adjoint @ signal
+                                    @ output_frame_adjoint.conj().T)
+                    np.testing.assert_allclose(
+                        input_probe, (-1) ** y * np.kron(pauli_y, (identity, pauli_z)[input_round]),
+                        atol=1e-12)
+                    compression = (initialization.conj().T @ source.conj().T
+                                   @ signal @ source @ initialization)
+                    bias = np.trace(compression) / 2
+                    decoded = np.vdot(choi, np.kron(input_probe.T, output_probe) @ choi)
+                    relative_input = input_probe @ input_anchor
+                    relative_output = output_probe @ output_anchor
+                    relative_decoded = np.vdot(
+                        input_anchored_program,
+                        np.kron(relative_input.T, relative_output) @ output_anchored_program)
+                    wrong_transpose = np.vdot(choi, np.kron(input_probe, output_probe) @ choi)
+                    expected = ((-1) ** y * -orientation / np.sqrt(2)
+                                if input_round == output_round else 0)
+                    np.testing.assert_allclose([bias, decoded, relative_decoded, wrong_transpose],
+                                               [expected, expected, expected, -expected], atol=1e-12)
+
     def test_complex_boundary_requires_the_transposed_choi_factor(self):
         pauli_x = np.array([[0, 1], [1, 0]], dtype=complex)
         pauli_y = np.array([[0, -1j], [1j, 0]], dtype=complex)

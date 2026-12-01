@@ -2316,3 +2316,381 @@ and Pauli centralizers, a literal logical-target lift with its native ledger,
 and the same-code Clifford counterexample. The hierarchy induction, all-size
 centralizer proof, universal echo reduction and description/error bounds are
 analytic.
+
+<a id="causal-cones-of-returned-probes"></a>
+
+## 12. Large causal cones for individual returned probes
+
+Let $`M=2^a=N/2`$ be the size of the typical deepest-corner table,
+and fix $`\eta\le1/64`$. Allow any fixed polynomial bound on the
+number k of clean inputs. With probability $`1-e^{-\Omega(M)}`$
+over the uniform table, the statements below hold simultaneously for
+every completed approximating word V and its actual inverse. Width,
+Clifford interlayers and address motion are arbitrary in the proof.
+
+Put the logical target in its Y eigenbasis by a fixed endpoint
+Clifford, pull the physical Clifford walls to the output, and write
+$`V=C E_q\cdots E_1`$. Each $`E_i`$ is the actual signed Pauli
+rotation through $`\pi/8`$ with axis $`A_i`$, up to a scalar that
+cancels in conjugation. Gates in a native band commute; fix any order
+within that band. For a clean-preserving Hermitian Pauli P, form the
+directed graph with an edge $`i\to j`$ when $`i\lt j`$ and
+$`\omega(A_i,A_j)=1`$. Start from all i with $`\omega(P,A_i)=1`$.
+Let $`I_P`$ be their forward closure, and let q_P be its number of
+occurrences, $`q_{P,j}`$ its number in band j, and
+$`D_P=q_P-\dim\mathrm{span}\{A_i:i\in I_P\}`$ its axis nullity.
+For the actual inverse, the axes are reversed and conjugated by C,
+the signed angles are reversed, and the final Clifford is $`C^\dagger`$.
+Thus the graph reverses, with new seeds given in the original axis
+coordinates by $`\omega(C^\dagger P C,A_i)=1`$.
+
+**Causal count.** If P translates any logical address bit or the
+target eigenbit, then $`q_P=\Omega(\sqrt M)`$. Under a simultaneous
+total T-count cap $`T\le K\sqrt M`$, for fixed K, also
+
+```math
+D_P=\Omega_K(\sqrt M),\qquad
+q_P-\max_j q_{P,j}=\Omega_K(\sqrt M),\qquad
+q_P^2-\sum_jq_{P,j}^2=\Omega_K(M).
+```
+
+**Output address span.** In the full physical Pauli space let
+$`\mathcal Z_A`$ be the logical address Z span and
+$`\mathcal Z_0=\mathrm{span}(Z_{\mathrm{target}},Z_{\mathrm{clean}})`$
+be the sliced target and clean Z span. Write
+$`\mathcal S_P=\mathrm{span}\{A_i:i\in I_P\}`$.
+Unless P translates both the address by a nonzero vector u and the
+target eigenbit, every translating P satisfies
+
+```math
+C^\dagger\mathcal Z_A C\ \subseteq\
+\mathcal S_P+C^\dagger\mathcal Z_0 C .
+```
+
+When P translates both, the same statement holds for
+$`\{Z_A^z:u\cdot z=0\}`$ in place of $`\mathcal Z_A`$.
+This necessity is independent of the T-count cap.
+
+### Actual pruning and the complete-output comparison
+
+At any chronological step, every Pauli term entering gate j has
+label P plus a sum of axes whose rotations have already contributed a
+turn. By induction those axes lie in $`I_P`$. For $`j\notin I_P`$,
+the seed condition and absence of edges from reachable earlier axes
+therefore make every incoming term commute with $`A_j`$. Delete j
+from this observable computation. The literal remaining rotation word
+$`U_P`$ satisfies
+
+```math
+V P V^\dagger=C U_P P U_P^\dagger C^\dagger .
+```
+
+No returned-action premise on an intermediate circuit is used. Define
+the complex profile on the initialized clean sector by
+
+```math
+h(x)=\tau_D\langle x,0,0^k|P^\dagger V P V^\dagger|x,0,0^k\rangle .
+```
+
+Here the first zero is the target eigenbit and $`\tau_D`$ is the
+normalized dirty trace. Let (u,v) be the translation of the address
+and target eigenbit. The ideal scalar profile is
+$`\xi_{u,v}(x)=i^{f(x)+(-1)^{v+1}f(x+u)}`$ for V and its
+complex conjugate for the inverse. The initialized error of the
+actual inverse is at most eta by the [inverse identity](BOOLEAN_QUERY_FRAME_REDUCTION.md#approximation-leakage-and-the-actual-inverse).
+The exact P preserves the initialized code. Substituting the two
+ideal calls in order therefore gives $`|h(x)-\xi_{u,v}(x)|\le2\eta`$
+on every x, including after arbitrary dirty averaging.
+
+For $`r_x=(-1)^{f(x)}`$, set
+$`v_{u,+}=(r_x+r_{x+u})/2`$ and
+$`v_{u,-}=(r_{x+u}-r_x)/2`$.
+If v=1, the real part of xi is $`v_{u,+}`$.
+If v=0 and u is nonzero, the imaginary part is $`v_{u,-}`$.
+Reverse orientation may negate the chosen quadrature. For nonzero u,
+each support has density at least one third except on an event of
+probability at most $`2M e^{-M/36}`$. Indeed each unordered address
+pair contributes independently, with equal probabilities of equal
+and unequal signs. At u=0 the plus challenge has full support.
+
+### Count completed profiles and constant-error surrogates
+
+First regard the address, target eigenbit and k clean values as
+m=a+k+1 variable computational inputs. For a Walsh character $`L_z`$
+on those coordinates, the ambient Fourier coefficient is
+
+```math
+\tau\!\left(P U_P^\dagger(C^\dagger L_zP^\dagger C)U_P\right).
+```
+
+The [exact axis-nullity code](AXIS_TRAJECTORY_BIAS.md#total-axis-nullity-net)
+applies to $`U_P^\dagger`$ with fixed endpoint P and affine input Pauli probe
+$`C^\dagger L_zP^\dagger C`$. Multiplication and Clifford conjugation
+give its literal phase modulo four with quadratic carry data. The
+adjoint preserves occurrence count and axis nullity. The code stores
+the affine endpoint solution space and the activation and
+turn maps on it. Its length is
+$`O(m^2+(m+D_P+1)(q_P+1))`$, independent of width or the cost of C.
+The decoder restricts the clean and target coordinates to zero
+after exact ambient Walsh reconstruction.
+
+The same count applies to a different word and affine probe endpoint
+whose decoded complex profile g is within normalized $`L^2`$ error
+$`1/4`$ of h. Thus the count lower bound also applies to these
+constant-error surrogate words. In fact g is within $`9/32`$ of
+the ideal xi. Take its appropriate real or imaginary quadrature,
+adjust the inverse sign if needed, and clip to $`[-1,1]`$. For the
+selected challenge with support fraction $`s\ge1/3`$, its signed
+correlation with this clipped profile is at least
+$`s-(9/32)\sqrt{s}\gt1/6`$.
+
+For any fixed clipped function g_0, the correlation with either
+challenge is a weighted sum of the independent r_x. Each weight
+has absolute value at most 1/M, by shifting the second term in the
+definition of the challenge. Consequently the probability of
+absolute correlation at least 1/8 is at most $`2e^{-M/128}`$.
+Union over the translations, quadratures, orientations and polynomially
+many k values. If the exact code length is at most $`M/(256\ln2)`$,
+these factors still give exponential decay in M. Taking q_P below a
+sufficiently small constant times $`\sqrt M`$ gives this contradiction
+since $`D_P\le q_P`$ and m is polynomial in a. With q_P bounded by
+$`K\sqrt M`$, the same contradiction follows by taking D_P below a
+sufficiently small K-dependent multiple of $`\sqrt M`$. Each retained
+band is an independent axis list. Hence $`D_P\le q_P-\max_j q_{P,j}`$,
+and $`\sum_jq_{P,j}^2\le q_P\max_j q_{P,j}`$ gives the stated band
+distribution requirement.
+
+As a graph consequence, for every forward-closed occurrence set S
+whose count is below the causal threshold, the logical address and
+target Z span is contained in the span of the axes outside S and the
+clean Z labels. Otherwise a Pauli in the symplectic annihilator of
+that span can be chosen to translate a logical coordinate. All its
+seeds and descendants lie in S. With the total T-count cap, the same
+conclusion holds when S has axis nullity below the nullity threshold,
+since nullity is monotone under adding occurrences.
+
+### Use the terminal Fourier support directly
+
+The sliced coefficient $`\widehat h(z)`$ can be nonzero only if the
+ambient endpoint match holds for some clean and target Walsh labels.
+By the pruning identity this requires
+
+```math
+C^\dagger Z_A^z C\ \in\ (P+C^\dagger P C)
+  +\mathcal S_P+C^\dagger\mathcal Z_0 C,
+```
+
+where the expression uses binary Pauli labels. Thus the Fourier
+support lies in one affine coset of the subspace H of addresses z
+whose $`C^\dagger Z_A^z C`$ belongs to the homogeneous span on the
+right. The same statement holds for the inverse with its actual final
+Clifford and retained axes.
+
+For a unit-modulus profile xi, its squared Fourier mass in the
+hyperplane $`z\cdot d=e`$, with $`d\ne0`$, is
+
+```math
+\tfrac12\left(1+(-1)^e\,\mathbb E_x\overline{\xi(x)}\xi(x+d)\right).
+```
+
+The correlation is real because translation by d is an involution.
+If u=0 and v=1, xi is r, and this correlation is within 1/8 of zero
+simultaneously for all nonzero d with exponentially high probability.
+If u is nonzero and d is different from u, the two factors at x and
+x+d depend on disjoint address pairs. Each has mean of modulus 1/2,
+so the correlation has mean 1/4. The averages over the four-element
+cosets of $`\mathrm{span}(u,d)`$ are independent and bounded
+by one, giving deviation at most 1/8 with the same probability order
+after union over all u,d. When $`d=u\ne0`$ and v=0 the correlation is
+the address-pair average of $`r_xr_{x+u}`$, within 1/8 of zero.
+When $`d=u\ne0`$ and v=1, xi is invariant under the translation by u.
+In this last case all its Fourier mass lies in $`u^\perp`$.
+
+Every excluded halfspace in these comparisons has mass at least
+5/16, except the odd hyperplane with normal u in the invariant case.
+The complete profile error is at most $`2\eta`$, so its square is
+less than 5/16. A proper coset of H is contained in an affine
+hyperplane for every nonzero member of $`H^\perp`$. The only
+possible proper coset is therefore $`u^\perp`$ in the invariant
+case. This proves the output-span necessity and requires no count
+on dense axis data.
+
+### Small activation allows a certified deletion
+
+For the actual unpruned chronological observable $`O_{i-1}`$ before
+gate i, let $`p_i`$ be its normalized Hilbert--Schmidt mass on
+Paulis anticommuting with $`A_i`$. The norm of
+$`E_iO_{i-1}E_i^\dagger-O_{i-1}`$ is exactly
+$`2\sin(\pi/8)\sqrt{p_i}`$. On the anticommuting projection this
+follows by expanding the rotation: left multiplication by $`-iA_i`$
+has zero real inner product with the unrotated vector. Drop gates in
+reverse chronological order, keeping the original prefix at each
+replacement, and add the resulting norm bounds. Restricting an
+observable to the profile slice above costs at most $`2^{(k+1)/2}`$
+in normalized $`L^2`$, by Jensen on the dirty trace and the slice's
+fraction $`2^{-(k+1)}`$ of computational basis states. Therefore
+omitting gates with
+
+```math
+2^{(k+1)/2}\,2\sin(\pi/8)\sum_{i\ \mathrm{omitted}}\sqrt{p_i}\le1/4
+```
+
+gives a surrogate to which the count applies. This provides an
+approximate pruning test alongside the exact graph closure.
+
+### Scope and a dense identity control
+
+For even $`w\ge4`$ let the first axis list be all $`Z_i`$ and the
+second list be $`X_{\mathbf 1+e_i}`$. Both lists are independent:
+the binary matrix of the second is $`I+\mathbf1\mathbf1^T`$ and
+its square is I. Let A,B be their physical signed T bands, and use
+the literal chronology $`A,B,B^\dagger,A^\dagger`$. The product
+is identity. All logical diagonal coordinates belong to the A span.
+Any translating probe seeds at least one first A occurrence. Its
+cone includes at least w−1 occurrences in each B band and all last
+A occurrences. In both orientations the retained axis nullity is
+at least w−1 from the repeated B labels, and the terminal A span
+contains the address Z coordinates. At $`w=\Theta(\sqrt M)`$ this
+word obeys the square-root T and width budgets and quadratic
+Clifford budget in w. The geometry-only criteria therefore leave
+constant-depth, large-cone controls with trivial terminal profiles.
+The constant-error surrogate criterion excludes such a replacement
+for a genuinely random returned table. A growing depth bound still
+needs an independent reason that every small-depth returned word
+admits a short terminal profile description or surrogate.
+
+<a id="two-boundary-cones-of-returned-probes"></a>
+
+### A forward and reverse cone must share many actual gates
+
+Use the preceding assumptions and fix a clean-preserving Pauli P
+which flips the target eigenbit with zero address translation. Let Q
+be any clean-preserving Pauli whose address translation d is nonzero.
+In the pulled Clifford frame, let F be the forward cone from P as
+above. Take B to be the reverse cone seeded by $`Q'=C^\dagger Q C`$
+and by all pulled-back address, target and clean Z generators.
+That is, seed any occurrence anticommuting with at least one of
+these fixed Paulis and take its ancestors in the chronological graph.
+For typical returned tables every such pair has
+$`|F\cap B|=\Omega(\sqrt M)`$ in both native orientations. This
+applies without a bound on the total T-count or dirty width.
+
+Let $`A=VPV^\dagger`$. Its ideal action on the code is $`r_xP`$,
+within initialized error $`2\eta`$. The four-factor probe
+
+```math
+h_2(x)=\tau_D\langle x,0,0^k|A Q A Q|x,0,0^k\rangle
+```
+
+therefore approximates $`(-1)^{\omega(P,Q)}r_xr_{x+d}`$ pointwise
+within $`4\eta`$. In this comparison use the two ideal A calls in
+right-to-left order. They and Q preserve the initialized sector, so
+the actual error vectors are propagated only by unitary operators.
+The target sign follows from commuting the two r factors through
+the Paulis. P preserves the address and Q translates by d. The
+actual inverse has the same ideal P action and admits the same
+argument.
+
+For an ambient Walsh label $`L_z`$, put $`R'_z=C^\dagger L_z C`$.
+The coefficient of the four-factor probe is exactly
+
+```math
+\tau\!\left[R'_z (U_F P U_F^\dagger)Q'
+                 (U_F P U_F^\dagger)Q'\right].
+```
+
+Here $`U_F`$ is the physical rotation subword retained by exact
+forward pruning. By cyclically conjugating the entire trace the
+same coefficient is
+
+```math
+\tau\!\left[(U_F^\dagger R'_z U_F)P
+ (U_F^\dagger Q' U_F)P(U_F^\dagger Q' U_F)\right].
+```
+
+Apply exact reverse pruning to this restricted physical order, for
+Q' and all $`R'_z`$ simultaneously. The individual seed sets for
+products $`R'_z`$ are subsets of the union of the seeds for their
+generators. The reverse union within F is exactly $`F\cap B`$:
+every forward path from a member of F to a terminal seed stays in
+F by forward closure. Thus the coefficient is unchanged after
+replacing each $`U_F`$ by $`U_{F\cap B}`$ in the last expression.
+Conjugating this new trace back puts it in the first form with
+$`U_{F\cap B}`$. There is no substitution of an occupied-code
+representative through an unchecked suffix.
+
+The resulting coefficient has the usual affine-probe form with
+conjugator $`U_{F\cap B} P U_{F\cap B}^\dagger`$, fixed Pauli Q'
+and affine Pauli $`Q'R'_z`$. The conjugator is Hermitian and has
+at most $`2|F\cap B|`$ signed Pauli rotations after pulling out P.
+Write $`q=|F\cap B|`$ and let $`q_j`$ be its occurrence counts
+in the physical bands. A second description of all z uses
+```math
+O\left(m^2+(m+1)q+q^2-\sum_j q_j^2\right)
+```
+bits. Choose basis labels greedily from the retained axes, P, Q' and
+the pulled-back Z generators, adding the endpoint labels last. Record
+the signs or ordered phases of the listed Paulis and the binary
+coordinates of the dependent labels. The largest retained band is
+independent, so at most $`q-\max_jq_j`$ axis labels need coordinates.
+The endpoint coordinates and their pairings cost $`O((m+1)(m+q+1))`$
+bits. Among axis basis labels only cross-band pairings can be nonzero.
+The record reconstructs products of the basis Paulis using their
+commutation signs and squares. Expand each rotation in I and its
+axis. In the normalized trace, only products with zero combined
+label contribute, with exactly the recorded phase. This counts the
+actual signed word and the sliced profile without embedding the
+axes in a physical width. The dependency cost is absorbed because
+$`q(q-\max_jq_j)\le q^2-\sum_jq_j^2`$.
+
+In particular there is an $`O((m+q+1)^2)`$-bit record. If
+$`q=O(\sqrt M)`$, the same argument below forces
+$`q^2-\sum_jq_j^2=\Omega(M)`$ within the intersection. For
+fixed nonzero d the pair products $`r_xr_{x+d}`$ are independent
+Rademacher variables on the unordered address pairs. For a fixed
+clipped real profile each weight in their correlation has absolute
+value at most $`2/M`$, so the tail at constant threshold is
+$`e^{-\Omega(M)}`$. A profile with the stated error, even with an
+additional $`1/4`$ normalized $`L^2`$ surrogate error, has constant
+correlation since the ideal pair sign has unit norm. The same
+union bound therefore proves the intersection-size claim.
+
+This requirement is stronger than the separate one-sided causal
+and output-span tests. The following identity control has large
+one-sided cones and the full one-sided output spans. Use two
+disjoint pads of the form $`A,B,B^\dagger,A^\dagger`$, on target
+plus dirty wires and on address plus a different dirty bank. Each
+bank has an even number $`w=\Theta(\sqrt M)`$ of dirty wires. In
+each pad let A contain the dirty Z basis plus one axis
+$`Z_{\mathrm{logical}} Z_{\mathrm{dirty}}`$ for each logical
+coordinate, with distinct designated dirty wires. Let B be the
+dirty-only dense X band from the earlier control. These are
+independent lists. Every A axis has a nonzero dirty Z label.
+Any logical translation pairs nontrivially with an A axis in some
+pad, spreading to at least w−1 axes in both of its B bands in
+either orientation. Both pads preserve every computational
+logical and clean Z.
+
+Add a constant number of logical Z bases as independent native
+bands, each followed by its actual inverse. These isolated tag
+axes can be chosen so that for each nonzero logical translation
+the activated tags span the full logical Z space. To see existence,
+let $`s=a+1`$ and choose six independent uniform bases on s bits.
+For two independent nonzero vectors p,q the two binary images
+under a uniform basis are a uniform ordered independent pair.
+The probability they have disjoint supports is at most
+$`3^s/((2^s-1)(2^s-2))\le4(3/4)^s`$. A union bound over all p,q
+for six bases tends to zero. For p=q a basis already has a
+nonzero entry in their common image. This supplies the claimed
+tag span for every translation. The tags commute with all pad
+axes and remain isolated. The physical width and count remain
+$`O(\sqrt M)`$, the elementary Clifford count is $`O(M)`$, and
+the supplied depth is constant.
+
+For $`P=X_{\mathrm{target}}`$ and Q the first address X, the
+forward and backward pad cones belong to distinct pads. The
+terminal Z generators seed neither pad nor any tag. Thus their
+intersection consists only of a subset of the $`O(a)`$ tags.
+This control implements identity and has no random table action.
+It separates the two-boundary condition from the one-sided
+conditions without establishing a growing general depth floor.
