@@ -405,6 +405,64 @@ class WeightedHaarDepthTests(unittest.TestCase):
             error_budget += 2 * np.linalg.norm(lower * (offsets == offset), 2)
         self.assertLessEqual(np.linalg.norm(masked - lower, 2), error_budget + ATOL)
 
+    def test_unbalanced_relative_haar_triangle_from_a_bounded_phase(self):
+        weights = 2.0 ** np.array([-30, 0, -9, -2, 0, -24, -13, -8,
+                                    -7, -31, 1, -10, -19, -5, -2, -24])
+        size = len(weights)
+        nodes = list(_nodes(size))
+        haar, scaling, _, _ = _gauge(np.ones(size))
+        target = _weighted_frame(weights)
+        coefficients = np.sum(target * scaling, axis=0)
+        averages = scaling.T @ haar
+        lower = coefficients[:, None] * averages
+        depths, sizes = np.zeros(size, dtype=int), np.ones(size, dtype=int)
+        for marker, depth, _, length in nodes:
+            depths[marker], sizes[marker] = depth, length
+        strict = depths[:, None] > depths[None, :]
+        np.testing.assert_allclose((target.T @ haar) * strict, lower, atol=ATOL)
+
+        martingale = haar @ (coefficients * np.sqrt(sizes))
+        means = (scaling.T @ martingale) / np.sqrt(sizes)
+        time = 0.125
+        phase = np.exp(1j * time * martingale)
+        slopes = np.sum(haar * (phase[:, None] * scaling), axis=0)
+        row_phase = np.exp(-1j * time * means) / (1j * time)
+        recovered = row_phase * slopes
+        for _, _, start, length in nodes:
+            descendants = [marker for marker, _, child, child_length in nodes
+                           if start <= child and child + child_length <= start + length]
+            local_weights = weights[start:start + length]
+            overlap = np.sqrt(local_weights / local_weights.sum()).mean() * np.sqrt(length)
+            mass = sizes[descendants] / length
+            np.testing.assert_allclose(mass @ coefficients[descendants] ** 2,
+                                       1 - overlap ** 2, atol=ATOL)
+            self.assertLessEqual(mass @ abs(slopes[descendants] / time) ** 2, 1 + ATOL)
+            self.assertLessEqual(
+                mass @ abs(recovered[descendants] - coefficients[descendants]) ** 2,
+                (3 * time) ** 2 + ATOL)
+        normalized = recovered[:, None] * averages
+        uncentered = (slopes / (1j * time))[:, None] * averages
+        self.assertLess(np.linalg.norm(normalized - lower, 2),
+                        np.linalg.norm(uncentered - lower, 2) / 2)
+
+        # An ancestor's Haar restriction is nonzero exactly on its strict
+        # descendant rows. Add the current row's own energy separately.
+        ancestors = abs(averages) > ATOL
+        energies = ancestors @ abs(slopes / time) ** 2 + abs(slopes / time) ** 2
+        bin_width, modulus = 0.03, 64
+        labels = ((energies + bin_width / 3) // bin_width).astype(int)
+        offsets = labels[:, None] - labels[None, :]
+        self.assertLess(labels.max(), modulus // 2)
+        residue = offsets % modulus
+        mask = (residue > 0) & (residue < modulus // 2)
+        multiplication = haar.T @ (phase[:, None] * haar)
+        masked = row_phase[:, None] * (multiplication * mask)
+        self.assertTrue(np.any(mask & ancestors))
+        self.assertTrue(np.any((offsets == 0) & ancestors))
+        np.testing.assert_allclose(masked, normalized * (offsets > 0), atol=ATOL)
+        self.assertLessEqual(np.linalg.norm(masked - lower, 2),
+                             6 * time + 2 * np.sqrt(bin_width) + ATOL)
+
     def test_complete_lcu_amplification_literal_frame_and_all_work_return(self):
         for weights in ([1, 1, 1, 1], [0.94, 1.02, 1.07, 0.97]):
             fixture = _lcu_fixture(weights)

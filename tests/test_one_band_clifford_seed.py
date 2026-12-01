@@ -196,6 +196,35 @@ class OneBandCliffordSeedTests(unittest.TestCase):
                          [CO * Q2(2, -1), CO * Q2(2), CO * Q2(2, 1), CO * Q2(4),
                           CO * Q2(2, 1), CO * Q2(2), CO * Q2(2, -1)])
 
+    def test_dependent_commuting_axes_and_inactive_clifford_absorption(self):
+        width = 4
+        active_phase = []
+        # Seven dependent parity axes on three active wires give CCZ.
+        for mask in range(1, 8):
+            target = mask.bit_length() - 1
+            parity = [('CX', bit, target) for bit in range(target) if mask >> bit & 1]
+            gate = 'T' if mask.bit_count() % 2 else 'TDG'
+            active_phase += parity + [(gate, target)] + parity[::-1]
+
+        inactive_phase = [('S', 3), ('H', 3), ('CX', 1, 3), ('H', 3)]
+        diagonal = active_phase + inactive_phase
+        native_d = native_columns(width, diagonal)
+        inactive_x = _normal_matrix(width, 1 << 3, 0, 0)
+        inactive_image = _normal_matrix(width, 1 << 3, (1 << 3) | (1 << 1), 1)
+        self.assertEqual(multiply(multiply(native_d, inactive_x), adjoint(native_d)),
+                         inactive_image)
+
+        # The normalized Clifford mixes the inactive factor and sends Z0
+        # to Z0 Z1. It preserves the active span without permuting its axes.
+        normalized_clifford = [('CX', 1, 0), ('H', 3)]
+        self.assertEqual(_normal_image(0, 1, 0, normalized_clifford), (0, 3, 0))
+        clifford = inactive_phase + normalized_clifford + _inverse(inactive_phase)
+        actual_word = _inverse(diagonal) + clifford + diagonal
+        correction = [('H', 2), ('CX', 1, 2), ('H', 2)]
+        actual = native_columns(width, actual_word)
+        self.assertEqual(actual, native_columns(width, normalized_clifford + correction))
+        self.assertEqual(native_columns(width, _inverse(actual_word)), adjoint(actual))
+
     def test_actual_field_clifford_phase_needs_degree_four_modulo_four(self):
         # A real p=4 field shear on 16 arbitrary carrier wires. Only sparse
         # Pauli labels are propagated; no clean-input or dense-state shortcut.

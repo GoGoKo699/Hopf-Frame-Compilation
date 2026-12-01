@@ -15,14 +15,13 @@ be an arbitrary unitary, with unrestricted depth and arbitrary helpers.
 
 There is a separate native-depth restriction: for nine or more address
 bits, **every Clifford seed**, of any projective order, has copy error at
-least $`\sin(\pi/8)`$ when the copy has one physical T/T-dagger band.
-This second theorem permits noncommuting symplectic dynamics. Its proof
-uses robust one-band matching and a literal phase-degree bound.
+least $`\sin(\pi/8)`$ when the copy has commuting absorbed Pauli axes.
+The axes may be dependent and occupy any number of physical T bands.
+The proof uses the copy's Pauli subgroup and a literal phase-degree bound.
 
-These are restrictions on specified seed/copy pairs. They do not exclude
-all Clifford seeds with deeper copies, non-Clifford seeds, or the complete
-indicator by another source. They give no improved R96 bound or growing
-native-depth lower bound.
+The Clifford-seed case with noncommuting copy axes and the non-Clifford
+seed case remain open under these tests. R96 and the general depth gap
+retain their stated scopes.
 
 ## 1. Hypotheses and uniform error floor
 
@@ -198,84 +197,65 @@ Sections 1--3 supply the all-size result.
 <a id="arbitrary-clifford-seed-one-band-copy"></a>
 <a id="one-band-clifford-seed"></a>
 
-## 5. Every Clifford seed fails with a one-band copy at large address size
+<a id="commuting-axis-clifford-seed-copy"></a>
 
-Now specialize Q to the literal field CNOT shear, identity on every
-helper. Let R be **any Clifford**, with no involution or projective-order
-hypothesis, and let the proposed copy have the native form
+## 5. Every Clifford seed fails with commuting copy axes
 
-```math
-C=F D G,\qquad D=\prod_{i\in B}T_i^{\epsilon_i},
-\qquad \epsilon_i\in\{+1,-1\}.
-```
-
-F and G may jointly mix the carrier, physical output and arbitrary
-helpers. The active T coordinates are distinct physical wires. The
-complete copy error eta is defined exactly as in Section 1.
-
-**One-band theorem.** In this class,
+Let $`p`$ be the number of address bits, $`m=2^p`$, and let $`Q_x`$ be the literal CNOT field shear with identity on any additional arbitrary carrier wires. Let $`R`$ be any Clifford on the complete carrier A, and set $`R_x=Q_xRQ_x^\dagger`$. No order or Hermiticity assumption on $`R`$ is needed. The physical output bank Y has one qubit for each address. Consider an address-independent copy on A and Y of the form
 
 ```math
-p\ge9\quad\Longrightarrow\quad\eta\ge\sin(\pi/8). \qquad(5)
+C=F D G,\qquad D|z\rangle=\omega^{\phi(z)}|z\rangle,\qquad
+\omega=e^{i\pi/4},\qquad
+\phi(z)=c+\sum_{j}\epsilon_j\ell_j(z)\pmod 8.
 ```
 
-The statement allows unrestricted count and width and arbitrary
-reference entanglement. In particular, it does not assume that the seed
-orbit or an output-dual orbit has commuting symplectic actions.
-The threshold nine is conservative; no sharpness is asserted.
+Here $`F,G`$ are arbitrary fixed Cliffords which may mix the carrier, output and every dirty helper, each $`\ell_j`$ is a binary linear parity, and each coefficient is an integer. A fixed scalar multiplying D has no effect. Define the complete error
+
+```math
+\eta=\max_x\|C(R_x\otimes I_Y)C^\dagger-R_x\otimes X_{Y_x}\|_{\rm op}.
+```
+
+**Theorem.** For $`p\ge9`$, $`\eta\ge\sin(\pi/8)`$. The hypothesis includes any number of physical T/T-dagger bands whose axes commute pairwise after absorbing the Clifford intervals. The axes may be dependent. The exclusion allows arbitrary width, gate count, and carrier, output and reference inputs.
+
+### Which native words are covered
+
+Absorbing the Clifford gates of a native word into a fixed endpoint yields rotations about signed Hermitian Pauli axes. For a single T gate the scalar-sensitive formula is $`T_P=e^{i\pi/8}e^{-i\pi P/8}`$. Every set of commuting axes has isotropic label span, so choose a single Clifford carrying an independent basis of that span to distinct Z labels. Each remaining axis, dependent or independent, is then $`(-1)^u Z^b`$. On a column z its T/T-dagger action is $`\omega^{\pm(u\mathbin\oplus(b\cdot z))}`$. A signed affine parity has $`u\mathbin\oplus\ell(z)=u+(-1)^u\ell(z)`$ as an integer, which gives the displayed $`\phi`$, including its scalar. Conjugating by the chosen coordinate Clifford modifies F and G only. No physical recompile or free adjoint is assumed and no gate is removed from the original ledger.
+
+The diagonal phase has a unique multilinear form modulo eight.
+Expanding each parity gives arbitrary constant and linear coefficients,
+even quadratic coefficients, and cubic coefficients divisible by four.
+Conversely, the parity identities are
+```math
+\begin{aligned}
+2z_i z_j &= z_i+z_j-(z_i\oplus z_j),\\
+4z_i z_j z_k &= (z_i\oplus z_j\oplus z_k)
+ -(z_i\oplus z_j)-(z_i\oplus z_k)-(z_j\oplus z_k)
+ +z_i+z_j+z_k .
+\end{aligned}
+```
+Thus every phase of this weighted-cubic form is a sum of parity phases.
 
 ### Robust exactness for this native conjugation
 
-For arbitrary Cliffords K,L and a physical band D,
+For binary a, define $`\partial_a\phi(z)=\phi(z+a)-\phi(z)`$, where z+a denotes bitwise XOR. The derivative of a parity is zero if $`\ell_j(a)=0`$, and is $`1-2\ell_j(z)`$ otherwise. Conjugating the ordered Pauli $`X^aZ^b`$ by D multiplies its column phase by $`\omega^{\partial_a\phi(z)}`$. This is a constant times a product of S-type parity phases. Every conjugated Pauli is therefore a Clifford, and a Hermitian input and output stay Hermitian.
+
+Two separation facts will be used. Distinct signed Hermitian Paulis are at operator distance at least $`\sqrt2`$: anticommuting ones have squared difference $`2I`$, and distinct commuting ones have a joint column with eigenvalue difference two. For a Hermitian Clifford U that is not projectively a Pauli and any signed Hermitian Pauli P, put $`V=P^\dagger U`$. The symplectic action of V is nonidentity, since a Clifford with identity symplectic action is a Pauli up to scalar. Indeed its conjugation signs are a binary character, so a Pauli cancels them, leaving a scalar. Pauli twirling gives
 
 ```math
-\|D K D^\dagger-L\|\lt\sin(\pi/8)
-\quad\Longrightarrow\quad D K D^\dagger\doteq L.   \qquad(6)
+|\tau(V)|^2=4^{-q}\sum_{P'}\tau(P' V P' V^\dagger),
 ```
 
-Here $`\doteq`$ means equality up to a scalar. This strengthens the
-retained [general third-level rounding radius](NATIVE_CLIFFORD_TRANSPORT.md#1-a-robust-exactness-lemma-for-every-third-level-source)
-for this particular physical-band conjugation. It does not assert the
-stronger radius for every third-level source.
-
-Let B also denote the binary span of the active Z axes. A Hermitian
-Pauli P with label in $`B^\perp`$ commutes with D, so its image under
-$`DKD^\dagger`$ is $`D(KPK^\dagger)D^\dagger`$. If
-$`KPK^\dagger`$ anticommutes with any active axis, that image has
-at least two orthogonal Pauli coefficients, all of magnitude at most
-$`1/\sqrt2`$. Its normalized Hilbert--Schmidt distance from every
-signed Hermitian Pauli is at least
+where q is the full number of physical qubits, $`\tau`$ is normalized trace and P' ranges over unsigned Hermitian Pauli representatives. At most half of its binary labels are fixed by a nonidentity linear symplectic map. Only fixed labels contribute and their terms have magnitude at most one. Hence $`|\tau(V)|\le1/\sqrt2`$. The normalized Hilbert–Schmidt distance, bounded above by operator distance, proves
 
 ```math
-\gamma=\sqrt{2-\sqrt2}=2\sin(\pi/8).
+\|U-P\|_{\rm op}\ge\sqrt{2-\sqrt2}=2\sin(\pi/8).
 ```
 
-The assumed operator distance in (6) would put this image within
-$`2\|DKD^\dagger-L\|\lt\gamma`$ of the Pauli $`LPL^\dagger`$.
-Thus K preserves $`B^\perp`$, and consequently B.
+Suppose $`K,L`$ are Cliffords with $`\|DKD^\dagger-L\|\lt \sin(\pi/8)`$. The proof also works if this strict inequality holds after rephasing L. Let $`\mathcal M`$ be the Pauli label subgroup sent to Paulis by D. It contains all Z labels. It is linear by multiplication, and it has the form $`\mathcal M=\{(a,b):a\in A_0\}`$ for an X-direction subspace $`A_0`$. If v is in $`\mathcal M`$, conjugation of $`D\tau(v)D^\dagger`$ by $`DKD^\dagger`$ is within $`2\|DKD^\dagger-L\|`$ of a Pauli. The computed conjugate is a Clifford by the derivative formula. The separation bound forces it to be a Pauli, so $`S(K)\mathcal M=\mathcal M`$. Thus K preserves $`B=\mathcal M^\perp`$, the Z subspace annihilating $`A_0`$ under the binary dot product.
 
-It follows that $`E=DKD^\dagger K^\dagger`$ is a diagonal function
-of the active Z axes. It is the identity on their commuting full matrix
-factor, and its eigenvalue ratios are eighth roots of unity. Set
-$`L'=LK^\dagger`$. For every Pauli in $`B^\perp`$, conjugation
-by L' differs from that by E by less than $`2\sin(\pi/8)\lt\sqrt2`$.
-Distinct signed Hermitian Paulis have operator distance at least
-$`\sqrt2`$. Hence L' fixes every such Pauli exactly. The Pauli
-commutant makes L' a diagonal function of the active Z axes as well.
-Being Clifford, its eigenvalue ratios are fourth roots of unity.
+Use a fixed invertible binary coordinate change to make B the Z labels on an active coordinate set and $`A_0`$ the X labels on its inactive complement. This is a CNOT basis change, absorbed into the analytical endpoint coordinates. For each inactive i, $`D X_iD^\dagger`$ is a Pauli with the same X label, so $`\partial_{e_i}\phi(z)=2c_i+4 b_i\cdot z`$ modulo eight. At $`z_i=0`$ this derivative reads exactly the multilinear coefficients of $`\phi`$ containing i, with the factor $`z_i`$ removed. Hence terms involving any inactive coordinate have even linear coefficients, quadratic coefficients divisible by four, and zero cubic coefficients. They form a fixed diagonal Clifford $`D_{\rm cl}`$. Write $`D=D_0D_{\rm cl}`$ and $`K'=D_{\rm cl} K D_{\rm cl}^\dagger`$, with $`D_0`$ depending only on active coordinates. Its phase remains a sum of parities by evaluating the old phase at inactive zero. $`K'`$ still preserves B and $`DKD^\dagger=D_0 K'D_0^\dagger`$.
 
-The ratios of corresponding eigenvalues of E and L' therefore lie in
-one scalar multiple of the eighth roots. Any two distinct values are
-separated by at least gamma. The operator-norm estimate and the triangle
-inequality put every such pair at distance strictly less than gamma.
-All ratios coincide, proving (6), with no chosen input state or
-initialized subspace.
-
-The retained [exact axis-matching theorem](ONE_BAND_AXIS_MATCHING.md#1-statement-with-signs-inactive-wires-and-error)
-now implies that K signed-permutes the individual active Z axes.
-Preservation of their span alone would not imply this conclusion.
-This use of matching includes empty bands, inactive wires and either T
-orientation; the matching proof remains in its original home.
+Put $`E=D_0 K'D_0^\dagger(K')^\dagger`$ and $`L'=L(K')^\dagger`$. Since $`K'`$ signed-permutes joint B eigenvalue sectors, E is diagonal on their active coordinates, identity on the inactive factor, with eighth-root eigenvalues up to one scalar. It commutes with all Paulis in $`B^\perp`$. Since $`\|E-L'\|\lt \sin(\pi/8)`$, the Pauli separation above forces $`L'`$ to fix each of them literally by conjugation. The Pauli commutant then makes $`L'`$ diagonal on the active coordinates as well. Being a diagonal Clifford, its eigenvalue ratios are fourth roots of unity: conjugating a single-coordinate X makes each edge phase difference a power of i, and these edges connect the computational cube. Thus the ratios of corresponding eigenvalues of E and $`L'`$ lie in a common scalar multiple of the eighth roots. Distinct such values have separation at least $`2\sin(\pi/8)`$. Each value is within strictly $`\sin(\pi/8)`$ of one, so they coincide. Therefore $`DKD^\dagger`$ and L agree projectively. This proof uses the endpoint distance directly and makes no assertion at equality of the strict rounding radius.
 
 ### Literal phase degree of a field-conjugated Clifford
 
@@ -319,87 +299,54 @@ quadratic; G contributes phase degree at most four.
 
 ### The physical output sign has degree at most eight
 
-Suppose, for contradiction, that $`\eta\lt\sin(\pi/8)`$. Apply
-(6) to K_x and the Clifford target
-$`F^\dagger(R_x\otimes X_{Y_x})F`$ for every address. Exact
-matching gives permutations and literal signs
+Assume $`\eta\lt \sin(\pi/8)`$. Apply the preceding rounding to
 
 ```math
-K_x Z_i K_x^\dagger=(-1)^{s_i(x)}Z_{\pi_x(i)}.
+K_x=G(R_x\otimes I_Y)G^\dagger,\qquad
+L_x=F^\dagger(R_x\otimes X_{Y_x})F.
 ```
 
-The permutation entries $`P_{ji}(x)=[\pi_x(i)=j]`$ have degree
-at most two, since they are entries of the binary symplectic action of
-K_x on the independent active axes. Each sign s_i has Boolean degree
-at most four. To justify division by two, the corresponding phase
-polynomial modulo four has only even values. Boolean Möbius inversion
-then gives only even multilinear coefficients. Dividing those
-coefficients by two gives the asserted Boolean sign polynomial.
-
-Write $`\epsilon_i=(-1)^{e_i}`$. The exact diagonal correction
-is, up to its scalar,
+Apply the fixed coordinate change above to F and G and absorb $`D_{\rm cl}`$ into G. Rename the resulting middle factors D and $`K_x`$. Then $`K_x`$ preserves the active Z group for every x, and $`D K_xD^\dagger=E_x K_x`$ agrees projectively with $`L_x`$. The phase of $`E_x`$ at a computational active label z is
 
 ```math
-\begin{aligned}
-E_x&=D K_x D^\dagger K_x^\dagger\doteq\prod_j S_j^{k_j(x)},\\
-k_{\pi_x(i)}
- &=\frac{\epsilon_{\pi_x(i)}-\epsilon_i(-1)^{s_i(x)}}2\\
- &=e_i-e_{\pi_x(i)}+\epsilon_i s_i(x).              \qquad(7)
-\end{aligned}
+\Phi_x(z)=\phi(z)-\phi(g_x(z))\pmod8,
 ```
 
-The last line is an integer identity, with k in $`\{-1,0,1\}`$;
-it avoids an unnecessary product of a permutation entry and a lifted
-sign. The omitted scalar is irrelevant only to this adjoint action.
+where $`g_x`$ is the active inverse affine map under $`K_x`$. In particular, the i-th bit of $`g_x(0)`$ is the sign bit of the signed Z Pauli $`K_x Z_iK_x^\dagger`$, evaluated on active output z=0.
 
-Fix a physical output probe $`Z_{Y_t}`$, and let
-$`P_0=F^\dagger Z_{Y_t}F`$, retaining its fixed Hermitian scalar.
-Write a_i for its active X coordinates. If the active X coordinates
-after conjugation by K_x are a'_j, symplectic pairing gives
-$`a'_{\pi_x(i)}=a_i`$. The S correction in (7) therefore contributes
-phase
+The phase bound above gives ordered phase degree at most four on any fixed Pauli. Each signed Z image on the active quotient has an even modulo-four phase. Its multilinear coefficients are even by Boolean Möbius inversion, so division by two bounds each bit of $`g_x(0)`$ by degree four.
+
+Fix a physical output $`t`$ and let $`P=F^\dagger Z_{Y_t}F=i^cX^aZ^b`$, with literal sign. The copy target forces
 
 ```math
-\sum_i a_i\bigl(e_i-e_{\pi_x(i)}+\epsilon_i s_i(x)\bigr)
-\pmod4.                                                    \qquad(8)
+\mathrm{Ad}_{E_xK_x}(P)=(-1)^{[x=t]}P.
 ```
 
-The binary function $`e_{\pi_x(i)}=\sum_j e_jP_{ji}(x)`$ has
-degree at most two, so its modulo-four lift has degree at most four.
-The modulo-four lift of s_i has degree at most eight. Thus (8) has
-degree at most eight. K_x's own phase on P_0 has degree at most four.
+Because $`E_x`$ is diagonal, conjugation by $`K_x`$ alone has exactly the same X label a as P, by comparing computational-column support. In the active coordinates write $`\alpha=a|_B`$. The active forward affine map of $`K_x`$ must therefore preserve this shift: applying $`K_x P K_x^\dagger`$ to an active label shifts it by $`\alpha`$, so $`g_x(z+\alpha)=g_x(z)+\alpha`$. This implication uses only the action on active eigenvalues, and allows the full inactive fiber to mix.
 
-Projective equality to the requested copy implies that the label after
-E_x K_x is exactly the fixed label of P_0: the final F returns it to
-$`Z_{Y_t}`$. The final F phase is therefore constant. Hence
+Write $`i^{\theta(x)}`$ for the ordered phase of $`K_xPK_x^\dagger`$. Its matrix element from the all-zero computational column to row a gives the literal phase identity
 
 ```math
-(CR_xC^\dagger)Z_{Y_t}(CR_x^\dagger C^\dagger)
-       =(-1)^{[x=t]}Z_{Y_t}
+4[x=t]\equiv 2(\theta(x)-c)
+  + \partial_\alpha\phi(0)
+  - \partial_\alpha\phi(g_x(0))\pmod8.
 ```
 
-has a literal phase polynomial modulo four of degree at most eight.
-Its values are even, so the same coefficientwise division proves that
-$`[x=t]`$ has Boolean degree at most eight. But a singleton on p
-address bits has degree exactly p:
-
-```math
-[x=t]=\prod_{i=1}^p(1+x_i+t_i).
-```
-
-This contradicts $`p\ge9`$ and proves (5).
+This equality is drawn from a full operator identity after rounding, with no initialized input introduced into the model. Each selected parity term of $`\partial_\alpha\phi(u)`$ has the form $`\epsilon_j(1-2\ell_j(u))`$. Since $`\ell_j(g_x(0))`$ has Boolean degree at most four, its integer lift modulo four has degree at most eight. The factor two therefore leaves degree at most eight modulo eight. The $`\theta`$ term has degree at most four modulo eight. The full right-hand side takes values only zero or four, so integer Boolean Möbius inversion shows that its multilinear coefficients are multiples of four modulo eight. Divide by four to obtain $`\deg_{mathbb F_2}[x=t]\le8`$. This contradicts the exact degree p of a p-bit singleton. Since the contradiction used strict $`\eta\lt \sin(\pi/8)`$, the claimed nonstrict lower bound follows.
 
 ### Scope, stability and exact fixtures
 
-A seed $`R=VPV^\dagger`$ with V containing at most one physical
-T band is Clifford. Thus, for a one-band copy at arbitrarily small
-fixed error, the two-band V grammar is the first preparation depth
-not excluded by this theorem. Two-band V can produce a non-Clifford
-seed and remains outside the proof. A deeper copy is another possible
-change; its native cost and complete return must still be paid.
+The earlier independent-band proof used [individual axis matching](ONE_BAND_AXIS_MATCHING.md#1-statement-with-signs-inactive-wires-and-error). Here the preserved active Z span and the fixed output probe suffice. The rounding radius specializes the [general third-level rounding lemma](NATIVE_CLIFFORD_TRANSPORT.md#1-a-robust-exactness-lemma-for-every-third-level-source) using the eighth-root ratios of the diagonal correction.
+
+For a seed $`R=VPV^\dagger`$, one physical T band in V always
+produces a Clifford seed. A construction with commuting copy axes
+therefore needs a genuinely non-Clifford seed at this error scale.
+A route retaining the Clifford seed needs a copy outside the fixed
+Clifford–diagonal–Clifford class. The native cost and complete return
+remain separate obligations.
 
 If a seed is within epsilon of this Clifford class and each actual
-query is within delta of the exact field shear, the same one-band
+query is within delta of the exact field shear, the same commuting-axis
 copy obeys the distance-to-class bound
 
 ```math
@@ -415,6 +362,61 @@ check signed affine phase intersections, including an orthogonal
 four-axis map that fails the cubic condition; literal native matching
 phases and actual inverses with an arbitrary inactive helper; and a
 field-shear example whose phase genuinely has degree four modulo four.
-They also verify the required modulo-four lifts and the singleton
-contradiction. These bounded checks support the displayed identities;
+They also check the modulo-four lifts, the singleton comparison and
+the removal of an inactive diagonal Clifford with seven dependent parity axes. These bounded checks support the displayed identities;
 the analytic proof supplies the all-size error floor.
+
+<a id="clifford-at-all-copy-boundaries"></a>
+
+## 6. A copy that transports only Clifford prefixes has growing depth
+
+Keep a Clifford seed and the literal CNOT field query. Suppose the
+conjugated seed is Clifford up to scalar for every address after each
+actual physical T/T-dagger band of the copy. Fixed Clifford walls may
+be arbitrary. If the complete copy error is below $`1/\sqrt2`$ and there
+are d such bands, then $`p\le4\cdot7^d`$. In this class the native copy
+depth therefore grows at least logarithmically with p.
+
+For a Clifford family $`K_x`$, suppose the image of every fixed ordered
+Pauli has label degree at most h and a phase exponent modulo four of
+degree at most $`2h`$. The degree bound in Section 5 starts this
+invariant at $`h=2`$. A fixed Clifford wall preserves it by the
+ordered Pauli product rule.
+
+Consider the next band D, in fixed diagonal coordinates. Both
+$`K_x`$ and $`D K_xD^\dagger`$ are Clifford. The Pauli-subgroup argument
+of Section 5 applies at zero error. After absorbing the fixed diagonal
+Clifford, the correction $`E_x=D K_xD^\dagger K_x^\dagger`$ is diagonal
+Clifford with phase $`\Phi_x(z)=\phi(z)-\phi(g_x(z))`$ modulo eight.
+At each fixed active label z, each bit of $`g_x(z)`$ is the sign of
+an image of an active Z combined with its label evaluated at z. Its
+Boolean degree is at most $`2h`$. Every parity of those bits has
+integer lift of degree at most $`6h`$ modulo eight, since only products
+of up to three Boolean monomials survive. Thus $`\Phi_x(z)`$ at fixed z
+has degree at most $`6h`$.
+
+Write the diagonal Clifford phase as
+```math
+\Phi_x(z)=c_x+2\sum_i a_i(x)z_i+4\sum_{i\lt j}b_{ij}(x)z_iz_j
+\pmod8.
+```
+Work-coordinate differences at zero recover the coefficients
+$`2a_i`$ and $`4b_{ij}`$. Their values are even or divisible by four,
+respectively. Boolean Möbius inversion in x permits coefficientwise
+division, so the $`a_i`$ modulo four and the binary $`b_{ij}`$ have degree
+at most $`6h`$. On a Pauli with X label of degree at most h the
+diagonal Clifford adds a shear of degree at most $`7h`$ to the Z
+label. Its phase has degree at most $`8h`$ modulo four. The linear
+phase terms multiply $`a_i`$ by the modulo-four lift of an X bit,
+whose degree is at most $`2h`$. The quadratic cocycle terms already
+have coefficient two and use the Boolean product of two X bits
+and a shear entry. Adding the incoming phase proves the invariant
+with $`h'=7h`$, since $`8h\le2h'`$.
+
+At the final wall the actual and ideal transported Cliffords send any
+physical $`Z_{Y_t}`$ to signed Paulis at distance below $`\sqrt2`$.
+They therefore agree literally. The singleton sign has degree p,
+whereas the invariant at the last band bounds it by $`4\cdot7^d`$.
+The proof uses Clifford transport at every stated boundary. A copy
+that leaves and then returns to the Clifford group falls outside
+this recurrence.

@@ -1614,6 +1614,114 @@ code preparation, further table/address interleaving, and physical
 address motion remain outside their scope. They give no unrestricted
 query-width or T-depth lower bound.
 
+<a id="table-dependent-gaussian-endpoints"></a>
+
+### One fixed interior still has a short Choi decoder with Gaussian endpoints
+
+Let $`x\in\{0,1\}^a`$ be a preserved computational address. For each prescribed Boolean table f, suppose the fixed-address source on w physical signal and work wires is
+
+```math
+V_f(x)=H_{f,x}U_fG_{f,x}.
+```
+
+The unitary $`U_f`$ may be arbitrary and table dependent. It is independent of x. Each boundary is a literal work circuit with at most r Gaussian phase rounds, arbitrary fixed work Cliffords, and affine-address Pauli controls on work. The fixed gates, Gaussian coefficients, and affine controls may all depend on the table. A Gaussian round acts by $`(-1)^{q_x(y)}`$ on the work label y, with $`q_x`$ quadratic in y and each coefficient affine in x. This is the same literal round as in the [Gaussian scalar-loop chapter](GAUSSIAN_SCALAR_LOOP_OBSTRUCTION.md#1-primitive-return-contract-and-conclusion). Any scalar address phase in a boundary cancels from its observable.
+
+Let J insert one clean signal c and let $`M_f(x)=J^\dagger V_f(x)^\dagger Z_cV_f(x)J`$. If for every table and every address
+
+```math
+(-1)^{f(x)}M_f(x)\succeq\gamma I
+```
+
+with a common positive $`\gamma`$, then, writing $`B(a,d)=\sum_{j=0}^{\min(a,d)}\binom aj`$,
+
+```math
+\begin{aligned}
+&2w+2(2w+1)B(a,r)+2B(a,2r+1)\\
+&\qquad\ge\left[1-H_2\left(\frac{1-\gamma}{2}\right)\right]2^a .
+\end{aligned}
+```
+
+All w qubits are counted in the width of the source outside the address. Common width and round bounds can be used by padding with identity wires and identity rounds.
+
+**The decoder uses two signed Paulis.** Set
+
+```math
+A_f(x)=G_{f,x} Z_c G_{f,x}^\dagger,\qquad
+B_f(x)=H_{f,x}^\dagger Z_c H_{f,x}.
+```
+
+With $`D=2^w`$, the normalized trace of the one-clean compression is
+
+```math
+\begin{aligned}
+b_f(x)&=\frac{2}{D}\mathrm{Tr}(M_f(x))\\
+ &=\frac{2}{D}\mathrm{Tr}\!\left(
+ \frac{I+A_f(x)}2 U_f^\dagger B_f(x)U_f\right)\\
+ &=\frac1D\mathrm{Tr}\!\left(A_f(x)U_f^\dagger B_f(x)U_f\right).
+\end{aligned}
+```
+
+The second line uses $`G_{f,x}JJ^\dagger G_{f,x}^\dagger=(I+A_f(x))/2`$, and the third uses tracelessness of $`B_f(x)`$. For the normalized Choi vector $`|U_f\rangle=(I\otimes U_f)D^{-1/2}\sum_j|j,j\rangle`$, the expectation of $`A_f(x)^{\mathsf T}\otimes B_f(x)`$ equals $`b_f(x)`$. The whole-code margin implies $`(-1)^{f(x)} b_f(x)\ge\gamma`$. No returned work or condition on the rejected clean sector is used in this step.
+
+**A signed Pauli is short even with table-dependent Gaussian rounds.** Use the ordered form $`i^s X(p)Z(z)`$, for $`p,z\in\mathbb F_2^w`$ and $`s\in\mathbb Z/4`$. After j Gaussian rounds the binary labels have Boolean degree at most j. The low bit of s has degree at most j and the high bit has degree at most $`2j+1`$. To see the degree bounds, start from the constant Pauli $`Z_c`$ and use the following updates.
+
+- For a Gaussian round let $`K_x`$ be the binary polar matrix of $`q_x`$. The update is $`(p,z)\mapsto(p,z+K_xp)`$ and adds $`2(q_x(p)+q_x(0))`$ to s modulo four. This follows by evaluating the phase difference on a basis label y. From j preceding rounds the added high bit has degree at most $`2j+1`$, and the labels after the round have degree at most $`j+1`$.
+- A fixed work Clifford has a constant binary linear label map. To compute its phase increment, write its images of the ordered generators $`X_1,\ldots,X_w,Z_1,\ldots,Z_w`$ as $`i^{s_i}X(p_i)Z(z_i)`$ and set $`v=(p,z)`$. The increment is
+  ```math
+  \sum_i s_iv_i+2\sum_{i\lt k}v_iv_k z_i^{\mathsf T}p_k\pmod4.
+  ```
+  Its low bit has degree at most j and its high bit at most $`2j`$. Indeed, the high bit of a sum of low bits modulo four is the parity of all pairwise products of those bits. When this increment is added to the old phase, the only further carry is the product of the two low bits, also of degree at most $`2j`$. These rules apply at every fixed Clifford interval, irrespective of its gate count.
+- An affine-address Pauli leaves p and z unchanged and adds twice their binary symplectic pairing with its affine label. This updates the high bit by a polynomial of degree at most $`j+1`$ and leaves the low bit unchanged.
+
+The same updates apply to the actual adjoint of a boundary, since Gaussian phase rounds are involutions, work Clifford adjoints are work Cliffords, and affine-address Pauli adjoints have the same labels. For each observable the two labels and the low phase bit require $`(2w+1)B(a,r)`$ coefficients in a fixed ANF format, while the high phase bit requires $`B(a,2r+1)`$. The values of those coefficients can depend on f. Literal Pauli signs are part of the descriptor.
+
+**Count the descriptor as part of the encoding.** Send the two boundary descriptors as classical bits with the 2w-qubit Choi state. The decoder for address x evaluates the two descriptors at x and measures the corresponding signed $`A_f(x)^{\mathsf T}\otimes B_f(x)`$. It decodes the prescribed bit with error at most $`(1-\gamma)/2`$. Count the classical descriptor as orthogonal basis states in Nayak's random-access bound ([F54](../../docs/reference/SOURCE_CATALOGUE.md), Theorem 2.3). This gives the claimed inequality. The Choi state and the potentially nonlocal decoder are proof objects, with no preparation or execution supplied to the source.
+
+At $`w=O(2^{a/2})`$ and $`r=o(a)`$, the left side is at most $`2^{a/2+o(a)}`$. The entropy inequality $`1-H_2((1-\gamma)/2)\ge\gamma^2/(2\ln2)`$ gives $`\gamma\le2^{-a/4+o(a)}`$. For a fixed positive gap the obstruction already applies if $`r\le\rho a`$ for a fixed $`\rho\in(0,1/4)`$ with $`H_2(\rho)\lt1/2`$. The label term is $`O(2^{(1/2+H_2(\rho))a})`$, and the high-phase term is $`2^{H_2(2\rho)a+o(a)}`$. Both exponents are below one. In particular $`r\le a/10`$ is insufficient for all large a.
+
+**Approximation and scope.** If an actual source is uniformly within $`\epsilon`$ of this factorization on the initialized isometry, its compressed bias differs in operator norm by at most $`2\epsilon`$. A claimed common gap $`\gamma\gt 2\epsilon`$ therefore obeys the inequality with $`\gamma-2\epsilon`$. A complete XOR source of initialized-isometry error $`\eta`$ has compressed gap at least $`1-2\eta^2`$ when its output signal is initialized, by bounding the norm of the wrong $`Z_c`$ component.
+
+More generally the proof needs only that the two address-indexed observables have short descriptors. The decoder may reconstruct Hermitian contractions $`\widetilde A,\widetilde B`$ with uniform normalized Hilbert--Schmidt errors $`\delta_A,\delta_B`$. The approximate Choi expectation differs by at most $`\delta_A+\delta_B`$ by normalized Hilbert--Schmidt Cauchy--Schwarz with operator norms at most one. One measures the resulting Hermitian contraction by the two-outcome POVM with effects $`(I\pm\widetilde A^{\mathsf T}\otimes\widetilde B)/2`$.
+
+The result permits independent, asymmetric table-dependent Gaussian boundaries and an arbitrarily strong single address-independent interior. It extends the [fixed-boundary Choi argument](#fixed-boundary-decision-source) by charging both decoder descriptions. The [closed Gaussian scalar-loop obstruction](GAUSSIAN_SCALAR_LOOP_OBSTRUCTION.md) instead bounds literal scalar degree for entirely Gaussian words. The present width and round restriction does not cover an interior that depends on x, several such interiors separated by address-bearing operations, or endpoint observables of large descriptor length. A bound on these Gaussian rounds is not a bound on unrestricted native T-depth. The next section exhibits a [decoder with table-sized observable variation](#interior-clifford-decision-source).
+
+**Relative descriptors can leave the anchor observables unrecorded.** Keep the
+single fixed middle word and choose one reference address $`x_0`$. Define
+$`A_0=A_f(x_0)`$ and $`B_0=B_f(x_0)`$. It suffices to give short
+descriptors of the relative unitaries
+$`Q_x=A_f(x)A_0^\dagger`$ and $`R_x=B_f(x)B_0^\dagger`$.
+In particular the descriptors need not specify the reference observables
+themselves. With $`M=B_0U_f`$, $`N=U_fA_0`$, and normalized Choi vectors,
+```math
+b_f(x)=\frac1D\mathrm{Tr}(N^\dagger R_x M Q_x)
+      =\langle N\lvert Q_x^{\mathsf T}\otimes R_x\rvert M\rangle .
+```
+Encode $`(|0\rangle|N\rangle+|1\rangle|M\rangle)/\sqrt2`$ in
+$`2w+1`$ qubits and send the two relative descriptors as classical bits.
+The decoder measures the Hermitian involution
+```math
+|0\rangle\langle1|\otimes (Q_x^{\mathsf T}\otimes R_x)
+ + |1\rangle\langle0|\otimes(Q_x^{\mathsf T}\otimes R_x)^\dagger .
+```
+Its expectation is the real quantity $`b_f(x)`$. If the total descriptor
+has B bits, the same random-access bound therefore gives
+$`2w+1+B\ge [1-H_2((1-\gamma)/2)]2^a`$.
+The short-descriptor test tolerates replacing $`Q_x,R_x`$ by contractions
+within uniform normalized Hilbert--Schmidt errors $`\delta_Q,\delta_R`$.
+The off-diagonal observable then has norm at most one, and its
+expectation changes by at most $`\delta_Q+\delta_R`$. The estimate uses
+unitarity of the encoded M and N and Cauchy--Schwarz in the normalized
+trace.
+
+For example, a boundary observable of the form $`(-1)^{s(x)}P_x C P_x^\dagger`$
+has a short relative descriptor when $`P_x`$ has affine Pauli labels,
+s is affine, and C is a fixed Hermitian Clifford with a possibly dense
+tableau. The relative observable is a signed Pauli with affine labels
+and phase bits of degree at most two by the ordered product rule above.
+A single physical T band between read-only Clifford interlayers has
+this form. The [three-band unrestricted bias bound](ROBUST_DECISION_BIAS.md#5-count-descriptions-and-compare-to-random-tables)
+gives a stronger conclusion for that particular depth regime.
+
 <a id="interior-clifford-decision-source"></a>
 
 ### An interior Clifford can give table-sized decoder information
@@ -1963,7 +2071,7 @@ spectral subspace with eigenphases in $`[0,\pi/3]`$ and fractional dimension
 
 ```math
  2q_0-q_0^2+\frac18
-   =\frac9{16}+\frac32\delta-\delta^2>\frac12.
+   =\frac9{16}+\frac32\delta-\delta^2\gt \frac12.
 ```
 
 The lemma yields, for every conjugating boundary F,

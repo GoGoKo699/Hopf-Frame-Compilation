@@ -264,7 +264,7 @@ allocations stay in their proof homes; finite pilots establish no all-size gain.
 - [Weak complete-probe Pauli domain](depth/WEAK_PROBE_PAULI_DOMAIN.md) — Weaker complete-probe domain and independent-cell error floors, including moving decoded helpers.
 - [Disjoint-span two-band field decoders](depth/TWO_BAND_FIELD_DECODER_OBSTRUCTION.md) — Disjoint absorbed spans fail at fixed error; overlapping spans remain outside the screen.
 - [Scalar-field radical copy screen](depth/SCALAR_FIELD_RADICAL_COPY_SCREEN.md) — Scalar-shear algebra-automorphism model fails for every address embedding.
-- [Clifford seed copy structure](depth/CLIFFORD_SEED_COPY_STRUCTURE.md) — Separate commuting-symplectic-orbit and one-band-copy screens for Clifford seeds.
+- [Clifford seed copy structure](depth/CLIFFORD_SEED_COPY_STRUCTURE.md) — Separate commuting-symplectic-orbit and commuting-copy-axis screens for Clifford seeds.
 - [Joint bank routing and the complete dirty indicator](depth/JOINT_ROUTING_INDICATOR_INTERFACES.md)
 
 ## Constructive components and source candidates
@@ -388,7 +388,7 @@ thresholds. These are separate from the constructive chain.
 The unrestricted two-band and zero-clean three-band Boolean statements coexist with conditional clean-code components. The complete one-clean three-band case split is in the pair-collapse and central-parity homes; its conservative error radius is not an arbitrary-fixed-accuracy growing-depth bound.
 
 - [A robust linear T-count bound for the complete dirty indicator](depth/INDICATOR_PAULI_NULLITY.md)
-- [Temporal Pauli-axis overlap and anticommutation cuts](depth/TEMPORAL_AXIS_BIAS.md) — exact bias descriptions and coherent-sign requirements at arbitrary depth
+- [Temporal Pauli-axis overlap and anticommutation cuts](depth/TEMPORAL_AXIS_BIAS.md) — exact bias descriptions, returned probe cones and coherent-sign requirements at arbitrary depth
 - [Pauli-axis dependence and orthogonal components](depth/AXIS_TRAJECTORY_BIAS.md) — coherent sign and [linear trace test for complete return](depth/AXIS_TRAJECTORY_BIAS.md#linear-trace-cut-dependence)
 - [Relative four-band bias with paired halves](depth/RELATIVE_FOUR_BAND_BIAS.md) — dense midpoint-law inverse and complete returned frame test
 - [Joint transfer constraints for unrestricted two-layer queries](depth/UNRESTRICTED_TWO_LAYER_QUERY.md)
