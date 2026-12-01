@@ -250,27 +250,79 @@ into one common zero locus. The sampling and the Choi vectors are
 proof objects, with no physical preparation or sampling granted to
 the comparison circuit.
 
-<a id="two-band-walk-table-capacity"></a>
+<a id="low-nullity-walk-table-capacity"></a>
 
-## Two-band generators require a large program register
+## A width-free bound from linear trace compression
 
-Allow up to two physical T bands in each branch of the preceding
-positive fixed-point comparison. Only the completed branch preserves
-the address. Let w be its work width outside the a-bit address and
-let $`\mathrm{rank}(J)=2^{w-k}`$. The code may vary with the table.
-For $`\delta=\rho/(2h)-\epsilon\gt0`$, supporting every prescribed
-table requires
+The positive comparison can also use an address-moving operator
+$`A=\sum_jp_j U_j`$, with fixed convex weights and $`0\preceq A\preceq I`$
+on the joint address and work space. Let $`J_x=|x\rangle\otimes J`$,
+with k clean work inputs in the fixed stabilizer code J. Compare
+the squared norms of $`A^h J_xv`$ with the same acceptance and rejection
+thresholds as above. Put $`\delta=\rho/(2h)-\epsilon\gt0`$.
+Each U may have its own chronological cut. Suppose the sum of its
+two half-axis nullities at that cut is at most e. With
+$`m=a+k`$ and $`s=e+m+1+\log_2(8/\delta)`$, the logarithm of the
+number of possible accepted tables is at most
 
 ```math
-(a+1)(w+a+1)=\Omega(2^{-k}\delta^2 2^a).
+O\!\left(\frac{a+1}{\delta^2}(m+s^2+1)^2\log(m+s+2)\right).
 ```
 
-At fixed k and comparison parameters this excludes square-root work
-width. It allows an arbitrary number of branches and does not require
-literal fixation on an accepted input. It does not bound unrestricted
-native depth or the final-address-moving case.
+No work-width bound or address-preservation premise is needed.
+In particular, a cut separating two physical T bands has zero
+nullity, since each band has independent axes. At fixed k and
+comparison gap the description is polynomial in a, so such
+mixtures cannot cover arbitrary tables at any work width.
 
-### Completed address preservation yields short relative phases
+To see this, use $`I-A\preceq I-A^{2h}\preceq2h(I-A)`$ to separate
+the mean branch responses $`\mathrm{Re}\,\tau_J(J_x^\dagger U_jJ_x)`$
+at thresholds $`1-\epsilon`$ and $`1-\rho/(2h)`$. In a fixed
+stabilizer frame for J, the normalized response is a sum of $`2^m`$
+linear Pauli traces, using the expansion of the address and clean
+projector. Each multiplier is the sign of the appropriate address
+character. Apply the [linear trace net](AXIS_TRAJECTORY_BIAS.md#linear-trace-cut-dependence)
+at coefficient accuracy $`2^{-m}\delta/8`$, giving pointwise
+accuracy $`\delta/8`$ for the whole response. Sample
+$`O((a+1)/\delta^2)`$ branches, using bounded real responses and a
+union bound over all addresses, so their mean is within
+$`\delta/4`$ of the true mean everywhere. Record the net entry for
+each sampled branch. The resulting mean classifies every address
+by the shared midpoint. This uses the linear trace net on the
+physical words and does not require their sampled mixture to be
+a native circuit.
+
+At fixed k and gap, choose $`e_0=c\,2^{a/4}/\sqrt{a+1}`$ for a
+sufficiently small constant c. The record bound excludes this
+cap for typical tables. The conclusion still holds if branches
+outside the cap have total weight at most $`\delta/8`$: replace them
+by identity and the mean at any address changes by at most
+$`\delta/4`$. Apply the same net and sampling to these modified
+means at the remaining gap. A typical table therefore needs
+positive weight on branches with large nullity at every cut.
+
+<a id="two-band-walk-table-capacity"></a>
+
+## A tagged decoder for two relative phase charts
+
+A different bound applies to a relative representation with two
+work charts and a fixed interior, even with dependent phases for
+which the half-nullity net may be large. Use a work code of rank
+$`2^{w-k}`$ and the same gap delta. Suppose each branch admits the
+relative trace form below with degree-three modulo-eight phases
+and affine index shifts. Supporting every prescribed table requires
+
+```math
+w+(a+1)^3=\Omega(2^{-k}\delta^2 2^a).
+```
+
+The bound applies to arbitrary fixed interior unitaries and convex
+branch mixtures. The relative form is automatic for a completed
+address-preserving two-band word, where the prior width-free bound
+is stronger. The tagged argument also applies to more general
+diagonal phase programs with the stated chart form.
+
+### A returned address gives the two-band relative trace
 
 At the midpoint write $`U=C_2^\dagger E_2^\dagger E_1 C_1`$, with each
 E a transported independent-axis native band. For every address Z
@@ -309,9 +361,7 @@ In each original active phase replace its signed parity by its value
 at u zero. This preserves its literal scalar as part of the restricted
 parity phase. Keep every inactive phase unchanged. The projected
 active word gives W', and each projected list remains commuting.
-Each list loses rank at most $`\dim u\le a`$. Indeed the active axes
-are a basis of L in each list, and the inactive axes are independent
-modulo L. The projected active axes commute with all $`P_1(z)`$.
+The projected active axes commute with all $`P_1(z)`$.
 The second inactive list does also, since it commutes with W and all
 $`P_2(z)`$. Pull $`C_1`$ to the left of both projected words to get
 $`U=C B_2^\dagger B_1`$, with $`C=C_2^\dagger F C_1`$ an address-
@@ -319,17 +369,15 @@ preserving Clifford and each $`B_i`$ a commuting phase word in the
 input frame. The projected lists need not be independent native
 bands. This is an analytical decomposition of the actual word.
 
-Each projected axis has only a Z part on the address. Dropping that
-part loses at most a further rank, so each list has at most 2a
-dependent work positions, including zeros. Choose a fixed work
-Clifford $`K_i`$ mapping its independent work axes to distinct
-single-wire Z generators. Then $`B_i(x)=K_i^\dagger D_i(x)K_i`$
-with diagonal $`D_i(x)`$. For each position retain its a-bit address
-label, sign and T orientation, and for each dependent position
-retain its work parity in the chosen basis. The original list has
-at most $`w+a`$ positions. This records the two relative diagonals
-$`R_i(x)=D_i(x)D_i(0)^\dagger`$ in $`O((a+1)(w+a+1))`$ bits.
-The fixed work chart is left out of the descriptor.
+Each projected axis has only a Z part on the address, and the work
+parts in each list commute. Choose a fixed work Clifford $`K_i`$
+making them all Z-type. Then $`B_i(x)=K_i^\dagger D_i(x)K_i`$ with
+diagonal $`D_i(x)`$. In the original address and each work chart, its
+phase exponent modulo eight is a sum of signed affine parities,
+hence has degree at most three after any binary affine substitution.
+The same holds
+for each relative diagonal $`R_i(x)=D_i(x)D_i(0)^\dagger`$, without
+needing to encode its axis list.
 
 Write $`C(x)=\lambda(x)P(x)C(0)`$ by the read-only Clifford form.
 Set
@@ -343,9 +391,10 @@ Q&=K_1JJ^\dagger K_0.
 \end{aligned}
 ```
 
-The variable Pauli in $`S_x`$ has linear labels and phase digits of
-degree at most two. Store those and the literal Clifford scalar in
-the same budget. Direct multiplication gives
+The variable Pauli in $`S_x`$ shifts its computational index by
+a binary vector linear in x. Its Pauli phase and the literal Clifford
+scalar can be included in the degree-three exponent modulo eight.
+Direct multiplication gives
 $`U(x)=K_0S_x M R_1(x)K_1`$. For $`r=\mathrm{rank}(J)`$ the branch
 response is therefore
 
@@ -353,20 +402,49 @@ response is therefore
 \mu_U(x)=\tau_J(J^\dagger U(x)J)=r^{-1}\mathrm{Tr}(M R_1(x)Q S_x).
 ```
 
-### A single mixed encoding handles all branch weights
+<a id="tagged-relative-comparison"></a>
+
+### Tagging basis values keeps the relative comparison short
+
+On the first chart, embed each work basis label y as
+$`|y,t_1(y)\rangle`$, where its tag contains the modulo-eight
+coefficients of the phase of $`R_1(x)`$ as a polynomial in x at
+that y. A decoder can apply $`R_1(x)`$ from this tag alone.
+
+On the second chart, write a basis label as $`(v,t)`$, where v
+spans the image of the index shifts of $`S_x`$ and t is a complementary
+coordinate. In this fixed linear chart write
+
+```math
+S_x|v,t\rangle=\omega^{q(x,v,t)}|v+Ax,t\rangle,
+\qquad A\in\mathbb F_2^{s\times a},\quad s=\dim v\le a.
+```
+
+Embed the chart into $`|v,t,t_2(t)\rangle`$. Its tag contains the
+phase coefficients in the at most 2a binary variables x and v,
+at the given t. There are $`O((a+1)^3)`$ bits in either tag.
+The transpose moves v by Ax and uses phase $`q(x,v+Ax,t)`$.
+The tag is unchanged by the shift, so this decoder is unitary
+also when tag registers have arbitrary computational values.
+It needs only s and the matrix A as classical descriptions.
 
 Write $`d_w=2^w`$ and use normalized-dimension Choi notation
 $`|L\rangle=(I\otimes L)d_w^{-1/2}\sum_j|j,j\rangle`$.
 The vectors $`|M^\dagger\rangle`$ and $`\sqrt{d_w/r}|Q\rangle`$
-are unit vectors, since Q is a rank-r partial isometry. Encode
-their superposition with one distinguishing qubit. Its Hermitian
-off-diagonal measurement with upper-right block
-$`S_x^{\mathsf T}\otimes R_1(x)`$ has norm one and expectation
-$`2^{-k/2}\mathrm{Re}\mu_U(x)`$ by the trace formula.
+are unit vectors, since Q is a rank-r partial isometry. Apply the
+same two basis embeddings to both vectors and encode their
+superposition with one distinguishing qubit. In the first register
+use the chart of $`S_x`$, and in the second that of $`R_1(x)`$.
+The decoded off-diagonal measurement acts as
+$`S_x^{\mathsf T}\otimes R_1(x)`$ between these embedded vectors.
+It has norm one and expectation $`2^{-k/2}\mathrm{Re}\mu_U(x)`$ by the
+trace formula. The embeddings are isometries, so adding the tags
+changes neither this normalization nor the overlap.
 
 Store one mixed state whose component j, with weight $`p_j`$,
-contains its classical relative descriptor and its $`2w+1`$-qubit
-state. A measurement conditioned on the descriptor gives expectation
+contains its shift descriptor and tagged state in
+$`2w+O((a+1)^3)`$ qubits. A measurement conditioned on the descriptor
+gives expectation
 $`2^{-k/2}\mathrm{Re}\sum_jp_j\mu_{U_j}(x)`$ without storing a
 list of branches or weights. The positive-walk inequalities from the
 previous section separate the unscaled mean at $`1-\epsilon`$ and
@@ -378,6 +456,69 @@ counts the descriptor bits as orthogonal states and lower-bounds
 the encoding size by $`\Omega(2^{-k}\delta^2 2^a)`$. This proves the
 claim. The encoding and decoder are analytical, without supplied
 program states or free measurements in the native comparison.
+
+<a id="third-comparison-chart"></a>
+
+### A third chart costs the absolute column spread of one link
+
+Consider the same fixed-point comparison when each branch response
+has a three-chart trace representation
+
+```math
+\mu_U(x)=r^{-1}\mathrm{Tr}\!\left(
+M_1R_1(x)M_2R_2(x)Q S_x\right).
+```
+
+Here the fixed links $`M_1,M_2`$ are unitary, Q is a rank-r partial
+isometry, both relative diagonals have degree-three phase tags as
+above, and $`S_x`$ has the same tagged monomial form. For $`D=2^w`$
+define the intermediate spread
+
+```math
+u_k=\sum_j|(M_2)_{jk}|,\qquad
+\mathcal L=D^{-1}\sum_k u_k^2.
+```
+
+Suppose the spread of every branch is at most a common cap L. In
+the two-vector decoder, use a third register for the intermediate
+index. Put $`p_{jk}=|(M_2)_{jk}|/u_k`$. For $`p_{jk}\ne0`$ give one
+unnormalized vector the coefficient
+$`\overline{(M_1)_{ij}(M_2)_{jk}}/\sqrt{p_{jk}}`$ at $`(i,j,k)`$, and
+the other the coefficient $`\sqrt{p_{jk}} Q_{k\ell}`$ at $`(\ell,j,k)`$.
+Zero entries contribute nothing. Their squared norms are
+$`D\mathcal L`$ and r. The first follows by summing over the unit
+columns of $`M_1`$, and the second by $`\sum_j p_{jk}=1`$.
+Normalize using $`\sqrt{DL}`$ and $`\sqrt r`$ respectively, padding
+the first on an orthogonal flag to restore its norm.
+
+The tagged off-diagonal observable applies
+$`S_x^{\mathsf T}\otimes R_1(x)\otimes R_2(x)`$ on the common
+unpadded sector. Its overlap sums the three-chart trace with the
+same literal phases. The resulting expectation is
+$`2^{-k/2}\mathrm{Re}\mu_U(x)/\sqrt L`$. Encode the mixture of
+branches as before. At gap delta this gives
+
+```math
+w+(a+1)^3=\Omega(2^{-k}\delta^2 2^a/L).
+```
+
+For a Clifford $`M_2`$ with binary Hadamard rank $`h_2`$ in the
+tagged coordinate charts, every column has $`2^{h_2}`$ equal-magnitude
+entries, giving $`\mathcal L=2^{h_2}`$. The estimate excludes square-root
+width at fixed clean count and gap if $`h_2\le(1/2-c)a`$ for a fixed
+positive c. It also applies to a non-Clifford link with the same
+spread bound.
+
+A different small parameter is the number of distinct phase tags
+of $`R_1`$. If there are at most L tags, write
+$`R_1(x)=\sum_\xi r_\xi(x)\Pi_\xi`$ in their fixed sectors. Use
+$`M_1\Pi_\xi M_2`$ in the first vector and repeat Q once per tag in
+the second. The sum of the first squared Frobenius norms is D and
+the second is at most rL. The same decoded expectation follows
+with the tag in place of j, again paying $`2^{-k/2}/\sqrt L`$.
+These are criteria on a relative trace representation of a branch.
+The physical middle-band orbits below still need a uniform spread
+or tag-count estimate in such a representation.
 
 <a id="three-band-middle-axis-pairs"></a>
 

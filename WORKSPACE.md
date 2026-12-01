@@ -13,7 +13,7 @@ This checkpoint owns the current question and next action. Use the proof homes f
 
 ## Current checkpoint
 
-The verified starting point is [PR #299](https://github.com/GoGoKo699/Hopf-Frame-Compilation/pull/299) at [6c2a737](https://github.com/GoGoKo699/Hopf-Frame-Compilation/commit/6c2a737a900ba21f69464eee062f576dce2c848a).
+The verified starting tree is the reviewed source of [PR #300](https://github.com/GoGoKo699/Hopf-Frame-Compilation/pull/300) at [fdd1644](https://github.com/GoGoKo699/Hopf-Frame-Compilation/commit/fdd16444dd3f0f290be2c56efbbc77e101ab16e8).
 The [rare three-cycle](research/depth/ROBUST_DECISION_BIAS.md#rare-cycle-reflection-upper)
 has a zero-clean constant-depth compiler at fixed error. It rules out a
 growing unrestricted lower bound from that isolated witness. The
@@ -125,12 +125,11 @@ its two reflections are constant depth even with arbitrary dirty input.
 The bounded-component result for that cycle still constrains the actual
 active rank of its compiler.
 
-For a fixed-point comparison, [one- and two-band generator bounds](research/depth/GATEWISE_READ_ONLY_EQUALITY.md#one-band-walk-table-capacity)
-allow arbitrarily many branches and internal Clifford walls, provided
-each completed branch preserves the address. At fixed clean count and
-comparison gap, the two-band version excludes square-root generator
-width for arbitrary tables. The [three-band axis orbits](research/depth/GATEWISE_READ_ONLY_EQUALITY.md#three-band-middle-axis-pairs)
-reduce the next step to conditioning on the pair parities and pricing the relative record.
+The [low-nullity trace bound](research/depth/GATEWISE_READ_ONLY_EQUALITY.md#low-nullity-walk-table-capacity)
+excludes arbitrary tables for two-band fixed-point generators at any
+width and allows completed address motion. The [tagged comparison](research/depth/GATEWISE_READ_ONLY_EQUALITY.md#tagged-relative-comparison)
+also covers dependent phase lists. For [three bands](research/depth/GATEWISE_READ_ONLY_EQUALITY.md#three-band-middle-axis-pairs),
+condition on pair parities and bound [relative chart spread](research/depth/GATEWISE_READ_ONLY_EQUALITY.md#third-comparison-chart).
 
 The [all-defect theorem](research/depth/TEMPORAL_AXIS_BIAS.md#terminal-quotient-all-defects)
 compresses a matched outer band and commuting middle at square-root width.
