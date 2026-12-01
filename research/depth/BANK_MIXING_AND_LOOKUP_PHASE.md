@@ -9,6 +9,9 @@ from the exact phase/indicator reduction. Affine/Fourier dressings fail in
 the repaired source word. Two Clifford mixers retain a rank-one exception,
 but its required derivative has the same resource target as the complete
 indicator. None of these statements is an unrestricted native-depth bound.
+The final section treats a separate read-only grammar in which the bank
+enters through coherent parity queries and the intervening work dynamics
+can be noncommuting.
 
 The bank B has $`m=2^p`$ bits indexed by binary p-bit strings a. Let H be the
 binary syndrome matrix whose column a is a, let $`\pi`$ denote bank parity,
@@ -32,6 +35,7 @@ not supply a native implementation.
 - [Affine/Fourier transition gap and exact monomial screen](#affine-fourier-complete-transition-gap).
 - [Two-Clifford mixing grammar and its rank-one exception](#two-clifford-mixer-screen).
 - [Complete phase/indicator reductions and the full commutant freedom](#rank-one-indicator-equivalence).
+- [Complete signed decisions from coherent bank characters](#coherent-bank-character-queries).
 
 <a id="affine-fourier-complete-transition-gap"></a>
 
@@ -615,3 +619,165 @@ check the physical four-band phase polynomial and actual reverse,
 all auxiliary-bank columns including row zero, the complete forward
 operator, and a nondiagonal address/work-moving gauge. They verify these
 reductions, not a new native implementation of D or the indicator.
+
+<a id="coherent-bank-character-queries"></a>
+
+## 3. Coherent bank characters and complete signed decisions
+
+Let $`Y`$ be an arbitrary $`m`$-bit computational bank and $`x`$ a
+read-only address selecting its bit $`Y_x`$. Both are held at the
+completed boundaries. On a $`D`$-dimensional signal/work space, insert
+arbitrary bank-independent address-dependent unitaries between $`q\ge1`$
+queries of the form
+
+```math
+ D_j(Y)=\sum_r(-1)^{r\cdot Y}P_{j,r},\qquad
+ \mu_j(r)=D^{-1}\mathrm{rank}\,P_{j,r}.
+```
+
+The $`P_{j,r}`$ in each query are orthogonal projections summing to
+identity. Their ranks are independent of $`x`$. Fixed and address-dependent
+changes of query basis are included in the interlayers. Denote the word
+by $`V_x(Y)`$, the code embedding with $`k`$ initialized inputs by $`J`$,
+and its dimension by $`d=D/2^k`$. For a fixed Hermitian readout $`Z`$ of
+norm one, the premise is the full signed gap
+
+```math
+ (-1)^{Y_x}M_x(Y)\succeq\gamma I_d,\qquad
+ M_x(Y)=J^\dagger V_x(Y)^\dagger ZV_x(Y)J,
+ \qquad \gamma>0.                                      \qquad(T17)
+```
+
+This is the [compressed decision contract](PRESCRIBED_SCALAR_TABLES.md#one-clean-decision-source)
+on every arbitrary work input. The $`x,Y`$ blocks act coherently on
+superpositions and arbitrary references. The bounds below concern this
+query grammar, with raw garbage allowed.
+
+### 3.1. One visit forces the uniform mask spectrum with one clean bit
+
+Write $`V_x(Y)=B_x D_1(Y)A_x`$ and $`Q_x=B_x^\dagger ZB_x`$. Averaging
+(T17) over all $`Y`$ shows that $`J^\dagger A_x^\dagger H_x A_xJ`$
+is bounded below by $`\gamma I_d`$, where
+
+```math
+ H_x=\sum_r P_{1,r}Q_xP_{1,r+e_x}.
+```
+
+This is the $`e_x`$ Fourier coefficient before compression. Its only
+blocks join pairs $`\{r,r+e_x\}`$. An unordered pair contributes as many
+positive eigenvalues as the rank of its off-diagonal block, at most the
+smaller of the two projection ranks. Thus
+
+```math
+ \eta_x:=\sum_r\min(\mu_1(r),\mu_1(r+e_x))\ge2d/D.      \qquad(T18)
+```
+
+For one clean bit the right side is one. Since $`\sum_r\mu_1(r)=1`$,
+the multiplicities must agree across each pair. Requiring the gap at
+every address makes $`\mu_1`$ exactly uniform on all $`2^m`$ masks.
+By the eigenvalue minimax principle, every paired off-diagonal block
+then also has minimum singular value at least $`\gamma`$. The uniform
+mask conclusion holds at every strictly positive gap.
+
+For general $`k`$, let $`R\sim\mu_1`$. Binary conditional entropy
+gives $`H(R_x\mid R_{-x})\ge\eta_x`$, since binary entropy dominates
+twice the smaller outcome probability. The entropy chain rule and
+conditioning therefore give $`H(R)\ge m2^{1-k}`$. Here entropy is in
+bits. A family of masks can span the entire bank and still violate
+(T18). This differs from the
+[finite mask-span screen](APPROXIMATE_INDICATOR_FILTER_LIMITS.md#41-finite-parity-access-still-fails-under-coherent-address-motion).
+
+### 3.2. Multiple visits require broad changes and sufficient mask support
+
+For each nonzero bank displacement $`s`$ choose $`x`$ with $`s_x=1`$.
+The difference between $`V_x(Y)`$ and any scalar multiple of
+$`V_x(Y+s)`$ of unit modulus is injective on the code. Equal output
+vectors would give equal readout expectations, contrary to (T17).
+At visit $`j`$ choose the relative sign giving the smaller difference
+rank. The signs multiply to a common scalar for the whole word, so a
+rank telescope gives
+
+```math
+ \sum_{j=1}^q
+ \min\bigl(\Pr_{\mu_j}[r\cdot s=0],\Pr_{\mu_j}[r\cdot s=1]\bigr)
+ \ \ge\ d/D.                                           \qquad(T19)
+```
+
+Summing over $`s=e_x`$ shows that even after shifting each query's masks
+by a fixed mask, their total expected Hamming weight is at least
+$`md/D`$. Arbitrary noncommuting interlayers preserve this rank bound.
+
+There is also a bound on the number $`S=\sum_j|\mathrm{supp}\,\mu_j|`$
+of visit-labeled masks. Let $`\rho=\gamma d/(8D)`$. Then
+
+```math
+ S\ \ge\ \left(\frac{(1-e^{-1})m}{2}\right)^{2q/(2q-1)}
+           \left(\frac{\rho}{2q^2}\right)^{1/(2q-1)}.    \qquad(T20)
+```
+
+To prove it, erase query labels of total normalized rank $`\delta`$,
+replacing their phases by identity. The change in the word has rank
+at most $`D\delta`$ and norm at most two. Using the mixed code input
+$`JJ^\dagger/d`$, the normalized readout changes by at most
+$`4D\delta/d`$ by the trace-norm bound. Erasing mass at most $`\rho`$
+leaves normalized signed bias at least $`\gamma/2`$ and therefore a
+nonzero Fourier coefficient at $`e_x`$. Expanding the word and its
+adjoint selects at most two masks per visit. Some set of at most $`2q`$
+surviving labels must sum to $`e_x`$. Zero masks can be omitted and
+repeated visit-labels cancel.
+
+Give label $`(j,r)`$ exactly $`\lceil (S/q)\mu_j(r)\rceil`$ copies,
+for a total of at most $`2S`$ indices. Deleting at most
+$`\lfloor\rho S/q\rfloor`$ indices erases at most mass $`\rho`$, since
+a label is erased only when every copy is deleted. Greedily finding a
+representation and removing its indices gives each $`e_x`$ at least
+$`t=\lfloor\rho S/(2q^2)\rfloor+1`$ disjoint representations of size
+at most $`2q`$. Retain each index independently with probability
+$`t^{-1/(2q)}`$. The span of the retained masks contains each $`e_x`$
+with probability at least $`1-e^{-1}`$. The $`e_x`$ are independent,
+so the expected number in the span is at most the expected number of
+selected indices. Use $`t\ge\rho S/(2q^2)`$ to obtain (T20).
+This lower bound constrains support cardinality. It neither bounds
+entropy at multiple visits nor charges a native gate for each mask.
+
+### 3.3. Two visits give an exact square-root-entropy example
+
+Let $`m=h^2`$ for a power of two $`h`$, reshape the arbitrary bank as
+an $`h\times h`$ binary matrix $`Y`$, and split $`x=(i,j)`$. Borrow
+arbitrary $`h`$-bit registers $`a,b`$. Both visits use the same query
+$`D(Y)=(-1)^{a^{\mathsf T}Yb}`$, whose character mask is $`a\otimes b`$
+and has entropy at most $`2h`$. Translate $`b\gets b+c e_j`$ using
+signal $`c`$, apply $`D(Y)`$, translate $`a\gets a+e_i`$, apply
+$`D(Y)`$ again, and undo both translations in reverse order. The
+diagonal phase on every basis column is
+
+```math
+ (-1)^{a^{\mathsf T}Y(b+c e_j)+(a+e_i)^{\mathsf T}Y(b+c e_j)}
+ =(-1)^{e_i^{\mathsf T}Yb+cY_{ij}}.                     \qquad(T21)
+```
+
+Hadamards on $`c`$ at the boundaries give $`X_c^{Y_{ij}}`$ times the
+common work phase $`(-1)^{e_i^{\mathsf T}Yb}`$. Thus the arbitrary-work
+compression is exactly $`(-1)^{Y_{ij}}I`$. The raw word restores the
+work labels and retains this common phase. On the initialized code,
+copying the output to an arbitrary target and reversing the actual
+word cancels the phase and returns the work.
+
+The two query visits use the
+[private-mask CCZ echo](PARALLEL_BILINEAR_WORD_QUERY.md#1-a-phase-derivative-on-an-arbitrary-dirty-wire)
+with one private dirty bit per product $`a_uY_{uv}b_v`$. Each visit
+uses $`O(m)`$ T gates, elementary Cliffords and dirty width at constant
+native T-depth. The $`a`$ translation uses the
+[exact half-address indicator](NONUNIFORM_DIRTY_INDICATOR.md).
+For the conditional $`b`$ translation, borrow an arbitrary $`h`$-bit
+bank $`t`$. Let $`I_j`$ add $`e_j`$ to $`t`$ and let $`C_c`$ add
+$`ct`$ into $`b`$. The chronological word
+$`I_j,C_c,I_j^\dagger,C_c^\dagger`$ returns $`t`$ and adds $`ce_j`$
+to $`b`$. The bank of $`h`$ Toffolis in $`C_c`$ uses the same
+private-mask echo with Hadamards on its targets. The translations and
+their actual inverses together cost $`O(h)`$ T gates, elementary
+Cliffords and dirty width at $`O(\log(p+2))`$ native T-depth for
+$`p=\log_2m`$. If $`Y`$ is prescribed rather than programmable, each
+query is a dense Clifford bilinear phase. The T-count and dirty-width
+orders are then $`O(\sqrt m)`$ with $`O(m)`$ Cliffords. Both versions
+retain logarithmic address depth from the translations.

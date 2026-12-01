@@ -602,3 +602,132 @@ interface. The unbounded subsequence of unpadded lengths already
 excludes this fixed-branching family as a general complete indicator.
 The spectral fixture also checks (17)'s exact column cross term on a
 small signed-permutation example. No finite fixture proves (18)--(19).
+
+<a id="partial-particle-hole-determinant"></a>
+
+## 8. A partial particle–hole echo reads the orientation of a mode block
+
+The full lift in Section 5 pays phase error throughout the mode space.
+A different echo can ignore the motion within either of two complementary
+mode blocks. It reads their relative orientation, provided the completed
+real mode word has sufficiently small motion between them.
+
+Use an arbitrary programmed bank Y and a separate arbitrary occupation
+carrier of M modes. Each programmed bit selects its designated mode,
+or a fixed disjoint group of modes. Let E be the span of selected modes.
+For mode i take Majoranas $`\gamma_{i,1},\gamma_{i,2}`$ and annihilator
+$`a_i=(\gamma_{i,1}+i\gamma_{i,2})/2`$. Use the Hermitian Pauli product
+of all Majoranas except $`\gamma_{i,2}`$, with its Hermitian scalar.
+As this product has odd length, conjugation fixes all its included
+Majoranas and negates precisely the omitted one. Control that Pauli
+by the corresponding bank bit and multiply in a fixed order, obtaining C.
+Its fiber $`C_Y`$ exchanges creation and annihilation on the selected
+modes and leaves the other annihilators unchanged. Every controlled
+Pauli is Clifford, including the phase for a signed Pauli. Both C
+and its actual inverse cost $`O(M^2)`$ elementary Cliffords with zero
+T gates and no private work. Literal branch phases cancel in the echo.
+
+Suppose a native circuit L acts on each unchanged computational x,Y
+fiber as $`\Gamma(U_x(Y))`$ on the arbitrary carrier, where
+$`U=U_x(Y)`$ is real orthogonal. Consider
+```math
+\mathcal E=C L C^\dagger L^\dagger .
+```
+Chronologically, emit $`L^\dagger,C^\dagger,L,C`$ using the actual
+inverses. For the moment assume exact block return,
+$`U(E)=E`$. Then on every occupation state
+```math
+C_Y\Gamma(U)C_Y^\dagger=\det(U|_E)\,\Gamma(U).
+```
+Indeed the two sides have the same adjoint action on all annihilators.
+On E, exchanging creation and annihilation on both sides of a real
+mode transform leaves its coefficients unchanged. On $`E^\perp`$ the
+complement has no action. The two unitaries therefore differ only
+by a scalar. The actual $`C_Y^\dagger`$ takes the vacuum to the state
+with exactly E occupied, up to a phase. The exterior power on that
+state contributes $`\det(U|_E)`$, while $`\Gamma(U)`$ fixes the vacuum.
+This fixes the literal scalar. In particular a row reflection
+$`R_x=I-2|x\rangle\langle x|`$ gives sign $`(-1)^{Y_x}`$ when x denotes
+one designated mode of row x. Reflecting an even number of auxiliary
+modes in the row would instead give positive orientation.
+
+### Complete error is a sum of cross-block angles
+
+Let $`\theta_i\in[0,\pi/2]`$ be the principal angles between E and
+U(E), including zeros. Choose the real direct rotation R which maps
+E onto U(E) by rotations in disjoint two-dimensional planes, and
+put $`U_0=R^\mathsf{T}U`$. This is a mathematical factorization only.
+The block-return result on $`U_0`$ gives the literal echo as
+$`\det(U_0|_E)`$ times the echo on R. Each nontrivial plane joins
+one vector in E and one in $`E^\perp`$. Its Fock lift rotates the
+odd-index and even-index Majorana pairs by the same angle. Equivalently
+its generator is $`\theta_i/2`$ times the sum of the two corresponding
+Majorana bilinears, with the plane's orientation. Conjugation by
+$`C_Y`$ reverses the even-index generator and leaves the odd-index
+generator fixed. The plane echo therefore has eigenvalues
+$`e^{\pm i\theta_i}`$. Distinct planes have disjoint Majorana pairs,
+and every joint sign occurs. The full echo spectrum is
+```math
+\det(U_0|_E)\,\left\{\exp\!\left(i\sum_i s_i\theta_i\right)
+                         :s_i\in\{-1,1\}\right\}.
+```
+
+For requested error $`0\le\tau\lt \sqrt2`$ from a literal target sign,
+let $`\alpha=2\arcsin(\tau/2)\lt \pi/2`$. Error at most $`\tau`$ holds
+if and only if all angles sum to at most $`\alpha`$ and the target
+sign is $`\mathrm{sgn}\det(P_E U|_E)`$. To see necessity,
+compare sign choices differing at a single angle. The two eigenphases
+must lie in the same target arc on the circle, of angular width
+$`2\alpha\lt \pi`$. Their relative angular distance is $`2\theta_i\le\pi`$,
+so each $`\theta_i\le\alpha`$. In particular no cosine vanishes.
+Flip the individual signs in sequence from all minus to all plus.
+The signed sum increases by at most $`2\alpha`$ per flip, less than
+the gap $`2\pi-2\alpha`$ between allowed arcs on the real line.
+It stays in one such interval, so the endpoint difference is at
+most $`2\alpha`$, giving $`\sum_i\theta_i\le\alpha`$. All eigenphases
+then lie in the arc around the literal orientation of $`U_0`$,
+which fixes the required sign. The compression of R to E has
+positive eigenvalues $`\cos\theta_i`$, so its determinant does not
+change that orientation. Conversely the angle sum places every
+signed phase in the required arc. The comparison controls the entire
+Fock space, including arbitrary work and reference correlations.
+
+The echo uses two lift occurrences, with the actual inverse, and
+two Clifford complements. If L and its actual inverse have common
+T-count T, T-depth d and Clifford count G bounds, these contribute
+$`2T`$, at most $`2d`$ and
+$`2G+O(M^2)`$, with M arbitrary occupation wires beyond the program
+and the lift's own returned helpers. A full-operator implementation
+error $`\epsilon`$ of L adds at most $`2\epsilon`$ by telescoping.
+Hadamards on the program bank convert the complete addressed phase
+to the indicator. No controlled lift or initialized occupation state
+has been added.
+
+### A bank-independent word still faces a trace-norm test
+
+For one independently programmable bit per mode, suppose a real $`U_x`$
+is independent of Y and every cut E gives the correct sign with
+error at most $`\tau\lt \sqrt2`$. Singleton cuts fix the sign of each
+diagonal entry to that of $`R_x`$. The singular values of the off-cut
+block $`P_E U_x P_{E^\perp}`$ that are nonzero are the sines of the
+nonzero principal angles. Consequently every such block has trace
+norm at most $`\alpha`$. For a random independent subset E, each
+off-diagonal matrix entry is in this block with probability one
+quarter. Thus $`B=U_x-\mathrm{diag}U_x`$ has
+$`\|B\|_1\le4\alpha`$ by averaging. Its operator norm is at most two.
+Column normalization gives
+```math
+\|\mathrm{diag}U_x-R_x\|_1
+  =\sum_i(1-|U_{x,ii}|)\le\|B\|_{\mathrm F}^2\le2\|B\|_1.
+```
+In this case the echo therefore requires $`\|U_x-R_x\|_1\le12\alpha`$.
+If each bit selects several modes together, the same averaging controls
+only the matrix between different groups. It leaves within-group
+rotations free.
+
+A construction using this interface must pay a real, coherently addressed
+mode word with the correct compression orientation and the stated cross-angle
+budget on every programmable bank. The block return need only hold to the
+displayed angular accuracy at completion. The supplied scalar expander and
+its literal lift in Section 6 do not furnish that word. The conditional
+interface does not improve the general frame depth.

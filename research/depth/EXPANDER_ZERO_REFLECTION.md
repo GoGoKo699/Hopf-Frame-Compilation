@@ -610,6 +610,133 @@ contain wide couplings and are not excluded here. A next source may use
 that freedom, but must still prove its full compression, simultaneous
 resources, literal phase and arbitrary-helper return.
 
+<a id="bounded-branch-monomial-decisions"></a>
+
+### A bounded number of monomial branches cannot give a uniform decision
+
+The preceding rank bound assumes product relabelings across the
+address cut. A separate restriction allows monomial branches that
+couple the entire address, bank and dirty workspace at once. It
+rules out a uniformly signed diagonal response with too few such
+branches, even if the intended recovery uses a nonflat spectrum.
+
+Write v for a computational input column of the initialized code.
+It specifies a p-bit address x, all arbitrary bank bits Y and all
+arbitrary work bits. The initialized work bits have fixed computational
+values. Suppose the diagonal of a Hermitian decision observable is a fixed
+linear combination of q branch contributions, with an optional
+constant offset. A branch contributes zero if its final computational
+column differs from its initial column or fails a fixed computational
+coordinate test at an intermediate cut. Otherwise it contributes
+$`c_j\omega^{P_j(v)}`$, where $`\omega=e^{i\pi/4}`$ and the complex coefficient
+$`c_j`$ is independent of v. The entire linear combination must have
+strict sign $`(-1)^{Y_x}`$, or its negative, at every v. No quantitative
+margin is required. For example, the accepted block of a finite
+monomial SELECT sequence with selector-only mixing is a linear
+combination of full monomial words. Its Gram uses the actual adjoint
+pair words, with at most the square of the accepted block's path count.
+If the accepted block also projects other clean work onto fixed
+computational values, the pair words test those values at their midpoint.
+
+For each branch, assume at most d logical Toffoli rounds, with
+disjoint Toffolis in each round. Between them allow arbitrary affine
+classical gates and literal native diagonal S, T, their adjoints and CZ.
+The phases include all actual branch inverses. Put $`D=2^d`$. Every
+column coordinate and every output-minus-input coordinate bit has
+Boolean degree at most D, as does each difference from an intermediate
+test value. An affine gate preserves the bound, and a
+Toffoli round at most doubles it. This also holds for a deterministic
+history that sets some output bits to fixed values at specified cuts.
+
+**Decision bound.** Under these hypotheses the programmable-bank
+decision requires
+```math
+p+1\le 8q\,2^d.
+```
+If the sign instead comes from a compiler-prescribed table, there
+exist such tables on every odd address length that require
+```math
+(p+1)/2\le 8q\,2^d.
+```
+
+**Literal phase digits.** Write each phase modulo eight as
+$`A_1+2A_2+4A_4`$, with $`A_i`$ integer sums of Boolean terms.
+In $`A_1,A_2`$ each term is a column coordinate of degree at most D.
+The CZ terms in $`A_4`$ may be products of two coordinates and have
+degree at most $`2D`$. Negative coefficients are reduced modulo eight.
+For an integer sum of Boolean terms its digit of weight $`2^j`$ is their
+elementary symmetric polynomial of order $`2^j`$. At an input with
+exactly n terms equal to one, this is $`\binom n{2^j}`$ modulo two,
+the indicated digit by the binomial theorem over the binary field.
+Thus the lowest three digits of a branch phase have degrees at
+most D, $`2D`$, and $`4D`$. The upper digit includes the carry from the
+product of the weight-two digit of $`A_1`$ and the lowest digit of $`A_2`$.
+
+**A certificate for one sign.** Fix any attained tuple of all q
+branch phases. Among the inputs with that tuple choose a column
+$`v_0`$ having a maximal number of branches that fail a column or
+intermediate test. For each failing branch choose one difference bit
+that equals one at $`v_0`$. Form the product
+of these bits and of literals specifying all three phase digits of
+every branch. This Boolean polynomial takes value one at $`v_0`$ and
+has degree at most $`q(D+D+2D+4D)=8qD`$. Every input in its support
+has the same phases and all the selected differences. No additional
+branch can fail a test, by maximality inside the fixed phase tuple.
+Hence the entire diagonal response is constant on the certificate
+support, which lies in one sign sector. Fix every arbitrary work bit at
+its value in $`v_0`$. The certificate remains nonzero, now in x and Y
+only, without increasing its degree. Choosing this legal work input
+for the proof does not initialize it in the circuit.
+
+**The degree cost of a sign sector.** Consider the sector $`Y_x=1`$.
+Expand a nonzero degree-h certificate in multilinear bank monomials
+$`Y^S`$, with coefficient $`a_S(x)`$. Setting $`Y_x=0`$ at each fixed x
+shows that $`a_S(x)=0`$ whenever $`x\notin S`$. Thus any nonzero
+coefficient is supported on S, and has degree at most $`h-|S|`$.
+A nonzero Boolean polynomial on p bits of degree r has support size
+at least $`2^{p-r}`$. For induction, write it as $`b_0+x_p b_1`$.
+If $`b_1`$ is nonzero, each point of its support is nonzero on one
+of the two slices, and its degree is at most $`r-1`$. If $`b_1=0`$,
+the same $`b_0`$ occurs on both slices. This gives the claimed bound
+from the constant case. Applying it to $`a_S`$ gives
+```math
+|S|\ge2^{p-h+|S|},\qquad h\ge p+|S|-\log_2|S|\ge p+1 .
+```
+A nonzero coefficient has $`|S|\ge1`$. Complementing all bank bits
+preserves degree and covers the other charge. For a prescribed table
+on $`p=2t+1`$ bits take majority. A polynomial supported on its strict
+majority-one side vanishes on the Hamming ball of weight at most t.
+Boolean Möbius inversion then sets every coefficient of degree at
+most t to zero. Complementing the input proves the same conclusion
+on the other side. A nonzero certificate therefore needs degree at
+least $`t+1`$. These bounds prove both claims.
+
+For example, split each of h actual Hadamards in a diagonal expectation
+word into its two possible output bits. There are at most $`2^h`$ paths,
+each with a fixed magnitude factor and a literal eighth-root phase.
+The Hadamard sign term is four times its input bit and its chosen
+output bit. All column-degree and phase-digit bounds above still
+apply, including when an intermediate path is only a partial
+computational map. Fixed-dimensional selector walls likewise
+supply constant branching and fixed coefficients. Consequently, if
+k visits each introduce only a constant number of choices and
+a constant number of Toffoli rounds, the bound forces k to grow
+logarithmically with p.
+
+The bound concerns the actual branch representation and permits
+coherent bank, address and work motion inside each branch. A wide
+nonmonomial Clifford wall can create many paths with zero T gates.
+A different native resynthesis can also change which logical Toffoli
+rounds are used. The result places no unrestricted bound on native
+T-depth. The
+[fixed-point row projector rank obstruction](GATEWISE_READ_ONLY_EQUALITY.md#a-single-joint-projector-and-its-limitation)
+uses a particular invariant eigenspace, and the
+[monomial row-filter degree bound](COHERENT_COUNTER_SOURCE.md#monomial-select-with-accepted-work-motion)
+uses the exact false silence of a row's accepted block. The branch
+bound here uses the sign of the final diagonal response. For the sparse
+scalar zero test a degree-one bit can certify the nonzero-input side,
+so the two-sided certificate cost used above does not apply.
+
 ## 11. A paid graph reflection still needs complete readout
 
 The [nilpotent-pencil query](NILPOTENT_PENCIL_OBSERVABLE_SOURCE.md#3-the-full-quadratic-xor-query-is-paid)

@@ -146,4 +146,273 @@ The joint filter changes only a thin subspace when a row is removed. Writing $`P
 
 This rank argument uses commuting fixed-space projectors, not tensor-product coordinates. In any fixed unitary representation of a product of independent finite groups, averaging each factor gives such commuting projectors. Changing only that representation retains the same bound when selecting s still removes exactly its factor. A coupled group image or a changed address-dependent representation requires a new analysis.
 
+<a id="one-band-walk-table-capacity"></a>
+
+## One-band generators in a near-unit fixed-point comparison
+
+Let $`x\in\mathbb F_2^a`$ be the computational address. Let $`U_j`$ be
+literal native words with at most one physical T band each, arbitrary
+Clifford interlayers, and exact completed address preservation. Write
+$`U_j(x)`$ for the work fiber. Let J encode a fixed stabilizer code on
+the work, including any arbitrary inputs. Use address-independent convex
+weights $`p_j`$ and assume $`0\preceq A_x=\sum_jp_jU_j(x)\preceq I`$.
+For instance, include each inverse with equal weight and give identity
+weight at least one half. The code, weights and words can depend on the
+table. There is no bound on the number of branches, their widths, or a
+positive branch weight from below.
+
+Suppose every accepted x satisfies $`\|A_x^h Jv\|^2\ge1-\epsilon`$ on all
+unit inputs v, and every rejected x satisfies $`\|A_x^h Jv\|^2\le1-\rho`$
+on all of them, where $`h\ge1`$. Define
+
+```math
+\Delta=\frac{\rho}{4h}-8\epsilon,\qquad
+D=\sum_{j=0}^{\min(4,a)}\binom aj,\qquad
+s=\left\lceil\frac{8(a\ln2+\ln4)}{\Delta^2}\right\rceil.
+```
+
+If $`\Delta\gt0`$, at most $`(s+2)2^{sD^2}`$ accepted-address sets are
+possible. In particular, fixed comparison parameters give a polynomial
+number of record bits in a and cannot program arbitrary Boolean tables.
+The bound concerns this near-unit fixed-point comparison. It does not
+cover other acceptance thresholds or arbitrary multi-band generators.
+
+### Literal branch fixity
+
+Write one branch as $`U=C E`$ after pulling its Clifford walls left.
+The axes of E are independent. Because $`UZ_i U^\dagger=Z_i`$ on each
+address bit, $`EZ_iE^\dagger`$ is Pauli. An active axis would yield two
+distinct Pauli terms, with no collisions among the independent axes.
+Thus all E axes commute with each address $`Z_i`$, and C preserves the
+address. A fixed work Clifford F makes the commuting work parts of the
+E axes Z-type. In this frame E is a diagonal $`\omega^{p(x,y)}`$ with
+$`\omega=e^{i\pi/4}`$ and p a sum of signed affine parity bits of address
+and work coordinates. This uses the literal T/T-dagger eigenphases,
+including axes supported only on the address.
+
+Take the normalized stabilizer Choi vector $`|J\rangle`$. Pointwise
+fixity on the code is equality between the phase-decorated
+$`(F\otimes I)|J\rangle`$ and $`(FC(x)^\dagger\otimes I)|J\rangle`$.
+By the [read-only Clifford form](READ_ONLY_TWO_LAYER_RIGIDITY.md#1-address-preserving-clifford-interlayers),
+these have flat affine supports with fixed direction spaces and offsets
+affine in x. Write their supports as $`b_i(x)+L_i u_i`$, with fixed
+injective coordinate maps $`L_i`$. For equal directions, support
+equality is an affine condition on x. Choose a fixed linear left
+inverse for each $`L_i`$ on its image, extended to the whole space.
+On the common support this expresses both $`u_i`$ as affine functions
+of x and the left support coordinates. Ordinary stabilizer phases
+there have mod-four affine sums and quadratic signs. The affine Pauli
+shifts and the address Clifford scalar retain these degrees, with
+their literal phases. The relative phase modulo eight therefore has
+binary digit degrees at most $`1,2,4`$. Indeed the digits of a sum of
+affine bits are the elementary symmetric polynomials of orders
+$`1,2,4`$, while adding four times a quadratic sign changes only the
+last digit. Equality of every digit at each fixed support coordinate
+is a set of equations of degree at most four in x. If the direction
+spaces differ the literal-fix set is empty.
+
+On unequal supports the overlap has modulus at most $`1/\sqrt2`$,
+by their flat magnitudes and the index of their intersection. On
+equal supports, if the relative phase is nontrivial, its lowest
+nonzero digit is one on at least $`1/2,1/4,1/16`$ of the support,
+respectively, by Boolean minimum weight. The real losses there are
+at least $`1-1/\sqrt2,1,2`$, respectively. In either case the loss in the
+real normalized Choi overlap is at least $`1/8`$. This gap and the
+degree-four equations apply to each branch separately, even when the
+word moves the address between its physical boundaries.
+
+### Convex sampling and the full-code gap
+
+Let $`\alpha(x)=\sum_jp_j[U_j(x)J\ne J]`$. With $`\tau_J`$ the
+normalized trace over the code inputs, the branch gap gives
+
+```math
+\alpha(x)/8\le \tau_J(J^\dagger(I-A_x)J)\le 2\alpha(x).
+```
+
+Because $`0\preceq A_x\preceq I`$, one has
+$`I-A_x\preceq I-A_x^{2h}\preceq 2h(I-A_x)`$. Tracing the norm
+premises therefore gives $`\alpha(x)\le8\epsilon`$ on accepted x
+and $`\alpha(x)\ge\rho/(4h)`$ on rejected x. The argument also holds
+when the two premises are imposed only on the normalized mean
+squared acceptance on the code.
+
+Sample s branch indices from the weights. Hoeffding and a union
+bound over $`2^a`$ addresses give a sample whose mean fixity indicators
+estimate their true means to within $`\Delta/4`$ simultaneously.
+The classifier is a threshold on that sample. All equations for one
+literal-fix set belong to the D-dimensional Boolean polynomial space
+of degree at most four. Keeping a padded basis of their span uses
+$`D^2`$ bits. This gives a joint record of $`sD^2`$ bits, with at most
+$`s+2`$ threshold choices. For exactly accepted branches of positive
+weight, the simultaneous fixity equations can instead be combined
+into one common zero locus. The sampling and the Choi vectors are
+proof objects, with no physical preparation or sampling granted to
+the comparison circuit.
+
+<a id="two-band-walk-table-capacity"></a>
+
+## Two-band generators require a large program register
+
+Allow up to two physical T bands in each branch of the preceding
+positive fixed-point comparison. Only the completed branch preserves
+the address. Let w be its work width outside the a-bit address and
+let $`\mathrm{rank}(J)=2^{w-k}`$. The code may vary with the table.
+For $`\delta=\rho/(2h)-\epsilon\gt0`$, supporting every prescribed
+table requires
+
+```math
+(a+1)(w+a+1)=\Omega(2^{-k}\delta^2 2^a).
+```
+
+At fixed k and comparison parameters this excludes square-root work
+width. It allows an arbitrary number of branches and does not require
+literal fixation on an accepted input. It does not bound unrestricted
+native depth or the final-address-moving case.
+
+### Completed address preservation yields short relative phases
+
+At the midpoint write $`U=C_2^\dagger E_2^\dagger E_1 C_1`$, with each
+E a transported independent-axis native band. For every address Z
+character $`Z(z)`$, its two actual midpoint images agree:
+
+```math
+E_1P_1(z)E_1^\dagger=E_2P_2(z)E_2^\dagger,
+\qquad P_i(z)=C_i Z(z)C_i^\dagger.
+```
+
+The [one-band support calculation](TWO_LAYER_DIAGONAL_RIGIDITY.md#1-model-and-full-space-diagonal-theorem)
+identifies the span of the activated axes on either side as the
+direction of that image's affine Pauli support. Sum these spans over
+all z. They give one common isotropic span L of the active axes,
+which commutes with both lists. Inactive axes need not commute across
+lists. Their own-address commutation and their commutation with the
+active factors imply that $`W=E_{2,\mathrm{act}}^\dagger E_{1,\mathrm{act}}`$
+sends $`P_1(z)`$ to $`P_2(z)`$ literally.
+
+In a fixed diagonal Clifford chart for L, W has a weighted-cubic
+exponent $`p(u,v)`$ modulo eight. The shifts of its eigenbits induced
+by the $`P_1(z)`$ span at most a directions. Choose binary coordinates
+u along those shifts and v along a complement. Since the transported
+images remain Pauli, each u-coordinate difference of p equals a
+constant plus four times a binary linear form. Evaluate the difference
+with the chosen u coordinate zero. Comparison of the unique
+multilinear coefficients shows that the cubic terms containing that
+coordinate vanish and the quadratic terms containing it have
+coefficients divisible by four. Vary the chosen u coordinate with
+all other variables zero to see that its linear coefficient is even.
+Thus $`p(u,v)-p(0,v)`$ is the exponent
+of a literal diagonal Clifford F. The residual $`W'=\omega^{p(0,v)}`$
+commutes with every $`P_1(z)`$, so F sends those Paulis to $`P_2(z)`$.
+
+In each original active phase replace its signed parity by its value
+at u zero. This preserves its literal scalar as part of the restricted
+parity phase. Keep every inactive phase unchanged. The projected
+active word gives W', and each projected list remains commuting.
+Each list loses rank at most $`\dim u\le a`$. Indeed the active axes
+are a basis of L in each list, and the inactive axes are independent
+modulo L. The projected active axes commute with all $`P_1(z)`$.
+The second inactive list does also, since it commutes with W and all
+$`P_2(z)`$. Pull $`C_1`$ to the left of both projected words to get
+$`U=C B_2^\dagger B_1`$, with $`C=C_2^\dagger F C_1`$ an address-
+preserving Clifford and each $`B_i`$ a commuting phase word in the
+input frame. The projected lists need not be independent native
+bands. This is an analytical decomposition of the actual word.
+
+Each projected axis has only a Z part on the address. Dropping that
+part loses at most a further rank, so each list has at most 2a
+dependent work positions, including zeros. Choose a fixed work
+Clifford $`K_i`$ mapping its independent work axes to distinct
+single-wire Z generators. Then $`B_i(x)=K_i^\dagger D_i(x)K_i`$
+with diagonal $`D_i(x)`$. For each position retain its a-bit address
+label, sign and T orientation, and for each dependent position
+retain its work parity in the chosen basis. The original list has
+at most $`w+a`$ positions. This records the two relative diagonals
+$`R_i(x)=D_i(x)D_i(0)^\dagger`$ in $`O((a+1)(w+a+1))`$ bits.
+The fixed work chart is left out of the descriptor.
+
+Write $`C(x)=\lambda(x)P(x)C(0)`$ by the read-only Clifford form.
+Set
+
+```math
+\begin{aligned}
+K_0&=C(0)K_2^\dagger,&
+M&=D_2(0)^\dagger K_2K_1^\dagger D_1(0),\\
+S_x&=\lambda(x)(K_0^\dagger P(x)K_0)R_2(x)^\dagger,&
+Q&=K_1JJ^\dagger K_0.
+\end{aligned}
+```
+
+The variable Pauli in $`S_x`$ has linear labels and phase digits of
+degree at most two. Store those and the literal Clifford scalar in
+the same budget. Direct multiplication gives
+$`U(x)=K_0S_x M R_1(x)K_1`$. For $`r=\mathrm{rank}(J)`$ the branch
+response is therefore
+
+```math
+\mu_U(x)=\tau_J(J^\dagger U(x)J)=r^{-1}\mathrm{Tr}(M R_1(x)Q S_x).
+```
+
+### A single mixed encoding handles all branch weights
+
+Write $`d_w=2^w`$ and use normalized-dimension Choi notation
+$`|L\rangle=(I\otimes L)d_w^{-1/2}\sum_j|j,j\rangle`$.
+The vectors $`|M^\dagger\rangle`$ and $`\sqrt{d_w/r}|Q\rangle`$
+are unit vectors, since Q is a rank-r partial isometry. Encode
+their superposition with one distinguishing qubit. Its Hermitian
+off-diagonal measurement with upper-right block
+$`S_x^{\mathsf T}\otimes R_1(x)`$ has norm one and expectation
+$`2^{-k/2}\mathrm{Re}\mu_U(x)`$ by the trace formula.
+
+Store one mixed state whose component j, with weight $`p_j`$,
+contains its classical relative descriptor and its $`2w+1`$-qubit
+state. A measurement conditioned on the descriptor gives expectation
+$`2^{-k/2}\mathrm{Re}\sum_jp_j\mu_{U_j}(x)`$ without storing a
+list of branches or weights. The positive-walk inequalities from the
+previous section separate the unscaled mean at $`1-\epsilon`$ and
+$`1-\rho/(2h)`$. Subtract the scaled midpoint and divide by two to
+retain norm at most one. This gives correct signed guessing bias
+$`\Omega(2^{-k/2}\delta)`$ at every address. The
+[quantum random-access bound](../../docs/reference/SOURCE_CATALOGUE.md)
+counts the descriptor bits as orthogonal states and lower-bounds
+the encoding size by $`\Omega(2^{-k}\delta^2 2^a)`$. This proves the
+claim. The encoding and decoder are analytical, without supplied
+program states or free measurements in the native comparison.
+
+<a id="three-band-middle-axis-pairs"></a>
+
+### Three-band middle axes have singleton or pair orbits
+
+The two-band argument has a structural extension before the readout
+estimate. Write an exactly address-preserving three-band branch in
+a common frame as $`C_3^\dagger E_3E_2E_1C_1`$, with independent
+axis spans $`B_1,B_2,B_3`$. The address characters at the two cuts
+around the middle band are Clifford involutions
+$`K_z=E_1C_1Z(z)C_1^\dagger E_1^\dagger`$ and
+$`L_z=E_3^\dagger C_3 Z(z) C_3^\dagger E_3`$, for address
+label z. They satisfy $`E_2K_zE_2^\dagger=L_z`$.
+
+The [one-band axis matching theorem](ONE_BAND_AXIS_MATCHING.md)
+therefore makes each $`K_z`$ a signed permutation of the individual
+middle axes. The [middle-orbit calculation](THREE_LAYER_NATIVE_STRUCTURE.md#3-middle-band-orbits-are-singletons-or-pairs)
+uses the transported address subgroup by itself. The symplectic action
+is affine in z, since the transvection corrections from the isotropic
+first-band axes add without cross terms. Each middle axis therefore
+has an affine orbit of basis vectors, necessarily a singleton or a
+pair. The $`L_z`$ action has the same permutation, since the relative
+diagonal Clifford fixes the labels in $`B_2`$.
+
+For a swapped pair $`b,b'`$, the transvection identity gives
+$`b+b'\in B_1`$. Applying the same argument to $`L_z`$ gives
+$`b+b'\in B_3`$. Thus the pair parity label is in all three
+spans and commutes with every rotation. In a fixed parity
+sector the two signed middle T rotations of this pair multiply
+to a Clifford rotation or a scalar, by substituting the fixed
+relation between their eigenvalues. The pair parities are
+sector coordinates of the actual word. They can share logical
+address information, and projection can create dependent
+axes in the exterior bands. These two effects still need a
+relative description estimate before this gives a three-band
+table-width bound.
+
 The [field equality fixtures](../../tests/test_read_only_field_equality.py) enumerate finite parameter orbits, independent CRT lifts and projector rank profiles. The uniform spectral-gap, physical error and sparse-code dimension bounds use the analytical arguments above.
