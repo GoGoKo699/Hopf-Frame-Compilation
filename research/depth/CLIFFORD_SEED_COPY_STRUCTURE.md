@@ -420,3 +420,69 @@ whereas the invariant at the last band bounds it by $`4\cdot7^d`$.
 The proof uses Clifford transport at every stated boundary. A copy
 that leaves and then returns to the Clifford group falls outside
 this recurrence.
+
+<a id="two-copy-band-dressed-intersection"></a>
+
+## 7. The two-band middle is constrained by a shared dressed span
+
+Put two actual native bands in one Pauli frame and write the copy as
+$`C=F E_2E_1G`$ with fixed Clifford walls. Write $`B_i`$ for the
+binary axis span of band i. At one address let
+$`K=G(R_x\otimes I)G^\dagger`$ and
+$`L=F^\dagger(R_x\otimes X_{Y_x})F`$. Both are Clifford when
+the seed is Clifford. Use $`S(K),S(L)`$ for their symplectic maps and set
+```math
+S_1=B_1+S(K)^{-1}B_1,\qquad
+S_2=B_2+S(L)^{-1}B_2,\qquad
+I_*=S_1\cap S_2 .
+```
+If the operator error at this address is below $`\sin(\pi/8)`$, then
+```math
+S_1=B_1+I_*,\qquad S_2=B_2+I_* .
+```
+In particular every mismatch direction at either end is represented
+in the shared span modulo that band's own axes. If $`I_*=0`$, the
+actual intermediate $`E_1 K E_1^\dagger`$ is Clifford up to scalar.
+
+To prove this, compare the two intermediate operators
+$`M=E_1KE_1^\dagger`$ and $`N=E_2^\dagger L E_2`$.
+Their distance is at most the copy error eta. For a label in
+$`S_1^\perp`$, both the input Pauli and its K image commute with
+the first band, so M sends it to a signed Pauli exactly. N has
+the corresponding property on $`S_2^\perp`$. Any label in
+$`I_*^\perp=S_1^\perp+S_2^\perp`$ is the sum of one label from
+each subspace. Multiply the images under M and N, respectively,
+with the literal phase of the input Pauli product. The result
+is within $`2\eta`$ of the Hermitian M image. It is a signed
+Hermitian Pauli because a skew-Hermitian unitary Pauli has
+normalized Hilbert–Schmidt distance $`\sqrt2`$ from any Hermitian
+unitary. This gives uniform Pauli proximity on $`I_*^\perp`$.
+
+For a label also in $`B_1^\perp`$, the M image is
+$`E_1(KPK^\dagger)E_1^\dagger`$, a Hermitian Clifford. The
+Clifford–Pauli gap of Section 5 forces this image to be Pauli
+exactly. The individual native axes within a band are independent.
+If a Pauli anticommutes with s of them, its band image contains
+$`2^s`$ distinct nonzero Pauli coefficients. Thus its image is
+Pauli precisely when its label commutes with the band. It follows
+that $`S(K)(I_*^\perp\cap B_1^\perp)\subseteq B_1^\perp`$.
+Taking symplectic orthogonals gives
+$`S(K)^{-1}B_1\subseteq I_*+B_1`$. The proof with N and the
+second band gives the other inclusion. Both reverse inclusions
+follow from the definitions.
+
+If $`I_*=0`$, K preserves $`B_1`$. The relative word
+$`E_1(K E_1^\dagger K^\dagger)`$ then has commuting axes in
+$`B_1`$ and is a parity-phase diagonal in fixed Clifford
+coordinates, so M sends every Pauli to a Clifford. The subspace
+argument puts every image within $`2\eta`$ of a Pauli. The gap forces
+exact Pauli images throughout and M is Clifford.
+
+For a literal field orbit and $`p\gt196`$, a successful two-band
+copy below this error must have $`I_*\ne0`$ for some address.
+Otherwise M is Clifford at every address. The second band then has a
+Clifford input and a Clifford comparison L within the rounding
+radius of Section 5, so its output is Clifford as well. The
+prefix theorem in Section 6 would give $`p\le4\cdot7^2`$.
+This is a test of the actual two-band mechanism. A large shared span
+still leaves the coherent copy identity to prove.
