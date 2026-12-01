@@ -257,6 +257,39 @@ def _initial_columns(size, source_dimension):
 
 
 class WeightedHaarDepthTests(unittest.TestCase):
+
+    def test_reverse_triangle_contains_smaller_complete_frame(self):
+        cosine, sine = 3 / 5, 4 / 5
+        for size in (2, 4, 8, 16):
+            old_weights = 1 + (np.arange(size)**2 + 3 * np.arange(size)) % 13
+            old_frame = _weighted_frame(old_weights)
+            nodes = list(_nodes(2 * size))
+            for ref_weights in (np.ones(2 * size), np.arange(1, 2 * size + 1)**2):
+                reference = _weighted_frame(ref_weights)
+                pair_weights = ref_weights.reshape(-1, 2)
+                ref_roots = np.sqrt(pair_weights / pair_weights.sum(axis=1)[:, None])
+                reverse_blocks = []
+                for c, s in ((sine, cosine), (cosine, sine)):
+                    target = _weighted_frame(np.kron(old_weights, [c*c, s*s]))
+                    relative = target.T @ reference
+                    reverse = np.zeros_like(relative)
+                    for marker, _, start, length in nodes:
+                        reverse[0, marker] = relative[0, marker]
+                        for ancestor, _, top, width in nodes:
+                            if width > length and top <= start and start + length <= top + width:
+                                reverse[ancestor, marker] = relative[ancestor, marker]
+                    block = reverse[::2, 1::2]
+                    overlaps = s * ref_roots[:, 0] - c * ref_roots[:, 1]
+                    np.testing.assert_allclose(block, old_frame.T * overlaps, atol=ATOL)
+                    np.testing.assert_allclose(reverse[1::2, 1::2], 0, atol=ATOL)
+                    reverse_blocks.append(block)
+                diagonal = (sine - cosine) * ref_roots.sum(axis=1)
+                np.testing.assert_allclose(
+                    reverse_blocks[1] - reverse_blocks[0],
+                    old_frame.T * diagonal,
+                    atol=ATOL,
+                )
+
     def test_weighted_frame_gauge_with_zero_correction_columns(self):
         for weights in ([1, 1], [1, 1, 1, 1], [0.9, 1.1, 0.9, 1.1],
                         [0.25, 1.75, 0.5, 1.5],

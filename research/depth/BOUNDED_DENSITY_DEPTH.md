@@ -1681,3 +1681,114 @@ as arbitrary dirty work and returns them. The final Pauli echo converts
 the promoted XOR to a zero-clean scalar sign. All source calls and
 reversals are paid. Their arity is at most $`a+k+1`$, and all multiplicities
 and local overheads are fixed by $`\sigma`$ and the requested tolerance.
+
+<a id="reverse-triangle-contains-complete-frame"></a>
+
+### The general reverse triangle contains a complete frame
+
+Given any positive $`n`$-qubit complete frame W, append a last logical bit
+and prescribe the same positive angle $`\theta\in(\pi/4,\pi/2)`$ at every
+new deepest node. With $`\Pi_j=|j\rangle\langle j|`$ on that bit, the
+larger prescribed frame is
+```math
+W'=(I\otimes R_\theta)(W\otimes\Pi_0+I\otimes\Pi_1).
+```
+Each old layer requires the new suffix bit to be zero. Write H' for
+the balanced frame and U for the strict upper triangle of $`W'^\dagger H'`$
+in the root-and-marker ordering by ancestry. A deepest marker
+is literally $`|x,1\rangle`$, and $`H'|x,1\rangle=|x\rangle\otimes R_{\pi/4}|1\rangle`$.
+Set $`c=\langle0|R_\theta^\dagger R_{\pi/4}|1\rangle`$, equal to
+$`(\sin\theta-\cos\theta)/\sqrt2\gt0`$.
+Direct multiplication gives the suffix-zero part of the full
+relative column as $`cW^\dagger|x\rangle\otimes|0\rangle`$. Its only
+possible nonzero entries are strict ancestors of x, including the
+global root, since each marker of W has support on its own subtree.
+The suffix-one part is the single diagonal entry. Hence
+```math
+(I\otimes\langle0|)U(I\otimes|1\rangle)=c W^\dagger.
+```
+
+Suppose a universal source block-encodes U at each fixed error
+$`\epsilon`$ with known normalization alpha and a known clean
+allocation, both bounded independently of n. Its resources are
+$`T,w=O_\epsilon(\sqrt N)`$, $`G=O_\epsilon(N)`$ and
+$`D_T=O_\epsilon(d(n))`$. Use the full compression error, scaled by
+alpha, against U tensored with dirty identity. Flip the input suffix
+to align the projected codes. Let A be the actual resulting block,
+including every arbitrary dirty wire. It satisfies
+```math
+\|\alpha A-cW^\dagger\otimes I\|\le\epsilon,
+\qquad \sigma_{\min}(A)\ge(c-\epsilon)/\alpha .
+```
+For $`\epsilon\lt c/2`$, its polar factor P is unitary on this
+whole space and $`\|P-W^\dagger\otimes I\|\le2\epsilon/c`$.
+Indeed $`\alpha A/c`$ is within $`\epsilon/c`$ of both P and the
+ideal unitary by its singular values and the displayed comparison.
+
+Apply the [polar recovery of Section 15](#bounded-density-scalar-transfer)
+to the **actual** block A. At this point the block error and the
+number of acceptance bits are fixed. The recovery can approximate
+P arbitrarily well with the same fixed clean allocation plus one
+signal, using a fixed number of calls at each requested tolerance.
+The complete initialized-isometry estimate includes all leakage.
+Use actual inverses throughout.
+
+The resulting fixed clean supply can be reduced to one by the
+[guarded sector cover](#bounded-density-scalar-transfer). To control
+its actual word, use [Kim–Laakkonen, Theorems 5–6](https://arxiv.org/html/2512.24982v1#S4):
+control the physical T bands, leave the given Clifford intervals,
+and correct the disabled product of those intervals by one controlled
+Clifford. For width w this costs $`O(T+w)`$ T gates, $`O(D_T+1)`$ T-depth,
+and $`O(G+T+w^2)`$ elementary Cliffords. The one quadratic term comes
+from the constant number of binary changes of basis in the final
+controlled Clifford. Restore the known Clifford scalar phase on the guard and count the
+borrowed padding. Pay the sector multiplicity against the recovery
+error for P. The distance from P to the target unitary is charged once,
+after the sector cover. At fixed final error, all multiplicities and
+the appended suffix arity are independent of n.
+
+Conversely, a general positive-frame compiler supplies the full
+relative unitary $`K=W^\dagger H`$. It also supplies arbitrary
+scalar signs by the [deepest-corner query](BOOLEAN_QUERY_FRAME_REDUCTION.md)
+and bounded-clean promotion. If the compiler is promised only
+strictly positive angles, perturb the corner's angles into the
+interior. One common change of at most epsilon divided by the
+number of logical layers gives full error at most epsilon by
+telescoping the layers. The scalar compiler pays the reference-side
+triangle and the diagonal of K by the fixed-accuracy methods above.
+A three-term linear combination of the full relative unitary and
+those two blocks therefore block-encodes U. The number of calls and
+the block normalization are bounded independently of n at each
+fixed requested error. The resource orders match in both directions.
+
+### Two bottom choices test a common reference
+
+The compression identity extends to a positive reference with
+arbitrary deepest angles $`\alpha_x`$. The marker column uses
+$`R_{\alpha_x}|1\rangle`$ independently of the reference's upper
+layers. Use one common reference for two appended targets with bottom
+angles $`\theta_- = \vartheta`$ and
+$`\theta_+ = \pi/2-\vartheta`$, where
+$`0\lt\vartheta\lt\pi/4`$ is fixed. In the two reverse triangles
+$`U_-,U_+`$ the same suffix compression yields
+```math
+(I\otimes\langle0|)(U_+-U_-)(I\otimes|1\rangle)
+ =W^\dagger D,\qquad
+D_{xx}=(\cos\vartheta-\sin\vartheta)(\cos\alpha_x+\sin\alpha_x).
+```
+Each $`D_{xx}`$ lies in a fixed positive interval. Combine the two
+block encodings with a fixed-arity linear-combination selector and
+recover the polar unitary as in
+[Section 15](#bounded-density-scalar-transfer). The singular values
+have a uniform positive lower bound before dividing by the known
+normalization. For the unnormalized actual block C, compare
+$`|C|=(C^\dagger C)^{1/2}`$ to D. The Sylvester equation
+$`|C|X+XD=C^\dagger C-D^2`$ for $`X=|C|-D`$ bounds its norm by
+$`\|C^\dagger C-D^2\|/(\sigma_{\min}(C)+\min_x D_{xx})`$,
+by integrating the positive exponentials. Therefore the polar part
+converges uniformly to $`W^\dagger`$ with the unnormalized source
+error. Recover that actual polar part before the sector cover. The same guard
+and resource audit apply. The reference may depend on W. It must
+have the same deepest angles for both appended targets to make this
+comparison. A separately chosen reference for each target can
+erase the encoded marker block.

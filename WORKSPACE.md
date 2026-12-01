@@ -20,7 +20,7 @@ for typical returned corners. The [Gaussian-boundary](research/depth/PRESCRIBED_
 and [commuting-copy](research/depth/CLIFFORD_SEED_COPY_STRUCTURE.md#commuting-axis-clifford-seed-copy)
 tests narrow two proposed construction classes. The general depth gap remains open.
 The next constructive experiment needs genuinely interleaved address and work action
-or a different assembly of the relative frame. The screened three-stage source stays stopped.
+or a different relative-frame assembly. The screened three-stage source stays stopped.
 
 <a id="current-depth-frontier"></a>
 
@@ -86,14 +86,14 @@ that changes jointly with the address, or interleave separate table-bearing
 operations with address operations. Specify the complete initialized-code
 sign before paying recovery. For a Clifford field seed, the
 [copy obstruction](research/depth/CLIFFORD_SEED_COPY_STRUCTURE.md#commuting-axis-clifford-seed-copy)
-requires leaving the commuting-axis class, including dependent
-axes arranged into more physical bands.
+also requires a [shared dressed span](research/depth/CLIFFORD_SEED_COPY_STRUCTURE.md#two-copy-band-dressed-intersection)
+in a shallow two-band candidate. Test the actual intermediate action on that span.
 
 There is also a [direct relative-frame component](research/depth/BOUNDED_DENSITY_DEPTH.md#signed-carleson-paraproduct).
 A bounded martingale phase pays the balanced-reference triangle at any fixed
 tolerance with constantly many scalar and reference calls. The reverse
-triangle still uses target conditional roots. Its representation or a
-different assembly must be paid. A [universal uniformly overlapping reference](research/depth/BOUNDED_DENSITY_DEPTH.md#uniform-root-overlap-supplies-lookup)
+triangle against the fixed balanced reference [contains a complete frame](research/depth/BOUNDED_DENSITY_DEPTH.md#reverse-triangle-contains-complete-frame).
+Test a joint assembly or a reference that changes with the bottom choice. A [universal uniformly overlapping reference](research/depth/BOUNDED_DENSITY_DEPTH.md#uniform-root-overlap-supplies-lookup)
 would already supply arbitrary scalar lookup.
 
 ### 2. Phase synthesis stays paused under its specific reopening condition
