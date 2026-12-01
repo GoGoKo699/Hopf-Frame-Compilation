@@ -413,3 +413,104 @@ focused original physical-pair lower scout remains a separate question.
 The result is analytic and holds at all sizes $`b\ge2`$. No new
 finite fixture is needed for the proof, and no empirical screen is used
 as an asymptotic claim.
+
+<a id="two-physical-band-majorana-spread"></a>
+
+## 6. Two actual bands concentrate a transported Majorana
+
+Let V be any physical Clifford+T word through at most two T bands,
+on arbitrary qubits with no initialized inputs. Its Clifford walls
+can be non-Gaussian. Let P be a Hermitian Pauli, and compare its
+transported image with
+
+```math
+A=\sum_i a_i\Gamma_i,\qquad
+a_i\in\mathbb R,\quad\sum_i a_i^2=1,
+```
+
+where the $`\Gamma_i`$ are pairwise anticommuting Hermitian Paulis.
+If $`\|VPV^\dagger-A\|\le\eta`$, then the four largest squared
+coefficients of A sum to at least $`1-2\eta^2`$, using all coefficients
+if there are fewer than four. In particular an exact real Majorana
+rotation implemented in two native bands has at most four nonzero
+coefficients in each transported Majorana. For unitary synthesis
+error $`\epsilon`$, the Pauli comparison can use $`\eta=2\epsilon`$.
+
+Pull the Clifford walls into the form $`V=CE_2E_1`$ and conjugate A
+by $`C^\dagger`$. Each $`E_j`$ is a commuting layer on an independent
+axis list. The first transported Pauli has support in one affine
+coset L of an isotropic span, obtained from the subset of axes
+that anticommute with P. Let B be the isotropic span of the second
+band axes. Group the target labels by cosets of B. Any affine
+isotropic coset contains at most two pairwise anticommuting labels.
+Indeed, for labels $`p+b,p+c`$ in such a coset their pairing is
+$`\langle p,b\rangle+\langle p,c\rangle`$. Thus at most two groups
+contain a target label lying in L, and they contain at most four
+target labels in total.
+
+For any other group, back-propagate its part of A through the second
+band. Every target label q has a flat-magnitude coefficient expansion
+on $`q+H`$, where H spans exactly the second-band axes active on q.
+This follows by expanding the independent rotations. In a group of
+two labels $`q,q+c`$ with $`c\in B`$, isotropy gives the same H for
+both. If the two supports are disjoint, each meets L in at most half
+its labels, since its original label is outside L. This also handles
+a singleton group.
+
+If the supports coincide, then $`c\in H`$. On the common support
+the two coefficient vectors are related by right multiplication
+by $`\pm iP_c`$, where $`P_c`$ is a Hermitian Pauli of label c.
+It commutes with the second band and anticommutes with every label
+on that support. In the real Hermitian Pauli coordinates this is a
+signed quarter turn on the pairs $`\{z,z+c\}`$. If the intersection
+with L has codimension one in the common support, both original
+labels are in its other half, so its direction contains c. The
+two vectors have zero cross term on this intersection, and each
+individually puts exactly half its squared mass there. For
+codimension at least two, the intersection contains at most a
+quarter of the labels. The squared magnitude per label of a two-term
+combination is at most twice the sum of the two individual squares,
+so again at most half the group's squared mass is in L. An empty
+intersection contributes zero.
+
+Different groups remain orthogonal under back-propagation and under
+Pauli coefficient projection onto L. The norm comparison implies
+normalized Hilbert--Schmidt error at most eta, and the actual
+midpoint image has no coefficient outside L. At least half the
+target mass from groups with neither original label in L is
+outside L at this cut. Their total mass is therefore at most
+$`2\eta^2`$, as claimed. The argument also applies inside any literal
+native fiber that has this two-band form. Longer words with
+non-Gaussian interlayers require a new control on interference across
+multiple cuts.
+
+The four coefficients can all have squared magnitude one quarter.
+For four anticommuting Paulis, begin with the first. Use one native
+plane rotation on the first and second, then the independent
+commuting plane axes on the first and third and on the second and
+fourth. Each rotation splits its active coefficients equally.
+
+There is also an exact sparse-input extension for a pair of bands.
+If the input has k Pauli coefficients and the exact output support
+is pairwise anticommuting, then the output has at most 4k coefficients.
+After the first band use the union of k affine isotropic cosets in
+place of L. For a backward singleton support whose original label
+misses this union, choose an affine hyperplane through that label
+avoiding each intersecting coset, and intersect the hyperplanes.
+This retains an outside affine subspace of positive mass. For a
+pair with coincident supports, choose the hyperplanes in the quotient
+by $`\langle c\rangle`$, through the common class of its two original
+labels. Each intersecting coset projects to an affine subset
+missing this class. The lifted outside subspace is c-invariant, so
+the quarter-turn cross term still vanishes there. Disjoint supports
+use the singleton argument separately. Every nonzero output group
+must therefore have an original label in the union, which meets
+at most 2k anticommuting labels. The factor of two for each group
+gives 4k.
+
+In particular, a word that has pairwise anticommuting support at
+each two-band cut has exact support at most $`2^d`$ after d bands, if
+the final support is also pairwise anticommuting. A last single
+band contributes a factor of two, since each input label gives one
+isotropic coset. The intermediate supports in this statement may
+use different Pauli axes at every cut.

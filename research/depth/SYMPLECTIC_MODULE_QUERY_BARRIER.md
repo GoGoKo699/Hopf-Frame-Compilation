@@ -448,6 +448,185 @@ fixtures, not count or depth optima; the one-address indicator itself
 is Clifford. Their explicit source phases test the cancellation that
 an abstract unsigned-label calculation would miss.
 
+<a id="nonmonomial-rank-lift-selector"></a>
+
+### 6.3. A linear non-Pauli lift can still require a complete selector
+
+Let f be a prescribed binary table with $`m=2^p`$ rows and n columns.
+Suppose distinct rows have normalized Hamming distance at least $`\rho>0`$.
+The Walsh table $`f(u,v)=u\cdot v`$ has $`\rho=1/2`$. On w arbitrary
+carrier qubits consider complete Hermitian unitary probes
+
+```math
+R_u=\sum_i a_{ui}\Gamma_i,\qquad S_v=\sum_j b_{vj}\Delta_j,
+```
+
+with real coefficients and fixed signed Hermitian Pauli lists. The lists
+and probes may depend on f. Assume the $`\Gamma_i`$ are pairwise
+anticommuting with independent binary labels. Assume all cross-products
+$`\Gamma_i\Delta_j`$ have distinct Pauli labels up to phase. This holds
+when the union of the two label lists is independent. The $`\Delta_j`$
+need no internal anticommutation. Suppose uniformly over u,v that
+
+```math
+\|R_uS_vR_u^\dagger S_v^\dagger-(-1)^{f(u,v)}I\|\le\eta.
+```
+
+A complete zero-clean native source for the family $`R_u`$ then supplies
+the dirty indicator with error at most $`\eta\sqrt{2/\rho}`$. Only R and
+its actual inverse are called in this extraction.
+
+**Row assignment.** Let $`c_{ij}`$ be the commutation bit of
+$`\Gamma_i,\Delta_j`$ and put $`p_u(i)=a_{ui}^2`$, $`q_v(j)=b_{vj}^2`$.
+Each distribution sums to one by unitarity and Pauli orthogonality.
+Right multiplication of the error by $`S_vR_u`$ gives the additive
+error below. Distinct cross-product labels give the exact normalized
+Hilbert--Schmidt expansion
+
+```math
+\|R_uS_v-(-1)^{f(u,v)}S_vR_u\|_{2,\mathrm{tr}}^2
+=4\sum_{i,j:c_{ij}\ne f(u,v)}p_u(i)q_v(j)\le\eta^2.
+```
+
+For each i define $`h_i(v)=\sum_j q_v(j)c_{ij}`$ and
+$`\ell_{iu}=n^{-1}\sum_v|h_i(v)-f(u,v)|`$. Averaging gives
+$`\sum_i p_u(i)\ell_{iu}\le\eta^2/4`$. Assign i to a nearest row
+d(i), breaking ties in a fixed order. If $`d(i)\ne u`$, the triangle
+inequality gives $`\rho\le\ell_{iu}+\ell_{i,d(i)}\le2\ell_{iu}`$. Thus
+
+```math
+\sum_{i:d(i)\ne u}a_{ui}^2\le\frac{\eta^2}{2\rho}.
+```
+
+At zero error the probe supports are disjoint, and if there are
+exactly m axes each probe uses one. The assignment is classical.
+For an emitted algebraic source R and rational error promise, a
+terminating compiler can also search all assignments for the mass
+bound directly, without implementing the second probe.
+
+**Native extraction.** Binary duality supplies a positive Pauli
+$`D_s`$ pairing with each $`\Gamma_i`$ by $`[d(i)=s]`$. Apply the
+$`D_s`$ in a fixed order, each controlled by an arbitrary output bit
+$`Y_s`$, to make a Clifford $`C_Y`$. It negates $`\Gamma_i`$ by
+$`(-1)^{Y_{d(i)}}`$. Pairwise anticommutation gives the Euclidean
+operator norm of any real linear combination of these axes. Therefore
+
+```math
+\|C_YR_uC_Y^\dagger-(-1)^{Y_u}R_u\|
+\le2\sqrt{\sum_{i:d(i)\ne u}a_{ui}^2}\le\eta\sqrt{2/\rho}.
+```
+
+Use $`C_YR_uC_Y^\dagger R_u^\dagger`$ between output Hadamards.
+The bound is uniform in u,Y and includes arbitrary work and reference
+inputs. The ideal action returns the carrier. Reusing (11), the two
+R calls double T-count and depth and add at most $`10mw+2m`$ Cliffords
+beyond their costs, with the same carrier and helper pool. Every
+inverse is the actual native reverse. Uniform full error $`\epsilon`$
+in R and its reverse adds at most $`2\epsilon`$ to the result.
+
+The statement allows non-Pauli probes for one well-separated table.
+Coincident cross-product labels may interfere, and a joint scalar
+word may avoid separately synthesizing the row probe. Neither case
+is included in this reduction to a complete selector.
+
+<a id="sparse-majorana-selector"></a>
+
+### 6.4. Bounded-support row probes can also tolerate collisions
+
+Keep the first Pauli list and real unit coefficient vectors $`a_u`$
+of §6.3, but allow arbitrary cross-product collisions and any complete
+Hermitian involutions $`S_v`$. Suppose the prescribed rows are distinct
+and the complete commutator error is at most eta. If each $`a_u`$ is
+within Euclidean distance sigma of a real K-sparse unit vector $`b_u`$,
+a paid native R gives an approximate complete indicator. At fixed K,
+the error is $`O_K(\sqrt{\eta+\sigma}+\delta)`$ for fixed additional
+frame precision delta. The overhead is constant native depth,
+$`O_{K,\delta}(m)`$ T gates and $`O(m)`$ dirty wires, and
+$`O_{K,\delta}((w+m)^2)`$ Cliffords, in addition to two R calls.
+The comparison is useful when eta and sigma are sufficiently small at
+fixed K. No native calls to $`S_v`$ are needed.
+
+The [two-band concentration theorem](WHOLE_WORD_MAJORANA_LIMITS.md#two-physical-band-majorana-spread)
+gives $`K=4`$ for exact transported Majoranas through two actual bands.
+If the **Pauli image** comparison in that theorem has error $`\eta_P`$,
+normalize the four largest coefficients. Their squared mass is at least
+$`1-2\eta_P^2`$, so the Euclidean distance is at most $`2\eta_P`$.
+The physical source error is separately charged in the echo.
+
+**Orthogonality and mode conflicts.** Let $`H_v`$ be the real symmetric
+contraction on the first Pauli span with matrix entries
+$`\tau(\Gamma_i S_v\Gamma_jS_v)`$, where tau is normalized work trace.
+It compresses conjugation by $`S_v`$. The commutator bound gives
+$`(-1)^{f(u,v)}a_u^{\mathsf T}H_va_u\ge1-\eta^2/2`$. For two distinct
+rows choose a column of opposite signs and put
+$`E=(I+(-1)^{f(u,v)}H_v)/2`$. Their expectations of $`I-E`$ and E,
+respectively, are at most $`\eta^2/4`$. Cauchy--Schwarz in those two
+positive forms gives $`|a_u^{\mathsf T}a_{u'}|\le\eta`$. Thus the
+K-sparse vectors have pair overlaps at most $`\alpha=\eta+2\sigma`$.
+
+Retain only coefficients of $`b_u`$ of magnitude at least
+$`\beta=\sqrt{2K\alpha}`$ and normalize to $`r_u`$. For alpha zero keep
+each nonzero coefficient. The Euclidean change is at most
+$`2K\sqrt\alpha`$. A fixed retained mode i belongs to only $`O_K(1)`$
+rows. To see this, use the original supports before thresholding.
+Any $`K+1`$ supports containing i and having pairwise the same
+intersection have a common core containing i. The restricted vectors
+have norms at least beta, and mutual overlaps at most alpha because
+the petals are disjoint. Their normalized Gram is strictly diagonally
+dominant, contradicting dimension at most K. At alpha zero the
+restrictions are orthogonal. Identical original supports occur at
+most K times by the same dimension argument on unit vectors. A family
+of distinct d-element supports without $`K+1`$ sets of common pairwise
+intersection has size at most $`d!K^d`$. A maximal disjoint family has
+union of size at most dK meeting every set. Delete one element in a
+subfamily that contains it and use induction, starting at d zero.
+Sum over sizes up to K. The graph of intersecting retained supports
+therefore has $`O_K(1)`$ degree and can be colored in $`O_K(1)`$ layers.
+
+**The rounding frame and its native error.** Add two fresh independent
+Majoranas $`\Lambda_u,\kappa_u`$ for each u. Binary duality gives a
+Pauli anticommuting with every original axis. Tensor it with a fresh
+Majorana list on m arbitrary qubits while extending old axes by
+identity. The combined list is independent and pairwise anticommuting.
+In coefficient space, rotate by pi in the plane of
+$`(r_u-\Lambda_u)/\sqrt2,\kappa_u`$. This operation is special
+orthogonal, touches at most $`K+2`$ modes, and maps $`r_u`$ to
+$`\Lambda_u`$. Apply all these rotations by colors of the support graph.
+For fixed u, compare the order with only its rotation retained. Before
+its color the ideal comparison vector is $`r_u`$. Only $`O_K(1)`$
+other planes have nonzero overlap with it, each of size
+$`O_K(\sqrt\alpha)`$. Within its color the other supports are disjoint.
+Afterward every remaining plane fixes $`\Lambda_u`$. The unitary
+hybrid gives uniform coefficient error $`O_K(\sqrt\alpha)`$ for the
+entire frame on $`a_u`$, including the initial truncations.
+
+Lift each local frame to finitely many Givens rotations about the
+even axes $`i\Gamma_i\Gamma_j`$ of its block. Approximate them by
+native one-qubit words on two anticommuting even axes using a third
+mode of the block. Each actual local word is even and fixes all
+outside Majoranas exactly. In each slot of a color, Pauli axes of
+disjoint blocks are independent and commute. An actual Clifford
+tableau frame and its reverse put them on disjoint physical T targets
+at quadratic Clifford cost. There are constantly many slots at fixed
+K and delta. The conjugation error of a whole color has no factor
+for its number of blocks. The local errors are Hermitian odd block
+operators, which anticommute across blocks. Each has norm at most
+twice delta times the Euclidean norm of its input block coefficients,
+so the total norm is at most twice delta on a unit Majorana vector.
+Telescoping compares the complete conjugated row probe to the fixed
+$`\Lambda_u`$ with the claimed error, on arbitrary work and references.
+Use the Clifford-dual echo of §6.1 with the actual inverse, returning
+all added work in the ideal comparison. The frame occurs four times
+and the original R twice. A full-operator R approximation adds at
+most twice its error. Fixed input palettes are obtained offline.
+For an emitted algebraic R, its Pauli coefficients are computable.
+For an approximate R, projecting its actual coefficients onto the
+first Pauli span and taking their largest K gives a sparse distance
+of order sigma plus the source error to the ideal coefficient vector. Finite
+search with rational slack handles thresholds, ties and rotation
+precision. The construction places no bound on a row source of
+unbounded Pauli support.
+
 ## 7. The complete R98 word-query interface follows conditionally
 
 The reduction has enough Clifford allowance to cover all output lengths,

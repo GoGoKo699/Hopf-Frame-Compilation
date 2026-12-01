@@ -13,14 +13,16 @@ This checkpoint owns the current question and next action. Use the proof homes f
 
 ## Current checkpoint
 
-The verified starting point is [PR #297](https://github.com/GoGoKo699/Hopf-Frame-Compilation/pull/297) at [b517532](https://github.com/GoGoKo699/Hopf-Frame-Compilation/commit/b517532ea717f04a28b3c59142fd9fdd5b162c67).
-The latest research pass paid a [reference-side triangle](research/depth/BOUNDED_DENSITY_DEPTH.md#signed-carleson-paraproduct)
-with constant scalar and reference call multiplicity and proved necessary [two-sided causal overlap](research/depth/TEMPORAL_AXIS_BIAS.md#two-boundary-cones-of-returned-probes)
-for typical returned corners. The [Gaussian-boundary](research/depth/PRESCRIBED_SCALAR_TABLES.md#table-dependent-gaussian-endpoints)
-and [commuting-copy](research/depth/CLIFFORD_SEED_COPY_STRUCTURE.md#commuting-axis-clifford-seed-copy)
-tests narrow two proposed construction classes. The general depth gap remains open.
-The next constructive experiment needs genuinely interleaved address and work action
-or a different relative-frame assembly. The screened three-stage source stays stopped.
+The verified starting point is [PR #299](https://github.com/GoGoKo699/Hopf-Frame-Compilation/pull/299) at [6c2a737](https://github.com/GoGoKo699/Hopf-Frame-Compilation/commit/6c2a737a900ba21f69464eee062f576dce2c848a).
+The [rare three-cycle](research/depth/ROBUST_DECISION_BIAS.md#rare-cycle-reflection-upper)
+has a zero-clean constant-depth compiler at fixed error. It rules out a
+growing unrestricted lower bound from that isolated witness. The
+[root commutator](research/depth/PRESCRIBED_SCALAR_TABLES.md#root-commutator-readout)
+gives a complete norm test for arbitrary dirty work. The
+[particle–hole echo](research/depth/BANK_MOTION_WALSH_INDICATOR.md#partial-particle-hole-determinant)
+gives a different complete response with a priced Clifford companion.
+Its bank-dependent mode word is the next construction question.
+The general depth gap remains open.
 
 <a id="current-depth-frontier"></a>
 
@@ -62,86 +64,87 @@ criterion is
 \gamma(p)^{-1}\bigl[d_V(p)+1+\log(1/\gamma(p))\bigr]=o(\log p).
 ```
 
-Counts and width must obey the [fixed singly exponential source contract](research/depth/POLYNOMIAL_OVERHEAD_INDICATOR_FUSION.md#fixed-singly-exponential-source-overhead)
-with a common exponent across fixed tolerances. A mildly shrinking gap can
-qualify; a constant gap, exact marked cancellation and constant raw depth are
-not all independent prerequisites. Charge native signal accuracy before recovery.
+Use the [fixed singly exponential source contract](research/depth/POLYNOMIAL_OVERHEAD_INDICATOR_FUSION.md#fixed-singly-exponential-source-overhead)
+with a common exponent across tolerances. Charge native signal accuracy before recovery.
 
 The [three-stage family](research/depth/BANK_COUPLED_SELECTOR_DYNAMICS.md#single-hole-signed-gap)
-stays stopped. The full-bank and single-hole means are exponentially close
-despite opposite charges, and the ordered-threshold recovery exceeds the
-source budget. Test a changed full work operator on those sectors first.
-A repair of the fixed stages needs a different recovery with uniform
-separation and paid costs. A mean test gives only an initial screen.
-The [transported error budget](research/depth/COHERENT_COUNTER_SOURCE.md#shared-row-operator-budget)
-applies when a candidate proves the stated exactly inactive row structure.
+stays stopped. Reopen with a changed complete work operator or a
+uniformly separating recovery within the source budget.
 
 The bounded alternative is a **prescribed-table** decision retaining
 $`T,w=O(2^{a/2})`$ and $`G=O(2^a)`$ after recovery. At constant gap
 the [square-root transfer](research/depth/PRESCRIBED_SCALAR_TABLES.md#square-root-width-signed-gap-transfer)
-accepts depth $`O(\log a/\log\log a)`$. A single fixed interior with
+accepts depth $`O(\log a/\log\log a)`$. The
+[complete root commutator](research/depth/PRESCRIBED_SCALAR_TABLES.md#root-commutator-readout)
+sets the full-space error by the forbidden root-X block, without a
+promise on the work state. The tested classical, Clifford-fiber, and
+single-Fourier graph words retain the old address cost. A single fixed interior with
 [short endpoint descriptions](research/depth/PRESCRIBED_SCALAR_TABLES.md#table-dependent-gaussian-endpoints)
-fails even when both Gaussian endpoints depend on the table. Test an interior
-that changes jointly with the address, or interleave separate table-bearing
-operations with address operations. Specify the complete initialized-code
-sign before paying recovery. For a Clifford field seed, the
-[copy obstruction](research/depth/CLIFFORD_SEED_COPY_STRUCTURE.md#commuting-axis-clifford-seed-copy)
-also requires a [shared dressed span](research/depth/CLIFFORD_SEED_COPY_STRUCTURE.md#two-copy-band-dressed-intersection)
-in a shallow two-band candidate. Test the actual intermediate action on that span.
+fails with table-dependent Gaussian boundaries. Test joint address and
+work action. A two-band Clifford-seed copy needs a
+[shared dressed span](research/depth/CLIFFORD_SEED_COPY_STRUCTURE.md#two-copy-band-dressed-intersection)
+and correct literal endpoint signs.
 
-There is also a [direct relative-frame component](research/depth/BOUNDED_DENSITY_DEPTH.md#signed-carleson-paraproduct).
-A bounded martingale phase pays the balanced-reference triangle at any fixed
-tolerance with constantly many scalar and reference calls. The reverse
-triangle against the fixed balanced reference [contains a complete frame](research/depth/BOUNDED_DENSITY_DEPTH.md#reverse-triangle-contains-complete-frame).
-Test a joint assembly or a reference that changes with the bottom choice. A [universal uniformly overlapping reference](research/depth/BOUNDED_DENSITY_DEPTH.md#uniform-root-overlap-supplies-lookup)
-would already supply arbitrary scalar lookup.
+For an alternative programmable source, use the
+[partial particle–hole criterion](research/depth/BANK_MOTION_WALSH_INDICATOR.md#partial-particle-hole-determinant).
+A real mode word can move modes internally. Its restriction to the modes
+selected by the bank must have the correct orientation, and the sum of
+its final cross-block principal angles must be uniformly small.
+Give an actual bank-dependent candidate and check both orientations
+on the same address with opposite selected bits. The unchanged
+bank-independent one-mode lift would need a trace-norm certificate.
+The [character-access results](research/depth/BANK_MIXING_AND_LOOKUP_PHASE.md#coherent-bank-character-queries)
+give a separate test of work-mask multiplicities, and the two-visit
+escape still owes the two addressed translations at improved depth.
+
+The [reference-side triangle](research/depth/BOUNDED_DENSITY_DEPTH.md#signed-carleson-paraproduct)
+has constant call multiplicity. Its [reverse](research/depth/BOUNDED_DENSITY_DEPTH.md#reverse-triangle-contains-complete-frame)
+contains a complete frame for a fixed balanced reference. Test a joint
+assembly or a reference that changes with the bottom choice.
+In marker coordinates, the [heavy-path adapter](research/depth/WEIGHTED_CHAIN_FACTORIZATION.md#reversible-logical-marker-pair-adapter)
+pays pair relabeling at $`O(\log n)`$ depth. Preparing the two
+overlap sources, in particular the coherent depth choice for deep
+markers, is the next operation. A separate exact gap-one validity
+test would already read an arbitrary table.
 
 ### 2. Phase synthesis stays paused under its specific reopening condition
 
 The [two fixed angles](research/depth/COHERENT_COUNTER_SOURCE.md#a-finite-angle-precision-target-suffices)
-remain a sufficient route: third-root phase on a public CNOT-only control and
-$`\arccos(1/\sqrt3)`$ on a private bit, with actual inverses and zero clean inputs.
-The target is full operator error $`2^{-s}`$, depth $`o(\log(s+2))`$ and
-$`2^{O(s)}`$ resources. The [paid broad-cycle gauge](research/depth/COHERENT_COUNTER_SOURCE.md#public-phase-gauge-screens)
-fails at a fixed error despite its irrational eigenangles.
-Reopen only with an explicit family leaving the entry-phase grid or monomial-mixer
-premise, a complete spectral estimate and a paid precision recurrence. Its actual
-public relative word must meet the [component-rank requirement](research/depth/ROBUST_DECISION_BIAS.md#the-same-components-constrain-literal-phase-precision).
-Do not start the private-angle obligation before the public mechanism passes.
+require error $`2^{-s}`$, zero clean inputs, depth $`o(\log(s+2))`$ and
+$`2^{O(s)}`$ resources. Reopen with a public third-root word outside the
+[screened phase gauge](research/depth/COHERENT_COUNTER_SOURCE.md#public-phase-gauge-screens)
+and a paid recurrence. The actual public relative word must meet the
+[component-rank requirement](research/depth/ROBUST_DECISION_BIAS.md#the-same-components-constrain-literal-phase-precision).
 
 ### 3. Independent lower bound: extend beyond a commuting middle
 
-The [returned-query identity](research/depth/BOOLEAN_QUERY_FRAME_REDUCTION.md#4-what-a-growing-lower-bound-would-now-need)
-uses the completed word and the actual suffix. The [all-defect theorem](research/depth/TEMPORAL_AXIS_BIAS.md#terminal-quotient-all-defects)
-gives a sublinear whole-profile description at square-root width for a matched
-outer band and commuting middle. Its exact-return argument has at most one
-clean input and error below $`(\sqrt2-1)/16`$. Its fixed-coordinate update
-applies within that middle span.
+Use dense independent tables or several coupled address responses.
+The literal [rare cycle](research/depth/ROBUST_DECISION_BIAS.md#rare-cycle-reflection-upper)
+at fixed tolerance is a control for an isolated spectral outlier:
+its two reflections are constant depth even with arbitrary dirty input.
+The bounded-component result for that cycle still constrains the actual
+active rank of its compiler.
 
-**Lower-bound scout: compress a completed two-sided probe.** In a
-typical returned corner, a target flip and an output address translation
-have a [four-factor probe](research/depth/TEMPORAL_AXIS_BIAS.md#two-boundary-cones-of-returned-probes)
-whose exact contraction uses only the intersection of the forward cone and
-the reverse cone from the translator and terminal Z probes. Every such
-intersection needs square-root-scale occurrences, with
-$`q^2-\sum_j q_j^2=\Omega(N)`$ for an intersection of size q at square-root total count. A control
-with separated large one-sided cones shows why the intersection matters.
-The next question is whether exact return or correlations in this actual
-contraction permit an $`o(N)`$ record at fixed error over an explicit
-growing depth range. Raw cone size cannot make that estimate. Check its
-range against the known upper compiler.
+For a fixed-point comparison, [one- and two-band generator bounds](research/depth/GATEWISE_READ_ONLY_EQUALITY.md#one-band-walk-table-capacity)
+allow arbitrarily many branches and internal Clifford walls, provided
+each completed branch preserves the address. At fixed clean count and
+comparison gap, the two-band version excludes square-root generator
+width for arbitrary tables. The [three-band axis orbits](research/depth/GATEWISE_READ_ONLY_EQUALITY.md#three-band-middle-axis-pairs)
+reduce the next step to conditioning on the pair parities and pricing the relative record.
 
-The [nested observable echo](research/depth/TEMPORAL_AXIS_BIAS.md#two-level-terminal-recurrence)
-is still available. The old gap and physical-slice iteration stays
-paused. An iterative surrogate needs compatibility with the actual
-transformed code, update and suffix. A direct cover of completed profiles
-can depend on the suffix without an append rule.
+The [all-defect theorem](research/depth/TEMPORAL_AXIS_BIAS.md#terminal-quotient-all-defects)
+compresses a matched outer band and commuting middle at square-root width.
+Its update applies within the original middle span.
 
-Keep [large-rank exact cancellation](research/depth/ROBUST_DECISION_BIAS.md#exact-cancellation-at-large-crossing-rank)
-and [constant-depth Gauss basis bias](research/depth/GAUSS_SUM_QUERY_ENCODING.md#constant-depth-raw-decisions)
-as controls. Arbitrary Clifford walls and large connected components remain allowed.
-The [precision tradeoff](research/depth/PRECISION_COUNT_DEPTH_TRADEOFF.md) alone gives
-no growing depth bound at fixed L and square-root T-count.
+The [two-sided probe](research/depth/TEMPORAL_AXIS_BIAS.md#two-boundary-cones-of-returned-probes)
+uses only the actual forward/reverse intersection, of size
+$`\Omega(\sqrt N)`$ for typical returned corners. Seek an $`o(N)`$ record
+of its completed contraction at fixed error over an explicit depth
+range. Check it against [exact cancellation](research/depth/ROBUST_DECISION_BIAS.md#exact-cancellation-at-large-crossing-rank),
+[Gauss basis bias](research/depth/GAUSS_SUM_QUERY_ENCODING.md#constant-depth-raw-decisions),
+and the known upper compiler. The old
+[physical-slice recurrence](research/depth/TEMPORAL_AXIS_BIAS.md#two-level-terminal-recurrence)
+stays paused until an update respects the actual transported code.
 
 ### Work cycle and decision points
 
@@ -151,9 +154,7 @@ no growing depth bound at fixed L and square-root T-count.
 4. Choose explicitly: continue a qualifying mechanism, revise a concrete failed premise, or retire the candidate. Keep the joint construction and lower-bound investigations independent of the phase outcome.
 5. Integrate only established results and decision-relevant failures in their existing homes, run the required checks, and replace this checkpoint with the next unpaid operation.
 
-Judge progress by an improved unconditional bound, a qualifying scalable native
-source, an iterable lower-bound mechanism, or a decisive test of a live candidate.
-Another sufficient interface alone does not establish that the final gap has narrowed.
+Judge progress by the recovered bound or a decisive test of a live mechanism.
 
 <a id="the-two-useful-source-interfaces"></a>
 <a id="other-retained-results-and-alternatives"></a>
@@ -165,7 +166,7 @@ Another sufficient interface alone does not establish that the final gap has nar
 | [Complete indicator](research/depth/POLYNOMIAL_OVERHEAD_INDICATOR_FUSION.md#shared-layer-indicator-fusion) | Toggle the addressed bank bit with zero clean inputs at every fixed full-space tolerance in sublogarithmic native depth and fixed singly exponential resources. One fixed error below $`1/\sqrt2`$ also suffices under [exact completed address preservation](research/depth/POLYNOMIAL_OVERHEAD_INDICATOR_FUSION.md#fixed-tolerance-shared-layer-source) or [summable address motion](research/depth/POLYNOMIAL_OVERHEAD_INDICATOR_FUSION.md#fixed-tolerance-summable-address-source). |
 | [One-clean scalar decision](research/depth/PRESCRIBED_SCALAR_TABLES.md#square-root-width-signed-gap-transfer) | On the entire initialized code, $`M=J^\dagger V^\dagger Z_c VJ`$ needs sign $`D_f\otimes I`$ and a uniform positive gap for any prescribed table f on a bits. Raw garbage is allowed. With $`T,b_{\rm dirty}=O(2^{a/2})`$ and $`G=O(2^a)`$, depth $`O(\log a/\log\log a)`$ suffices at $`b=\lceil K_L\sqrt N\rceil`$. The transfer pays for amplification, promotion and reversal. |
 | [Direct positive-frame construction](research/depth/BOUNDED_DENSITY_DEPTH.md#bounded-density-scalar-transfer) | A paid reference and target-to-reference density in a fixed positive interval give constant scalar-call multiplicity. Extending to general frames must accommodate the [embedded Boolean table](research/depth/BOOLEAN_QUERY_FRAME_REDUCTION.md#near-uniform-positive-frames), already present for strictly positive near-uniform targets. |
-| [Lower bound from complete return](research/depth/ROBUST_DECISION_BIAS.md#native-interaction-spectral-volume) | On the one-clean rare cycle, $`(d+1)(r+1)=\Omega(\log(p+2))`$. To prove a growing unrestricted lower bound, handle large connected components. The [zero-clean six-band floor](research/depth/ROBUST_DECISION_BIAS.md#zero-clean-six-band-floor) uses a different allocation. |
+| [Lower bound from complete return](research/depth/TEMPORAL_AXIS_BIAS.md#two-boundary-cones-of-returned-probes) | Compress the completed dense-table contraction at a genuinely noncommuting cut. The [rare cycle](research/depth/ROBUST_DECISION_BIAS.md#rare-cycle-reflection-upper) already has constant depth at fixed error. |
 
 ## Stopped routes, reopening conditions and superseded instructions
 

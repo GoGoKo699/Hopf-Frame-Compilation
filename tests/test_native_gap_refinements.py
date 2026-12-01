@@ -42,6 +42,8 @@ class NativeGapRefinementTests(unittest.TestCase):
     def test_complete_hopf_suffix_gives_the_rare_signed_three_cycle(self):
         prefix_bits = 3
         dimension = 1 << (prefix_bits + 2)
+        zero_reflection = np.eye(dimension)
+        zero_reflection[0, 0] = -1
         for marked_prefix in (0, 5, 7):
             angles = np.zeros(dimension - 1)
             penultimate_node = (1 << prefix_bits) + marked_prefix
@@ -56,6 +58,14 @@ class NativeGapRefinementTests(unittest.TestCase):
             complex_frame = complex_magnitude_frame_matrix(angles, np.zeros(dimension))
             np.testing.assert_allclose(real, expected, atol=2e-12, rtol=0)
             np.testing.assert_allclose(complex_frame, expected, atol=2e-12, rtol=0)
+            prefix_mask = [('X', bit + 2) for bit in range(prefix_bits)
+                           if marked_prefix >> bit & 1]
+            first = _word_matrix(prefix_bits + 2, prefix_mask + [('H', 1), ('Z', 1)])
+            second = _word_matrix(prefix_bits + 2, prefix_mask + [('H', 0)])
+            first_reflection = first @ zero_reflection @ first.conj().T
+            second_reflection = second @ zero_reflection @ second.conj().T
+            np.testing.assert_allclose(second_reflection @ first_reflection,
+                                       expected, atol=2e-12, rtol=0)
             np.testing.assert_array_equal(expected @ expected @ expected, np.eye(dimension))
             self.assertAlmostEqual(np.linalg.norm(real - np.eye(dimension), "fro")**2 / dimension,
                                    1.5 / (1 << prefix_bits))

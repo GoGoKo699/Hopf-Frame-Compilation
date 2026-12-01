@@ -1520,6 +1520,56 @@ error. The comparison to the identity uses the full physical
 operator. Initialization of even one extra clean qubit would
 leave its other input sector outside that norm guarantee.
 
+<a id="rare-cycle-reflection-upper"></a>
+
+### Two stabilizer reflections give a constant-depth upper bound
+
+Fix the marked prefix $`x_*`$. With the same target ordering as above, put
+
+```math
+\begin{aligned}
+|v_1\rangle&=|x_*\rangle\frac{|00\rangle-|10\rangle}{\sqrt2},\\
+|v_2\rangle&=|x_*\rangle\frac{|00\rangle+|01\rangle}{\sqrt2},\\
+R_i&=I-2|v_i\rangle\langle v_i|,\qquad W=R_2R_1 .
+\end{aligned}
+```
+
+The first reflection swaps $`00`$ and $`10`$ with positive signs at
+the marked prefix. The second swaps $`00`$ and $`01`$ with both signs
+negative. Each fixes every other column, so their product has exactly
+the stated signed cycle. The prefix X mask and a one-qubit Clifford
+on the appropriate suffix target map the all-zero string to
+$`v_1`$ or $`v_2`$. Use this word as a conjugator of the zero reflection
+to obtain $`R_i`$ on arbitrary inputs.
+
+Use the [paid zero-clean zero reflection](EXPANDER_ZERO_REFLECTION.md)
+on all $`p+2`$ logical wires at error $`\tau/2`$ per call, for any
+fixed $`0\lt\tau\lt1`$. With the actual Clifford inverses and one
+reused dirty pool, the emitted $`\widetilde W`$ satisfies
+
+```math
+\begin{aligned}
+\|\widetilde W-W\otimes I_{\mathrm{dirty}}\|&\le\tau,\\
+T,G,b_{\mathrm{dirty}}&=O_\tau(p+1),\qquad D_T=O_\tau(1).
+\end{aligned}
+```
+
+The error bound telescopes the two full physical operators. It includes
+arbitrary borrowed inputs, reference entanglement and the actual reverse.
+An optional one clean qubit can remain exactly idle.
+
+This also tests spectral outlier estimates that omit the interaction
+component rank. The initialized compression B of this circuit has
+$`\|B-I\|\ge\sqrt3-\tau`$. At most a $`2^{-p-1}`$ fraction of the
+singular values of $`B-I`$ exceed $`\tau`$, by the rank of
+$`W-I`$ and the variational bound for singular values under a
+norm-$`\tau`$ perturbation. Thus a width-independent positive lower
+bound on that fraction for fixed depth and error would fail for the
+literal cycle, even at linear dirty width. The
+[component-rank inequality](#native-interaction-spectral-volume) instead
+implies that the actual constant-depth words at $`\tau\le1/64`$ have
+maximum component half-rank $`\Omega_\tau(\log(p+2))`$.
+
 <a id="five-band-third-level-clean-boundary"></a>
 
 ## 14. The rare cycle constrains one-clean exterior images
