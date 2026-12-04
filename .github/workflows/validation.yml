@@ -31,6 +31,8 @@ jobs:
           python -m pip install -r requirements.txt
       - name: Compile Python sources
         run: python -m compileall -q compiler_robust_hopf scripts tests validate.py
+      - name: Verify the exact complex six-layer lower-bound certificate
+        run: python scripts/verify_choi_six_layer_certificate.py
       - name: Run reviewer walkthrough
         run: python scripts/reviewer_walkthrough.py
       - name: Reproduce bounded native coarse-frame integration

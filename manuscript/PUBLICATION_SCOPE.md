@@ -342,9 +342,16 @@ replace the early amplitude-amplification recovery, with the one-clean tail,
 width splice, and literal phase composition charged. Constants may depend
 on the fixed accuracy in R78; R79 now recovers this corollary from its
 absolute all-precision bound.
-At sufficient square-root width, depth is $`O_\eta(\log^2(n+2))`$,
-while the unrestricted lower bound remains $`\Omega(1)`$.
-Optimal depth remains an open problem. The separate
+At sufficient square-root width, this R78 corollary has depth
+$`O_\eta(\log^2(n+2))`$; the current [R96 upper bound](../research/depth/ALL_PRECISION_LINEAR_DEPTH.md)
+is $`O_\eta(\log(n+2))`$. At error $`1/64`$, with one clean input
+and total width $`q\le K\sqrt N`$ for fixed K and sufficiently large n,
+[R106](../research/depth/CHOI_SIX_LAYER_LOWER_BOUND.md#six-layer-lower-bound)
+raises the worst-case complex-frame lower bound to six native T layers.
+The real-only lower bound remains five. This constant lower bound uses
+an analytic proof with an exact local certificate; it leaves optimal
+asymptotic depth an open problem and does not alter selected Results A–D.
+The separate
 [entry-indexed normalization bound](../research/depth/ENTRY_INDEXED_ENCODING_LIMIT.md)
 is restricted to its overlap architecture and is not an
 unrestricted native-depth lower bound.

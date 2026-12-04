@@ -159,8 +159,13 @@ T=O(\sqrt{NL}+L+NL/b),\qquad G=O(NL).
 
 It retains one clean qubit, $`b\ge17B`$, every integer $`n\ge1,L\ge6`$,
 and full initialized-isometry error at most $`2^{-L}`$.
-At fixed accuracy and square-root dirty width, the worst-case native T-depth
-lies between five bands and $`O(\log n)`$. R79 remains selected Result D.
+At error $`1/64`$, with one clean qubit and square-root dirty width,
+[R106](research/depth/CHOI_SIX_LAYER_LOWER_BOUND.md#six-layer-lower-bound)
+raises the worst-case lower bound for phase-dressed complex frames to six
+native T layers for sufficiently large n. The real-only lower bound remains
+five layers, and both families retain the $`O(\log n)`$ upper bound.
+These constant lower bounds leave optimal asymptotic depth open.
+R79 remains selected Result D.
 
 The [resource frontier](docs/OPEN_PROBLEM.md#large-width-t-depth) gives the
 sharper precision bounds, the regime of matching depth, and the effect of allowing

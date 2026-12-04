@@ -9,10 +9,6 @@
 [Selected claims](../manuscript/PUBLICATION_SCOPE.md) · [Proof map](README.md) ·
 [Research catalogue](../research/README.md) · [Continuing workspace](../WORKSPACE.md)
 
-This page states the current resource frontier and its scope. Detailed proofs,
-component constructions and historical outcomes have their own homes in the
-research catalogue; they are not additional premises of the general theorem.
-
 Write $`N=2^n`$, with integer $`n\ge1`$, and
 $`L=\max\{6,\lceil\log_2(1/\eta)\rceil\}`$. The coherent Clifford+T
 model permits arbitrary Clifford interlayers, a clean bank of size a and
@@ -37,13 +33,9 @@ evaluation, without an efficient-preprocessing claim.
 | General depth upper | R96 at all precisions. R99–R102 and [R104](../research/depth/EXACT_KEY_COVER_PRECISION.md) improve the precision term at the same budgets. R104 gives sublinear additive depth through $`L=o(N)`$ in its high-precision range. |
 | Precision-dominated depth | [R103](../research/depth/PRECISION_COUNT_DEPTH_TRADEOFF.md) matches R96 at $`L\ge N`$ with one clean input and $`T=O(L)`$. [R105](../research/depth/CLEAN_SPACE_PRECISION_DEPTH.md#structured-coarse-prefix) reaches polylogarithmic depth using nearly linear clean space, with the same count and dirty width. It comes within a logarithmic factor of R103 up to $`t=L/P(n)`$ for a fixed polynomial. |
 | Selected Result D | R79 remains the selected all-precision count/depth theorem |
-| Optimal large-width depth | At fixed accuracy and square-root dirty width, logarithmic general upper depth versus a five-band unrestricted lower bound remains open |
+| Optimal large-width depth | At error $`1/64`$, one clean input and square-root dirty width, [R106](../research/depth/CHOI_SIX_LAYER_LOWER_BOUND.md#six-layer-lower-bound) gives a worst-case six-layer lower bound for phase-dressed complex frames; the real-only bound remains five. Both upper bounds are $`O(\log n)`$; optimal asymptotic depth remains open. |
 | Main constructive question | A sublogarithmic complete indicator or coherent signed-gap source at fixed accuracy. The [work checkpoint](../WORKSPACE.md#main-unfinished-route-and-exact-missing-operation) gives the current mechanism-selection gates and fully recovered cost criteria. |
-| General lower question | A growing native T-depth bound on the prescribed Boolean-table frame family, allowing table-specific compilation, arbitrary Clifford interlayers and the admitted dirty width |
-
-The [working checkpoint](../WORKSPACE.md#current-checkpoint-native-source-scope-and-complete-readout)
-identifies the current question and first unpaid operation. The [route decisions](../research/ROUTE_DECISIONS.md)
-record stopped mechanisms and the conditions that would justify reopening them.
+| General lower question | A growing native T-depth bound on the prescribed complete-frame family, allowing parameter-specific compilation, arbitrary Clifford interlayers and the admitted dirty width |
 
 <a id="precision-uniform-two-clean-count"></a>
 <a id="precision-uniform-one-clean-count"></a>
@@ -294,6 +286,15 @@ bound on a source whose Pauli derivative is lookup; it is not a growing
 frame-depth lower bound or a theorem about initialized-clean sources.
 
 ## Constant-depth frontier
+
+### One-clean six-layer lower bound for complex frames
+
+[R106](../research/depth/CHOI_SIX_LAYER_LOWER_BOUND.md#six-layer-lower-bound)
+requires six layers in the complex worst case at error $`1/64`$, one clean
+input and $`q=n+1+b\le K\sqrt N`$, for each fixed K and sufficiently large n.
+It permits arbitrary gate counts and uses an [exact local certificate](../research/depth/CHOI_SIX_LAYER_LOWER_BOUND.md#exact-local-certificate).
+The real-only floor remains five; the logarithmic upper and selected A–D
+are unchanged. These constant lower bounds leave optimal asymptotic depth open.
 
 ### Zero-clean error floors and fixed-clean thresholds
 

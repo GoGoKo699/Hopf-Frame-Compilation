@@ -355,6 +355,23 @@ inputs for $`t\le L`$, the additive precision depth is
 $`O((L/t+P(n))\log(t+2))`$ at the R96 dirty thresholds and counts.
 The extra clean inputs return exactly.
 
+[R106](../../research/depth/CHOI_SIX_LAYER_LOWER_BOUND.md#six-layer-lower-bound)
+integrates the independent December 2026 Choi-measurement lower bound.
+For each fixed total-width constant K and sufficiently large n, some
+phase-dressed complex complete frames require at least six native T layers
+at error $`1/64`$, with one clean input and $`q\le K\sqrt N`$ physical
+qubits. The proof permits unrestricted gate counts at that width. Joint
+endpoint measurements reduce five layers to an exact commuting Clifford
+representation on product magic and stabilizer spectators. Six fixed
+Pauli probes and signed common-spectator deletion bound the measurement-law
+description by $`o(N)`$ bits. Independent 16-dimensional complex frame
+blocks then reject every such description. The [exact local certificate](../../research/depth/CHOI_SIX_LAYER_LOWER_BOUND.md#exact-local-certificate)
+is retained with a [replay and source manifest](../../scripts/certificates/choi_six_layer/README.md).
+The real-only five-layer floor and general logarithmic upper remain
+unchanged. The width-free and stronger six-layer intersection extensions
+of the independent report are not premises or claims of this integrated
+budget-matched proof.
+
 For R79, the selected all-precision envelope is
 
 ```math

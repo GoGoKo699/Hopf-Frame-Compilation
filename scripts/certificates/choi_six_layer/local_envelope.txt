@@ -1,0 +1,39 @@
+EX 3 399048 2 20 8
+EX 3 399048 18 20 8
+EX 3 320000 18 4 24
+EX 3 399048 2 20 24
+EX 3 399048 18 20 24
+EX 3 398096 2 4 16
+EX 3 398096 10 4 16
+EX 3 398096 2 12 16
+EX 3 398096 10 12 16
+EX 3 398096 2 8 16
+EX 3 398096 6 8 16
+EX 3 398096 4 8 16
+EX 3 398096 36 8 16
+EX 3 398096 4 40 16
+EX 3 398096 36 40 16
+EX 3 399048 4 8 48
+EX 3 399048 36 8 48
+EX 3 399048 4 40 48
+EX 3 399048 36 40 48
+EX 4 239048 2 4 8 16
+EX 5 320000 1 2 4 8 16
+EX 5 320000 1 2 4 8 48
+EX 3 399048 4 8 32
+EX 3 399048 20 8 32
+EX 3 399048 4 24 32
+EX 3 399048 20 24 32
+EX 5 320000 1 2 4 8 32
+EX 4 319524 4 8 16 32
+EX 4 398572 8 16 32 64
+Subspaces 417199; failing threshold 45: 29. Global min 23.904800. Witness dim 4, basis 2 4 8 16
+dim 0 count 1 floor(min) 80 failcount 0
+dim 1 count 255 floor(min) 64 failcount 0
+dim 2 count 10795 floor(min) 48 failcount 0
+dim 3 count 97155 floor(min) 32 failcount 23
+dim 4 count 200787 floor(min) 23 failcount 3
+dim 5 count 97155 floor(min) 32 failcount 3
+dim 6 count 10795 floor(min) 64 failcount 0
+dim 7 count 255 floor(min) 128 failcount 0
+dim 8 count 1 floor(min) 256 failcount 0

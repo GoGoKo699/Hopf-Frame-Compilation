@@ -16,6 +16,7 @@ Use [WORKSPACE](../WORKSPACE.md) for the current question, not this command map.
 | Changed material | Focused checks |
 | --- | --- |
 | Working documents, links and mathematical syntax | [`test_repository_navigation`](../tests/test_repository_navigation.py), [`test_reviewer_narrative`](../tests/test_reviewer_narrative.py), [`test_math_typography`](../tests/test_math_typography.py), [`test_presentation`](../tests/test_presentation.py) |
+| [Complex six-layer lower bound R106](../research/depth/CHOI_SIX_LAYER_LOWER_BOUND.md) | `python scripts/verify_choi_six_layer_certificate.py` (Python 3 and a C++17 compiler); [source and certificate scope](certificates/choi_six_layer/README.md) |
 | [Programmed rotation depth](../research/depth/PROGRAMMED_ROTATION_DEPTH.md) | [`test_logarithmic_precision_depth`](../tests/test_logarithmic_precision_depth.py) |
 | [Geometric source chunks](../research/depth/GEOMETRIC_CHUNK_DEPTH.md) | [`test_tensor_sector_geometric_chunks`](../tests/test_tensor_sector_geometric_chunks.py) |
 | [Grouped programmed precision](../research/depth/GROUPED_PROGRAMMED_PRECISION.md) | [`test_grouped_programmed_precision`](../tests/test_grouped_programmed_precision.py) |

@@ -13,24 +13,23 @@ This checkpoint owns the current question and next action. Use the proof homes f
 
 ## Current checkpoint
 
-The verified starting tree is the reviewed source of [PR #300](https://github.com/GoGoKo699/Hopf-Frame-Compilation/pull/300) at [fdd1644](https://github.com/GoGoKo699/Hopf-Frame-Compilation/commit/fdd16444dd3f0f290be2c56efbbc77e101ab16e8).
-The [rare three-cycle](research/depth/ROBUST_DECISION_BIAS.md#rare-cycle-reflection-upper)
-has a zero-clean constant-depth compiler at fixed error. It rules out a
-growing unrestricted lower bound from that isolated witness. The
-[root commutator](research/depth/PRESCRIBED_SCALAR_TABLES.md#root-commutator-readout)
-gives a complete norm test for arbitrary dirty work. The
-[particle–hole echo](research/depth/BANK_MOTION_WALSH_INDICATOR.md#partial-particle-hole-determinant)
-gives a different complete response with a priced Clifford companion.
-Its bank-dependent mode word is the next construction question.
-The general depth gap remains open.
+The integration baseline is [PR #301](https://github.com/GoGoKo699/Hopf-Frame-Compilation/pull/301), merged at [4bbdafe](https://github.com/GoGoKo699/Hopf-Frame-Compilation/commit/4bbdafe4a731a0bf862df048649c41c29c717a8c).
+The independent [Choi-measurement proof, R106](research/depth/CHOI_SIX_LAYER_LOWER_BOUND.md#six-layer-lower-bound)
+raises the complex-frame floor to six native layers at one clean input.
+Its [exact certificate](research/depth/CHOI_SIX_LAYER_LOWER_BOUND.md#exact-local-certificate)
+is reproducible. The next lower-bound operation concerns two central banks;
+the constructive route still needs a paid bank-dependent mode word.
+The general asymptotic depth gap remains open.
 
 <a id="current-depth-frontier"></a>
 
 ## Destination and strongest established statements
 
 At fixed precision $`L\ge6`$, with one clean input and $`b=\Theta(\sqrt N)`$ dirty qubits,
-general complete frames have a [five-band lower bound](research/depth/ROBUST_DECISION_BIAS.md#complete-return-four-band-floor)
-and an $`O(\log n)`$ native T-depth upper bound, where $`N=2^n`$.
+the worst-case native T-depth lower bound is [six layers for phase-dressed complex frames](research/depth/CHOI_SIX_LAYER_LOWER_BOUND.md#six-layer-lower-bound)
+and [five for real frames](research/depth/ROBUST_DECISION_BIAS.md#complete-return-four-band-floor),
+for sufficiently large n. Both retain the $`O(\log n)`$ general upper bound,
+where $`N=2^n`$; optimal asymptotic depth remains open.
 [R96](research/depth/ALL_PRECISION_LINEAR_DEPTH.md) gives the all-precision upper with optimal-order T-count and
 $`G=O(NL)`$ at its stated widths. [R79](manuscript/PUBLICATION_SCOPE.md) remains selected Result D.
 The [resource frontier](docs/OPEN_PROBLEM.md#large-width-t-depth) gives the one-clean precision refinements,
@@ -116,14 +115,19 @@ $`2^{O(s)}`$ resources. Reopen with a public third-root word outside the
 and a paid recurrence. The actual public relative word must meet the
 [component-rank requirement](research/depth/ROBUST_DECISION_BIAS.md#the-same-components-constrain-literal-phase-precision).
 
-### 3. Independent lower bound: extend beyond a commuting middle
+### 3. Independent lower bound: extend beyond product Choi statistics
+
+The [R106 endpoint argument](research/depth/CHOI_SIX_LAYER_LOWER_BOUND.md#endpoint-statistics)
+gives an $`o(N)`$-bit record for five-layer measurement laws, including the
+unused clean-one sector. At six layers the central Choi state comes from
+two banks separated by a Clifford, with correlated magic coordinates.
+Seek an $`o(N)`$ record for those moments or a precise obstruction;
+one-bank compression does not supply this extension. The retained
+commuting-middle route below has separate hypotheses.
 
 Use dense independent tables or several coupled address responses.
-The literal [rare cycle](research/depth/ROBUST_DECISION_BIAS.md#rare-cycle-reflection-upper)
-at fixed tolerance is a control for an isolated spectral outlier:
-its two reflections are constant depth even with arbitrary dirty input.
-The bounded-component result for that cycle still constrains the actual
-active rank of its compiler.
+The [rare cycle](research/depth/ROBUST_DECISION_BIAS.md#rare-cycle-reflection-upper)
+is a constant-depth control, with growing active rank.
 
 The [low-nullity trace bound](research/depth/GATEWISE_READ_ONLY_EQUALITY.md#low-nullity-walk-table-capacity)
 excludes arbitrary tables for two-band fixed-point generators at any
@@ -132,8 +136,7 @@ also covers dependent phase lists. For [three bands](research/depth/GATEWISE_REA
 condition on pair parities and bound [relative chart spread](research/depth/GATEWISE_READ_ONLY_EQUALITY.md#third-comparison-chart).
 
 The [all-defect theorem](research/depth/TEMPORAL_AXIS_BIAS.md#terminal-quotient-all-defects)
-compresses a matched outer band and commuting middle at square-root width.
-Its update applies within the original middle span.
+compresses a matched outer band and commuting middle; its update stays in that span.
 
 The [two-sided probe](research/depth/TEMPORAL_AXIS_BIAS.md#two-boundary-cones-of-returned-probes)
 uses only the actual forward/reverse intersection, of size
@@ -152,8 +155,6 @@ stays paused until an update respects the actual transported code.
 3. Audit the complete native costs, actual inverse and arbitrary dirty/reference action. A successful component must pass the existing full-frame transfer at its actual requested tolerance.
 4. Choose explicitly: continue a qualifying mechanism, revise a concrete failed premise, or retire the candidate. Keep the joint construction and lower-bound investigations independent of the phase outcome.
 5. Integrate only established results and decision-relevant failures in their existing homes, run the required checks, and replace this checkpoint with the next unpaid operation.
-
-Judge progress by the recovered bound or a decisive test of a live mechanism.
 
 <a id="the-two-useful-source-interfaces"></a>
 <a id="other-retained-results-and-alternatives"></a>
