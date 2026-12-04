@@ -1,0 +1,19 @@
+{
+  "integration_changes": "The nine certificate members are byte-for-byte unchanged. The repository entry point adds provenance validation, compiler preflight, isolated temporary replay, and assertion/bytecode handling.",
+  "local_sources_sha256": {
+    "local_envelope.cpp": "da9a6d39939d3a49c5032c199b72ca29680b2299b168ef590fb15d3dfcd76383",
+    "local_envelope.txt": "3ce68193493ed05d170ed0cbc5dfe992e431e47745174863819acc7103b53b0b",
+    "local_envelope_witness.tsv": "87d3ff85893834c8edceb7eb35ac604960eebf9a98b2b2197f71f1cba7468e07",
+    "verify_envelope_independent.cpp": "e58adaadf2b1c4c32e2858d036db3628ccada23a4d7fe958e32a43d6a378fcaa",
+    "verify_four_phase_envelope.py": "0d7f3ce2aa13b4b9e583571f296e38cd9cb011ab1205be11c0171c76c9e694c4",
+    "verify_four_phase_independent.py": "3214892a3b6996507866760a306bb6652b79b713c7a5028e1b395b369f62651c",
+    "verify_grid_tolerance.py": "34660be1cd8eddca34e7e268b9eab390096770922db4bd1c9333e7dec8b2273b",
+    "verify_local_envelope.py": "967b0fae1af1162b9bdcbd54923e87aecaf1f4a3afa97e90df256b5a683ae766",
+    "verify_main.py": "f7aec504902919414db56c04bd312a1525657eb5af6b185b6825e0af0286ea64"
+  },
+  "original_embedded_zip_sha256": "32cb706f76b756c43ae1ac4f03b02ef6fe7b1a413fe91c51077903327347bd15",
+  "schema_version": 1,
+  "scope": "Finite four-bit stabilizer-basis envelope and exact 1024-angle-grid transfer; the asymptotic lower bound requires the separate analytic proof.",
+  "source_report": "tree-frame-t-depth.pdf",
+  "source_run_date": "2026-12-03"
+}

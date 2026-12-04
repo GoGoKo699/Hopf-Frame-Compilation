@@ -223,6 +223,10 @@ and [one-clean interfaces](depth/ONE_CLEAN_NATIVE_INTERFACES.md).
 the margin for typical tables through three unrestricted native T bands.
 [Complete return](depth/ROBUST_DECISION_BIAS.md#complete-return-four-band-floor)
 excludes four native bands for typical deepest-corner frames at the sharp limiting error.
+[R106](depth/CHOI_SIX_LAYER_LOWER_BOUND.md#six-layer-lower-bound) excludes
+five bands for some phase-dressed complex frames at error $`1/64`$,
+one clean input and fixed square-root physical width. The real-only lower
+bound remains five; optimal general depth is still open.
 The [November evidence index](archive/november-2026/README.md) locates
 the supporting finite checks and alternatives.
 
@@ -382,6 +386,7 @@ thresholds. These are separate from the constructive chain.
 | [One-clean midpoint rigidity](depth/ONE_CLEAN_MIDPOINT_RIGIDITY.md), R76 | Pauli/Hermitian-Clifford midpoint floors; unrestricted non-Clifford midpoints remain open. |
 | [Inner clean spread](depth/ONE_CLEAN_INNER_SPREAD.md), R77 | Bounded-spread extension and outer-layer growth; unbounded spread remains eligible. |
 | [Outer-overlap rigidity](depth/OUTER_OVERLAP_RIGIDITY.md), R97 | Bounded outer-axis misalignment floor; both misalignments may grow. |
+| [Choi six-layer lower bound](depth/CHOI_SIX_LAYER_LOWER_BOUND.md#six-layer-lower-bound), R106 | Worst-case phase-dressed complex frames at error $`1/64`$, one clean input and $`q\le K\sqrt N`$ for fixed K and sufficiently large n; analytic endpoint-law argument with an [exact local certificate](depth/CHOI_SIX_LAYER_LOWER_BOUND.md#exact-local-certificate). Real-only lower bound remains five. |
 
 ## Native Boolean rigidity and clean-code structure
 
