@@ -13,13 +13,11 @@ This checkpoint owns the current question and next action. Use the proof homes f
 
 ## Current checkpoint
 
-The integration baseline is [PR #301](https://github.com/GoGoKo699/Hopf-Frame-Compilation/pull/301), merged at [4bbdafe](https://github.com/GoGoKo699/Hopf-Frame-Compilation/commit/4bbdafe4a731a0bf862df048649c41c29c717a8c).
-The independent [Choi-measurement proof, R106](research/depth/CHOI_SIX_LAYER_LOWER_BOUND.md#six-layer-lower-bound)
-raises the complex-frame floor to six native layers at one clean input.
-Its [exact certificate](research/depth/CHOI_SIX_LAYER_LOWER_BOUND.md#exact-local-certificate)
-is reproducible. The next lower-bound operation concerns two central banks;
-the constructive route still needs a paid bank-dependent mode word.
-The general asymptotic depth gap remains open.
+The [R106 integration, PR #302](https://github.com/GoGoKo699/Hopf-Frame-Compilation/pull/302), merged at [083b3ea](https://github.com/GoGoKo699/Hopf-Frame-Compilation/commit/083b3ead21e71ae4375d86ea962022be819504cf), sets the six-layer complex-frame floor.
+[R107](research/depth/TWO_BANK_INTERSECTION.md#middle-bank-intersection) constrains the two middle banks of a six-layer implementation.
+Its [partition bound](research/depth/TWO_BANK_RELATION_COMPONENTS.md#middle-bank-partition-bound) excludes independent small groups.
+A [connected example](research/depth/TWO_BANK_RELATION_COMPONENTS.md#quadratic-symmetry-count) has many Clifford symmetries but only two stabilizer branches.
+Count distinct signed endpoint laws on a coupled middle state. The general depth gap remains open.
 
 <a id="current-depth-frontier"></a>
 
@@ -117,13 +115,11 @@ and a paid recurrence. The actual public relative word must meet the
 
 ### 3. Independent lower bound: extend beyond product Choi statistics
 
-The [R106 endpoint argument](research/depth/CHOI_SIX_LAYER_LOWER_BOUND.md#endpoint-statistics)
-gives an $`o(N)`$-bit record for five-layer measurement laws, including the
-unused clean-one sector. At six layers the central Choi state comes from
-two banks separated by a Clifford, with correlated magic coordinates.
-Seek an $`o(N)`$ record for those moments or a precise obstruction;
-one-bank compression does not supply this extension. The retained
-commuting-middle route below has separate hypotheses.
+[R107](research/depth/TWO_BANK_INTERSECTION.md#middle-bank-intersection) forces a large shared axis span after exact pair cancellations.
+Some [relation component](research/depth/TWO_BANK_RELATION_COMPONENTS.md#middle-bank-partition-bound) must have rank linear in n.
+The [extent bound](research/depth/STABILIZER_TRANSITION_RECORDS.md#middle-stabilizer-extent) and [interior T-count bound](research/depth/TWO_BANK_INTERSECTION.md#interior-t-count) also apply at greater depth.
+For the next test, take two full banks with parity lists x and Bx for an invertible binary B. Count their signed measurement laws up to circuit symmetries.
+The [connected parity example](research/depth/STABILIZER_TRANSITION_RECORDS.md#connected-central-example) is a control of extent at most two. A successful bound must also cover states of large extent.
 
 Use dense independent tables or several coupled address responses.
 The [rare cycle](research/depth/ROBUST_DECISION_BIAS.md#rare-cycle-reflection-upper)

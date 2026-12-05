@@ -372,6 +372,11 @@ unchanged. The width-free and stronger six-layer intersection extensions
 of the independent report are not premises or claims of this integrated
 budget-matched proof.
 
+[R107](../../research/depth/TWO_BANK_INTERSECTION.md#middle-bank-intersection) adopts the independent report's two-bank projection, product-magic rank-stability proof and common-image reconstruction.
+Counting only the surviving active dimensions extends the intersection threshold to arbitrary finite width under a cap on the two middle T banks.
+The [partition theorem and exact symmetry obstruction](../../research/depth/TWO_BANK_RELATION_COMPONENTS.md#middle-bank-partition-bound), the [interior T-count estimate](../../research/depth/TWO_BANK_INTERSECTION.md#interior-t-count), and the [stabilizer transition and extent bounds](../../research/depth/STABILIZER_TRANSITION_RECORDS.md#middle-stabilizer-extent) are further deductions.
+The extent and its sparsification estimate are from [Bravyi et al., Quantum 3, 181 (2019), Definition 3 and Section 5.2](https://arxiv.org/pdf/1808.00128). The transition record, application of the R106 random-block rejection and resulting extent lower bound are local to R107.
+
 For R79, the selected all-precision envelope is
 
 ```math

@@ -295,6 +295,7 @@ input and $`q=n+1+b\le K\sqrt N`$, for each fixed K and sufficiently large n.
 It permits arbitrary gate counts and uses an [exact local certificate](../research/depth/CHOI_SIX_LAYER_LOWER_BOUND.md#exact-local-certificate).
 The real-only floor remains five; the logarithmic upper and selected A–D
 are unchanged. These constant lower bounds leave optimal asymptotic depth open.
+At six layers [R107](../research/depth/TWO_BANK_INTERSECTION.md#middle-bank-intersection) requires a large common middle-axis span and a [relation component of rank linear in n](../research/depth/TWO_BANK_RELATION_COMPONENTS.md#middle-bank-partition-bound).
 
 ### Zero-clean error floors and fixed-clean thresholds
 
