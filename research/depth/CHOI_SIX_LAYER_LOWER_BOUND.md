@@ -844,9 +844,4 @@ subfamily.
 At six native layers, removing the two outer banks and converting the
 adjacent probes leaves **two** central banks with their intervening
 Clifford. Their Choi state can have correlations between the magic
-coordinates. Section 4 only describes the independent product-magic
-case. The next lower-bound operation is to control the endpoint moment
-family of those correlated two-bank central states with sufficiently few
-bits at the admitted width. A representation-specific restriction on that
-family would need its own proof before it could raise the general lower
-bound again.
+coordinates. [R107](TWO_BANK_INTERSECTION.md#middle-bank-intersection) bounds the common axis span required in those two banks. Its [partition argument](TWO_BANK_RELATION_COMPONENTS.md#middle-bank-partition-bound) excludes independent small components, and its [transition argument](STABILIZER_TRANSITION_RECORDS.md#middle-stabilizer-extent) excludes small stabilizer extent. The open operation is to bound distinct signed endpoint laws for coupled middle states that pass these conditions.
