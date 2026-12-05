@@ -227,6 +227,7 @@ excludes four native bands for typical deepest-corner frames at the sharp limiti
 five bands for some phase-dressed complex frames at error $`1/64`$,
 one clean input and fixed square-root physical width. The real-only lower
 bound remains five; optimal general depth is still open.
+The [R107 intersection proof](depth/TWO_BANK_INTERSECTION.md#middle-bank-intersection), [partition theorem](depth/TWO_BANK_RELATION_COMPONENTS.md#middle-bank-partition-bound) and [stabilizer extent bound](depth/STABILIZER_TRANSITION_RECORDS.md#middle-stabilizer-extent) constrain the middle circuit of a successful implementation.
 The [November evidence index](archive/november-2026/README.md) locates
 the supporting finite checks and alternatives.
 
