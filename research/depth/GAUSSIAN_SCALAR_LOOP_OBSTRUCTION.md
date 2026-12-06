@@ -227,9 +227,11 @@ of $`p_j,z_j`$ has degree at most r, independently of M and h.
 No bound on the potentially complicated individual signs
 $`\sigma_j(x)`$ is assumed.
 
-In their inherited order, the inserted word is an ordered product of
-$`P_j(x)^{\lambda_j}`$ followed by the original V. Exact return
-on $`|0^M\rangle`$ suffices here. Ordered real Paulis multiply by
+Index the inserted markers chronologically. After transport to the
+output, the later marker multiplies on the left. For $`i\lt j`$ the paired
+factor is $`P_j(x)^{\lambda_j}P_i(x)^{\lambda_i}`$ acting after the
+original V. Exact return on $`|0^M\rangle`$ suffices here.
+Ordered real Paulis multiply by
 
 ```math
 X(p)Z(z)X(p')Z(z')=(-1)^{z^{\mathsf T}p'}
@@ -239,8 +241,9 @@ X(p)Z(z)X(p')Z(z')=(-1)^{z^{\mathsf T}p'}
 For every p,z,
 $`\langle+^M|X(p)Z(z)|0^M\rangle=2^{-M/2}`$.
 Consequently the exponent of the ratio (7) is quadratic in the markers.
-Its mixed coefficient for two distinct markers is a dot product
-$`z_i^{\mathsf T}p_j`$, with i,j in the inherited product order.
+For chronological $`i\lt j`$ its mixed coefficient is
+$`z_j^{\mathsf T}p_i`$. For two Hadamards on one wire, the earlier marker
+propagates to X and the later marker is Z, giving mixed coefficient one.
 The individual signs contribute only linear marker terms and cancel
 from every mixed coefficient. Each mixed coefficient therefore has
 address degree at most $`2r`$.

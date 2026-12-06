@@ -367,10 +367,13 @@ Pauli probes and signed common-spectator deletion bound the measurement-law
 description by $`o(N)`$ bits. Independent 16-dimensional complex frame
 blocks then reject every such description. The [exact local certificate](../../research/depth/CHOI_SIX_LAYER_LOWER_BOUND.md#exact-local-certificate)
 is retained with a [replay and source manifest](../../scripts/certificates/choi_six_layer/README.md).
-The real-only five-layer floor and general logarithmic upper remain
-unchanged. The width-free and stronger six-layer intersection extensions
-of the independent report are not premises or claims of this integrated
-budget-matched proof.
+The width-free and stronger six-layer intersection extensions of the
+independent report are separate from this budget-matched proof. The
+[signed two-bank law](../../research/depth/TWO_BANK_SIGNED_LAW.md#depth-floors)
+reuses R106's complex ensemble and exact certificate, adds a real ensemble
+and extends the signed description to two arbitrary central native banks.
+The new real local certificate and the chronological Gaussian marker
+order are recorded with that proof.
 
 [R107](../../research/depth/TWO_BANK_INTERSECTION.md#middle-bank-intersection) adopts the independent report's two-bank projection, product-magic rank-stability proof and common-image reconstruction.
 Counting only the surviving active dimensions extends the intersection threshold to arbitrary finite width under a cap on the two middle T banks.

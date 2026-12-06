@@ -33,7 +33,7 @@ evaluation, without an efficient-preprocessing claim.
 | General depth upper | R96 at all precisions. R99–R102 and [R104](../research/depth/EXACT_KEY_COVER_PRECISION.md) improve the precision term at the same budgets. R104 gives sublinear additive depth through $`L=o(N)`$ in its high-precision range. |
 | Precision-dominated depth | [R103](../research/depth/PRECISION_COUNT_DEPTH_TRADEOFF.md) matches R96 at $`L\ge N`$ with one clean input and $`T=O(L)`$. [R105](../research/depth/CLEAN_SPACE_PRECISION_DEPTH.md#structured-coarse-prefix) reaches polylogarithmic depth using nearly linear clean space, with the same count and dirty width. It comes within a logarithmic factor of R103 up to $`t=L/P(n)`$ for a fixed polynomial. |
 | Selected Result D | R79 remains the selected all-precision count/depth theorem |
-| Optimal large-width depth | At error $`1/64`$, one clean input and square-root dirty width, [R106](../research/depth/CHOI_SIX_LAYER_LOWER_BOUND.md#six-layer-lower-bound) gives a worst-case six-layer lower bound for phase-dressed complex frames; the real-only bound remains five. Both upper bounds are $`O(\log n)`$; optimal asymptotic depth remains open. |
+| Optimal large-width depth | At error $`1/64`$ and one clean input, the [signed two-bank law](../research/depth/TWO_BANK_SIGNED_LAW.md#depth-floors) gives worst-case lower bounds of six layers for real frames and seven for phase-dressed frames at arbitrary finite width and counts. Both have an $`O(\log n)`$ upper bound at sufficient square-root dirty width. The asymptotic optimum is open. |
 | Main constructive question | A sublogarithmic complete indicator or coherent signed-gap source at fixed accuracy. The [work checkpoint](../WORKSPACE.md#main-unfinished-route-and-exact-missing-operation) gives the current mechanism-selection gates and fully recovered cost criteria. |
 | General lower question | A growing native T-depth bound on the prescribed complete-frame family, allowing parameter-specific compilation, arbitrary Clifford interlayers and the admitted dirty width |
 
@@ -264,6 +264,7 @@ resource ledger at the requested source precision.
 | Encoded dirty copy | [Joint carrier/copy interface](../research/depth/ENCODED_DIRTY_COPY_INTERFACE.md): a complete echo cancels an abstract decoder on returned dirty work. The [exact grading criterion](../research/depth/DIRTY_COPY_GRADING.md) permits noncommuting families, while [native copy screens](../research/depth/NATIVE_COPY_INTERACTION.md) restrict specified interactions. The encoded transition and physical output interaction still need jointly paid native words. |
 | Accepted projector Gram | A normalized source must supply $`K^\dagger K\approx\Pi_{\rm eq}/2`$ on every data/dirty input. [One-clean recovery](../research/depth/NILPOTENT_PENCIL_OBSERVABLE_SOURCE.md#four-call-gram-readout) and [joint two-clean recovery](../research/depth/NILPOTENT_PENCIL_OBSERVABLE_SOURCE.md#two-clean-joint-gram-readout) permit arbitrary accepted private fibers and intermediate address motion; their ledgers include leakage, actual inverses and dirty promotion. |
 | Alternative complete readouts | The [single HRT residual probe](../research/depth/DIRTY_CHOI_OBSERVABLE_SOURCE.md#one-bank-polarization), [partial central character basis](../research/depth/COHERENT_CENTRAL_TRANSPORT.md#partial-character-diagonalizer) and [balanced two-unitary acceptance](../research/depth/COUPLED_ORDER_GRAM_SOURCE.md#balanced-two-unitary-gram-readout) retain distinct sufficient promises and paid extraction words. |
+| Moving complete indicator | [Read-only re-emission and iterated transfer](../research/depth/NORMALIZED_INDICATOR_TRANSFER.md) allow a fixed number of initialized bits and temporary address/bank motion, with singly exponential discovery resources and a fixed source accuracy. The transfer is conditional on a sublogarithmic native source. |
 | Clean-source promotion | [Serial promotion](../research/depth/DIRTY_PROMOTION_OF_CLEAN_QUERIES.md) and [spectral promotion](../research/depth/MSS_SPECTRAL_PROMOTION.md) retain their own clean-count, native-sharing, precision and leakage hypotheses. A completed source boundary alone does not establish native address sharing. |
 
 The [route decisions](../research/ROUTE_DECISIONS.md) own the assessment of
@@ -287,15 +288,15 @@ frame-depth lower bound or a theorem about initialized-clean sources.
 
 ## Constant-depth frontier
 
-### One-clean six-layer lower bound for complex frames
+<a id="one-clean-six-layer-lower-bound-for-complex-frames"></a>
 
-[R106](../research/depth/CHOI_SIX_LAYER_LOWER_BOUND.md#six-layer-lower-bound)
-requires six layers in the complex worst case at error $`1/64`$, one clean
-input and $`q=n+1+b\le K\sqrt N`$, for each fixed K and sufficiently large n.
-It permits arbitrary gate counts and uses an [exact local certificate](../research/depth/CHOI_SIX_LAYER_LOWER_BOUND.md#exact-local-certificate).
-The real-only floor remains five; the logarithmic upper and selected A–D
-are unchanged. These constant lower bounds leave optimal asymptotic depth open.
-At six layers [R107](../research/depth/TWO_BANK_INTERSECTION.md#middle-bank-intersection) requires a large common middle-axis span and a [relation component of rank linear in n](../research/depth/TWO_BANK_RELATION_COMPONENTS.md#middle-bank-partition-bound).
+### One-clean floors of six real and seven complex layers
+
+The [signed law](../research/depth/TWO_BANK_SIGNED_LAW.md#depth-floors)
+applies for all sufficiently large n and reuses the [R106 certificate](../research/depth/CHOI_SIX_LAYER_LOWER_BOUND.md#exact-local-certificate).
+[Selector packing](../research/depth/SELECTOR_MAGNITUDE_PACKING.md) gives
+a sufficient record question for growing depth. [Sign-frame path records](../research/depth/SIGN_FRAME_PATH_RECORDS.md)
+give logarithmic depth in the stated factorization.
 
 ### Zero-clean error floors and fixed-clean thresholds
 

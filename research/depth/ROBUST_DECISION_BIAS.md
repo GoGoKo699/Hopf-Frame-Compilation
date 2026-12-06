@@ -19,11 +19,10 @@ A [two-table complete frame](#complete-return-two-table-frame)
 extends this floor to any polynomial clean count.
 A [rare three-cycle frame](#zero-clean-six-band-floor) requires
 six bands at small fixed error in the zero-clean model.
-At one clean input and square-root dirty width, the separate
-[R106 Choi-measurement proof](CHOI_SIX_LAYER_LOWER_BOUND.md#six-layer-lower-bound)
-now requires six bands for some phase-dressed complex frames at error
-$`1/64`$. Its independent block family does not strengthen the real-only
-five-band result or settle the one-clean rare-cycle cases below.
+At one clean input the separate [signed two-bank law](TWO_BANK_SIGNED_LAW.md#depth-floors)
+requires six bands for worst-case real frames and seven for phase-dressed
+frames at error $`1/64`$. It uses independent block ensembles. The
+rare-cycle cases below have their own witness and assumptions.
 
 ## 1. Statement and normalization
 

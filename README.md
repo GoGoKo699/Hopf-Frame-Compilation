@@ -159,13 +159,13 @@ T=O(\sqrt{NL}+L+NL/b),\qquad G=O(NL).
 
 It retains one clean qubit, $`b\ge17B`$, every integer $`n\ge1,L\ge6`$,
 and full initialized-isometry error at most $`2^{-L}`$.
-At error $`1/64`$, with one clean qubit and square-root dirty width,
-[R106](research/depth/CHOI_SIX_LAYER_LOWER_BOUND.md#six-layer-lower-bound)
-raises the worst-case lower bound for phase-dressed complex frames to six
-native T layers for sufficiently large n. The real-only lower bound remains
-five layers, and both families retain the $`O(\log n)`$ upper bound.
-These constant lower bounds leave optimal asymptotic depth open.
-R79 remains selected Result D.
+At error $`1/64`$ with one clean qubit, the
+[signed two-bank theorem](research/depth/TWO_BANK_SIGNED_LAW.md#depth-floors)
+gives worst-case lower bounds of six native T layers for real frames and
+seven for phase-dressed complex frames, for sufficiently large n. These
+hold at arbitrary finite dirty width and gate counts. At square-root dirty
+width, R96 gives an $`O(\log n)`$ upper bound for both families, and
+optimal asymptotic depth remains open. R79 is selected Result D.
 
 The [resource frontier](docs/OPEN_PROBLEM.md#large-width-t-depth) gives the
 sharper precision bounds, the regime of matching depth, and the effect of allowing

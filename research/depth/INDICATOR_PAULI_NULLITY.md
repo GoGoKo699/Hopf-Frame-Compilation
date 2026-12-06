@@ -229,3 +229,57 @@ including arbitrary dirty directions and the imaginary-scalar gap case.
 They also check (7)--(9), all physical columns and the actual inverse.
 The all-width and constant-error conclusions follow from the analytic
 arguments above, not from finite enumeration.
+
+<a id="initialized-sources"></a>
+
+## 5. Initialized sources
+
+The same $`m-1`$ bound holds for every returned indicator with arbitrary
+numbers of initialized and dirty bits at initialized-isometry operator
+error $`\epsilon\lt1/\sqrt2`$. Let q count all wires except the k
+initialized ones, and let J append their zeros. Track the at least
+$`2(q+k)-t`$ independent physical Pauli labels from (1). Intersect with the
+commutant of the k clean Z observables and then restrict to their joint
+zero sector. Each operation loses at most k dimensions. The resulting
+logical space has dimension at least $`2q-t`$.
+
+For each retained physical Pauli P with exact Pauli image R, write
+$`PJ=JP_0`$ for its restriction. The exact identity $`RVJ=VJP_0`$ and
+the operator promise give
+
+```math
+\|RJ D_p-J D_p P_0\|_{\rm op}\le 2\epsilon .
+```
+
+If R flips an initialized bit, the outputs of the two isometries are
+orthogonal and their distance is $`\sqrt2`$. Therefore R preserves the
+clean sector. Restrict and apply the full Pauli-image gap (4) to obtain
+$`P_0\in S(D_p)`$. The dimension in (3) yields $`t\ge m-1`$. Hadamards
+on the bank transfer the proof to the XOR indicator, and the same
+argument works in the presence of arbitrary reference entanglement.
+
+### A source that produces the visible label and can leave garbage
+
+Suppose only that from the all-zero bank and work the source produces
+the bank label $`e_x`$ with probability strictly larger than one half
+for every classical address x. The address may be consumed. The input
+space has a stabilizer code of dimension $`2^p`$. At each T gate, retain
+the stabilizers commuting with its Pauli axis, at most doubling the
+tracked code dimension. Consequently all possible final states lie
+in a common stabilizer code of dimension at most $`2^{p+t}`$.
+
+A stabilizer with nonzero bank X mask would pair all measured bank labels
+by a fixed-point-free translation with equal probabilities and preclude
+success above one half. All tracked stabilizers therefore commute with
+bank measurement. Tracing the normalized code projector over everything
+except the bank leaves the uniform law on an affine set L. Indeed the
+surviving bank stabilizers are Z characters, and their joint eigenvalue
+conditions are affine equations. Each nonempty bank sector contributes
+at least one to the rank of the code projector. Since L contains every
+$`e_x`$, its affine dimension is at least $`m-1`$ and its size is at
+most $`2^{p+t}`$. Thus even this weak interface needs $`t\ge m-p-1`$.
+
+A bank of m wires can accommodate order m T gates in a single physical
+layer. These conclusions alone force only constant depth. The
+[degree bounds for polynomial sketches](INDICATOR_SKETCH_LIMITS.md)
+make a separate sequential-depth inference within those architectures.
