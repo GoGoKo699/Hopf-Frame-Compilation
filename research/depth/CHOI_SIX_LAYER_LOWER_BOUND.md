@@ -844,4 +844,6 @@ subfamily.
 At six native layers, removing the two outer banks and converting the
 adjacent probes leaves **two** central banks with their intervening
 Clifford. Their Choi state can have correlations between the magic
-coordinates. [R107](TWO_BANK_INTERSECTION.md#middle-bank-intersection) bounds the common axis span required in those two banks. Its [partition argument](TWO_BANK_RELATION_COMPONENTS.md#middle-bank-partition-bound) excludes independent small components, and its [transition argument](STABILIZER_TRANSITION_RECORDS.md#middle-stabilizer-extent) excludes small stabilizer extent. The open operation is to bound distinct signed endpoint laws for coupled middle states that pass these conditions.
+coordinates. [R107](TWO_BANK_INTERSECTION.md#middle-bank-intersection) bounds the common axis span required in those two banks. Its [partition argument](TWO_BANK_RELATION_COMPONENTS.md#middle-bank-partition-bound) excludes independent small components, and its [transition argument](STABILIZER_TRANSITION_RECORDS.md#middle-stabilizer-extent) excludes small stabilizer extent. The subsequent [signed two-bank law](TWO_BANK_SIGNED_LAW.md#depth-floors)
+bounds these endpoint laws and raises the worst-case complex floor to seven
+layers and the real floor to six.

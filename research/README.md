@@ -225,9 +225,17 @@ the margin for typical tables through three unrestricted native T bands.
 excludes four native bands for typical deepest-corner frames at the sharp limiting error.
 [R106](depth/CHOI_SIX_LAYER_LOWER_BOUND.md#six-layer-lower-bound) excludes
 five bands for some phase-dressed complex frames at error $`1/64`$,
-one clean input and fixed square-root physical width. The real-only lower
-bound remains five; optimal general depth is still open.
-The [R107 intersection proof](depth/TWO_BANK_INTERSECTION.md#middle-bank-intersection), [partition theorem](depth/TWO_BANK_RELATION_COMPONENTS.md#middle-bank-partition-bound) and [stabilizer extent bound](depth/STABILIZER_TRANSITION_RECORDS.md#middle-stabilizer-extent) constrain the middle circuit of a successful implementation.
+one clean input and fixed square-root physical width.
+The [signed two-bank law](depth/TWO_BANK_SIGNED_LAW.md#depth-floors) raises the
+worst-case floors to six real and seven phase-dressed layers at arbitrary
+finite width. The [R107 intersection proof](depth/TWO_BANK_INTERSECTION.md#middle-bank-intersection),
+[partition theorem](depth/TWO_BANK_RELATION_COMPONENTS.md#middle-bank-partition-bound)
+and [stabilizer extent bound](depth/STABILIZER_TRANSITION_RECORDS.md#middle-stabilizer-extent)
+remain structural results for the two-bank geometry.
+The [selector packing](depth/SELECTOR_MAGNITUDE_PACKING.md) sets a width-free
+record target for a growing depth bound. The [sign-frame path records](depth/SIGN_FRAME_PATH_RECORDS.md)
+and [cubic T histories](depth/CUBIC_T_HISTORY.md) quantify coherent interference
+at larger depths.
 The [November evidence index](archive/november-2026/README.md) locates
 the supporting finite checks and alternatives.
 
@@ -236,6 +244,10 @@ the supporting finite checks and alternatives.
 These are complete interfaces and conditional transfers, not constructions of the missing shallow source. Completed return does not imply native read-only sharing, and logical call lower bounds are not unrestricted T-depth bounds.
 
 - [R98 — From native query depth to complete-frame depth](depth/QUERY_DEPTH_FRAME_TRANSFER.md)
+- [Moving indicators and paid normalization](depth/NORMALIZED_INDICATOR_TRANSFER.md) and [iterated complete-frame transfer](depth/ITERATED_QUERY_FRAME_TRANSFER.md)
+- [Precision amplification for read-only indicators](depth/INDICATOR_PRECISION_AMPLIFICATION.md)
+- [Randomized indicator limits](depth/INDICATOR_SKETCH_LIMITS.md)
+- [Pinched polar promotion of literal signs](depth/PINCHED_POLAR_SIGN_PROMOTION.md) — reduction to zero clean inputs with arbitrarily small fixed error slack
 - [Constant-accuracy readouts and the complete frame transfer](depth/APPROXIMATE_QUERY_FRAME_TRANSFER.md)
 - [Boolean XOR queries inside the complete real frame](depth/BOOLEAN_QUERY_FRAME_REDUCTION.md), including [near-uniform positive frames](depth/BOOLEAN_QUERY_FRAME_REDUCTION.md#near-uniform-positive-frames) and the [width-independent raw-decision T-count bound](depth/BOOLEAN_QUERY_FRAME_REDUCTION.md#raw-decision-count)
 - [Short-label permutation wrappers with paired dirty arrays](depth/PAIRED_PERMUTATION_ROUTING.md)
@@ -387,7 +399,10 @@ thresholds. These are separate from the constructive chain.
 | [One-clean midpoint rigidity](depth/ONE_CLEAN_MIDPOINT_RIGIDITY.md), R76 | Pauli/Hermitian-Clifford midpoint floors; unrestricted non-Clifford midpoints remain open. |
 | [Inner clean spread](depth/ONE_CLEAN_INNER_SPREAD.md), R77 | Bounded-spread extension and outer-layer growth; unbounded spread remains eligible. |
 | [Outer-overlap rigidity](depth/OUTER_OVERLAP_RIGIDITY.md), R97 | Bounded outer-axis misalignment floor; both misalignments may grow. |
-| [Choi six-layer lower bound](depth/CHOI_SIX_LAYER_LOWER_BOUND.md#six-layer-lower-bound), R106 | Worst-case phase-dressed complex frames at error $`1/64`$, one clean input and $`q\le K\sqrt N`$ for fixed K and sufficiently large n; analytic endpoint-law argument with an [exact local certificate](depth/CHOI_SIX_LAYER_LOWER_BOUND.md#exact-local-certificate). Real-only lower bound remains five. |
+| [Choi six-layer lower bound](depth/CHOI_SIX_LAYER_LOWER_BOUND.md#six-layer-lower-bound), R106 | Worst-case phase-dressed complex frames at error $`1/64`$, one clean input and $`q\le K\sqrt N`$ for fixed K and sufficiently large n; analytic endpoint-law argument with an [exact local certificate](depth/CHOI_SIX_LAYER_LOWER_BOUND.md#exact-local-certificate). |
+| [Signed two-bank law](depth/TWO_BANK_SIGNED_LAW.md#depth-floors) | Width-independent signed record for two native banks. At one clean input and error $`1/64`$, the worst-case floors are six real and seven phase-dressed complex layers. |
+| [Signed-law proof details](depth/two_bank_signed/GEOMETRY.md) | [Paired geometry and support checks](depth/two_bank_signed/GEOMETRY.md), [syndrome parity](depth/two_bank_signed/SYNDROME_PARITY.md), [signed Gaussian record](depth/two_bank_signed/SIGNED_GAUSSIAN.md) and [conditioned real contrast](depth/two_bank_signed/REAL_CONDITIONED_CONTRAST.md). |
+| [Three-bank exact-support example](depth/THREE_BANK_EXACT_SUPPORT.md) | An arbitrary Boolean table can be present in exact Pauli-transfer support at exponentially small amplitude. |
 
 ## Native Boolean rigidity and clean-code structure
 

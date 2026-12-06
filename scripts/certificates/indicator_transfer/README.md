@@ -1,0 +1,20 @@
+# Returned-indicator and sign-promotion replays
+
+The finite replays support these proof homes.
+
+| Proof | Replays |
+| --- | --- |
+| [Four-corner normalization and fixed-clean recovery](../../../research/depth/NORMALIZED_INDICATOR_TRANSFER.md) | [Four corners](verify_four_call_read_only_indicator.py), [ranked convolution](verify_ranked_read_only_convolution.py), [essential source adapter](verify_indicator_gauge_and_fixed_clean.py), [compensation](verify_fixed_clean_compensation.py), [spectral sharpening](verify_read_only_indicator_sharpening.py) |
+| [Pinched polar promotion](../../../research/depth/PINCHED_POLAR_SIGN_PROMOTION.md) | [Literal control](verify_controlled_native_word.py), [polar and signal](verify_dirty_pinched_polar_promotion.py) |
+| [Polynomial indicator sketches](../../../research/depth/INDICATOR_SKETCH_LIMITS.md) | [Interpolation and Walsh spectrum](verify_indicator_sketch.py) |
+
+Run from the repository root with Python, NumPy and SciPy installed.
+
+```bash
+for check in scripts/certificates/indicator_transfer/verify_*.py; do
+    OPENBLAS_NUM_THREADS=1 python -B "$check" || exit
+done
+```
+
+The all-size claims follow from the analytic proofs. The checks cover
+finite arithmetic, operator identities and small matrix examples.

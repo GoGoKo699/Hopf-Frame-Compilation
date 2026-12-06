@@ -2,6 +2,11 @@
 
 [Six-layer lower bound and hard distribution](CHOI_SIX_LAYER_LOWER_BOUND.md) · [Current frontier](../../docs/OPEN_PROBLEM.md)
 
+The subsequent [signed two-bank law](TWO_BANK_SIGNED_LAW.md#depth-floors)
+excludes six layers for typical targets of this ensemble. The conditional
+intersection and arbitrary-depth interior-count arguments below concern
+the physical bank geometry.
+
 A six-layer realization of a typical hard complex frame must make many
 independent products of the Pauli axes of its third bank coincide with
 products of the axes of its fourth bank. At middle T-count $`O(\sqrt N)`$,

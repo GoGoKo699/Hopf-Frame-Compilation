@@ -13,25 +13,30 @@ This checkpoint owns the current question and next action. Use the proof homes f
 
 ## Current checkpoint
 
-The [R106 integration, PR #302](https://github.com/GoGoKo699/Hopf-Frame-Compilation/pull/302), merged at [083b3ea](https://github.com/GoGoKo699/Hopf-Frame-Compilation/commit/083b3ead21e71ae4375d86ea962022be819504cf), sets the six-layer complex-frame floor.
-[R107](research/depth/TWO_BANK_INTERSECTION.md#middle-bank-intersection) constrains the two middle banks of a six-layer implementation.
-Its [partition bound](research/depth/TWO_BANK_RELATION_COMPONENTS.md#middle-bank-partition-bound) excludes independent small groups.
-A [connected example](research/depth/TWO_BANK_RELATION_COMPONENTS.md#quadratic-symmetry-count) has many Clifford symmetries but only two stabilizer branches.
-Count distinct signed endpoint laws on a coupled middle state. The general depth gap remains open.
+The [signed two-bank law](research/depth/TWO_BANK_SIGNED_LAW.md)
+covers arbitrary pairs of middle native T banks, including unrelated parity bases.
+It resolves the two-bank question posed after [PR #303](https://github.com/GoGoKo699/Hopf-Frame-Compilation/pull/303), using the retained [R106 complex certificate](research/depth/CHOI_SIX_LAYER_LOWER_BOUND.md).
+
+The next lower-bound question is whether each fixed depth compresses a
+[fixed family of logical Pauli correlations](research/depth/SELECTOR_MAGNITUDE_PACKING.md).
+The constructive target remains a shallow complete indicator. Its
+[paid transfer](research/depth/NORMALIZED_INDICATOR_TRANSFER.md) accepts a fixed-error source
+with a fixed number of initialized bits and temporary address or bank motion.
 
 <a id="current-depth-frontier"></a>
 
 ## Destination and strongest established statements
 
-At fixed precision $`L\ge6`$, with one clean input and $`b=\Theta(\sqrt N)`$ dirty qubits,
-the worst-case native T-depth lower bound is [six layers for phase-dressed complex frames](research/depth/CHOI_SIX_LAYER_LOWER_BOUND.md#six-layer-lower-bound)
-and [five for real frames](research/depth/ROBUST_DECISION_BIAS.md#complete-return-four-band-floor),
-for sufficiently large n. Both retain the $`O(\log n)`$ general upper bound,
-where $`N=2^n`$; optimal asymptotic depth remains open.
-[R96](research/depth/ALL_PRECISION_LINEAR_DEPTH.md) gives the all-precision upper with optimal-order T-count and
-$`G=O(NL)`$ at its stated widths. [R79](manuscript/PUBLICATION_SCOPE.md) remains selected Result D.
-The [resource frontier](docs/OPEN_PROBLEM.md#large-width-t-depth) gives the one-clean precision refinements,
-the matching precision-dominated lower bound and the separate larger-clean tradeoff.
+At error $`1/64`$ with one clean input, the
+[worst-case native T-depth floors](research/depth/TWO_BANK_SIGNED_LAW.md#depth-floors)
+are six layers for real frames and seven for phase-dressed complex frames.
+These hold for sufficiently large n at arbitrary finite dirty width and
+arbitrary gate counts. With $`N=2^n`$ and $`b=\Theta(\sqrt N)`$ at sufficient
+width, [R96](research/depth/ALL_PRECISION_LINEAR_DEPTH.md) gives
+$`O(\log n)`$ native depth, $`T=O(\sqrt N)`$ and $`G=O(N)`$.
+The asymptotic optimum is open. [R79](manuscript/PUBLICATION_SCOPE.md)
+is selected Result D. The [resource frontier](docs/OPEN_PROBLEM.md#large-width-t-depth)
+records the separate precision and larger-clean regimes.
 
 <a id="main-unfinished-route-and-exact-missing-operation"></a>
 
@@ -113,36 +118,35 @@ $`2^{O(s)}`$ resources. Reopen with a public third-root word outside the
 and a paid recurrence. The actual public relative word must meet the
 [component-rank requirement](research/depth/ROBUST_DECISION_BIAS.md#the-same-components-constrain-literal-phase-precision).
 
-### 3. Independent lower bound: extend beyond product Choi statistics
+### 3. Independent lower bound through a growing number of layers
 
-[R107](research/depth/TWO_BANK_INTERSECTION.md#middle-bank-intersection) forces a large shared axis span after exact pair cancellations.
-Some [relation component](research/depth/TWO_BANK_RELATION_COMPONENTS.md#middle-bank-partition-bound) must have rank linear in n.
-The [extent bound](research/depth/STABILIZER_TRANSITION_RECORDS.md#middle-stabilizer-extent) and [interior T-count bound](research/depth/TWO_BANK_INTERSECTION.md#interior-t-count) also apply at greater depth.
-For the next test, take two full banks with parity lists x and Bx for an invertible binary B. Count their signed measurement laws up to circuit symmetries.
-The [connected parity example](research/depth/STABILIZER_TRANSITION_RECORDS.md#connected-central-example) is a control of extent at most two. A successful bound must also cover states of large extent.
+Use the [selector packing](research/depth/SELECTOR_MAGNITUDE_PACKING.md)
+with $`m=\Theta(n)`$ labels and $`\ell=2\log_2m`$ fixed
+logical-X directions. At RMS magnitude error $`1/(1024\sqrt m)`$,
+a description of length $`o(m\log m)`$ for every fixed native
+depth d under the project budgets would give unbounded worst-case depth.
+A bound uniform through $`d\le c\log\log n`$ would give
+$`\Omega(\log\log n)`$. Genuine real frames attain the generic
+recording cost by $`O(\log\log n)`$ layers. Track the dependence on
+d and resolution separately. A dirty selector can mimic all of a sign
+target's logical autocorrelations while changing the action on dirty inputs.
+An actual logical selector can mimic any one hash while returning work.
 
-Use dense independent tables or several coupled address responses.
-The [rare cycle](research/depth/ROBUST_DECISION_BIAS.md#rare-cycle-reflection-upper)
-is a constant-depth control, with growing active rank.
+[Conditioned sign reconstruction](research/depth/SIGN_FRAME_PATH_RECORDS.md)
+also recovers an entire dense table at exponential precision. It gives
+logarithmic depth for the specified factorization with a central Clifford
+or polynomially many recombining paths. The
+[cubic T-history theorem](research/depth/CUBIC_T_HISTORY.md) removes
+quadratic hidden directions from this interference count. The admissible
+width still permits a fixed number of layers to carry square-root-scale
+interference. Extending either record requires a bound on coherent
+cancellation across multiple unrestricted changes of basis.
 
-The [low-nullity trace bound](research/depth/GATEWISE_READ_ONLY_EQUALITY.md#low-nullity-walk-table-capacity)
-excludes arbitrary tables for two-band fixed-point generators at any
-width and allows completed address motion. The [tagged comparison](research/depth/GATEWISE_READ_ONLY_EQUALITY.md#tagged-relative-comparison)
-also covers dependent phase lists. For [three bands](research/depth/GATEWISE_READ_ONLY_EQUALITY.md#three-band-middle-axis-pairs),
-condition on pair parities and bound [relative chart spread](research/depth/GATEWISE_READ_ONLY_EQUALITY.md#third-comparison-chart).
-
-The [all-defect theorem](research/depth/TEMPORAL_AXIS_BIAS.md#terminal-quotient-all-defects)
-compresses a matched outer band and commuting middle; its update stays in that span.
-
-The [two-sided probe](research/depth/TEMPORAL_AXIS_BIAS.md#two-boundary-cones-of-returned-probes)
-uses only the actual forward/reverse intersection, of size
-$`\Omega(\sqrt N)`$ for typical returned corners. Seek an $`o(N)`$ record
-of its completed contraction at fixed error over an explicit depth
-range. Check it against [exact cancellation](research/depth/ROBUST_DECISION_BIAS.md#exact-cancellation-at-large-crossing-rank),
-[Gauss basis bias](research/depth/GAUSS_SUM_QUERY_ENCODING.md#constant-depth-raw-decisions),
-and the known upper compiler. The old
-[physical-slice recurrence](research/depth/TEMPORAL_AXIS_BIAS.md#two-level-terminal-recurrence)
-stays paused until an update respects the actual transported code.
+The [zero-clean transfer](research/depth/PINCHED_POLAR_SIGN_PROMOTION.md)
+allows a lower bound for literal signs at any fixed error just above
+$`1/64`$ to transfer to both initialized-frame families. The
+[route register](research/ROUTE_DECISIONS.md#lower-scouts-and-settled-earlier-questions)
+holds the earlier geometries and counterexamples.
 
 ### Work cycle and decision points
 
@@ -159,7 +163,7 @@ stays paused until an update respects the actual transported code.
 
 | Alternative entry point | First operation to establish |
 | --- | --- |
-| [Complete indicator](research/depth/POLYNOMIAL_OVERHEAD_INDICATOR_FUSION.md#shared-layer-indicator-fusion) | Toggle the addressed bank bit with zero clean inputs at every fixed full-space tolerance in sublogarithmic native depth and fixed singly exponential resources. One fixed error below $`1/\sqrt2`$ also suffices under [exact completed address preservation](research/depth/POLYNOMIAL_OVERHEAD_INDICATOR_FUSION.md#fixed-tolerance-shared-layer-source) or [summable address motion](research/depth/POLYNOMIAL_OVERHEAD_INDICATOR_FUSION.md#fixed-tolerance-summable-address-source). |
+| [Complete indicator](research/depth/NORMALIZED_INDICATOR_TRANSFER.md) | Toggle the addressed bit on an arbitrary dirty bank in sublogarithmic native depth at error $`1/64`$, with a fixed number of initialized bits and a fixed singly exponential resource envelope. Intermediate address and bank motion are allowed. The transfer pays actual inverses, address and work recovery, precision and native sharing. |
 | [One-clean scalar decision](research/depth/PRESCRIBED_SCALAR_TABLES.md#square-root-width-signed-gap-transfer) | On the entire initialized code, $`M=J^\dagger V^\dagger Z_c VJ`$ needs sign $`D_f\otimes I`$ and a uniform positive gap for any prescribed table f on a bits. Raw garbage is allowed. With $`T,b_{\rm dirty}=O(2^{a/2})`$ and $`G=O(2^a)`$, depth $`O(\log a/\log\log a)`$ suffices at $`b=\lceil K_L\sqrt N\rceil`$. The transfer pays for amplification, promotion and reversal. |
 | [Direct positive-frame construction](research/depth/BOUNDED_DENSITY_DEPTH.md#bounded-density-scalar-transfer) | A paid reference and target-to-reference density in a fixed positive interval give constant scalar-call multiplicity. Extending to general frames must accommodate the [embedded Boolean table](research/depth/BOOLEAN_QUERY_FRAME_REDUCTION.md#near-uniform-positive-frames), already present for strictly positive near-uniform targets. |
 | [Lower bound from complete return](research/depth/TEMPORAL_AXIS_BIAS.md#two-boundary-cones-of-returned-probes) | Compress the completed dense-table contraction at a genuinely noncommuting cut. The [rare cycle](research/depth/ROBUST_DECISION_BIAS.md#rare-cycle-reflection-upper) already has constant depth at fixed error. |
