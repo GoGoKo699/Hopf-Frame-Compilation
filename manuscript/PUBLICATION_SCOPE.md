@@ -345,11 +345,13 @@ absolute all-precision bound.
 At sufficient square-root width, this R78 corollary has depth
 $`O_\eta(\log^2(n+2))`$; the current [R96 upper bound](../research/depth/ALL_PRECISION_LINEAR_DEPTH.md)
 is $`O_\eta(\log(n+2))`$. At error $`1/64`$ with one clean input,
-the [signed two-bank theorem](../research/depth/TWO_BANK_SIGNED_LAW.md#depth-floors)
-gives worst-case lower bounds of six native T layers for real frames and
-seven for phase-dressed frames, at arbitrary finite width and counts for
-sufficiently large n. Optimal asymptotic depth is an open problem. The theorem
-belongs to the research frontier outside selected Results A–D.
+the [paired real-block proof](../research/depth/REAL_PAIRED_LIFT_REJECTION.md)
+gives a seven-layer worst-case floor for both real and phase-dressed frames,
+at arbitrary finite width and counts for sufficiently large n. The same
+square-root T and dirty allocation attains the sharp worst-case elementary
+Clifford count $`\Theta(N/n)`$ by [exact resynthesis](../research/depth/CLIFFORD_COUNT_AT_SQUARE_ROOT_WIDTH.md).
+Optimal asymptotic T-depth remains an open problem. These frontier results are outside
+selected Results A–D.
 
 The separate
 [entry-indexed normalization bound](../research/depth/ENTRY_INDEXED_ENCODING_LIMIT.md)

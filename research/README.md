@@ -226,9 +226,9 @@ excludes four native bands for typical deepest-corner frames at the sharp limiti
 [R106](depth/CHOI_SIX_LAYER_LOWER_BOUND.md#six-layer-lower-bound) excludes
 five bands for some phase-dressed complex frames at error $`1/64`$,
 one clean input and fixed square-root physical width.
-The [signed two-bank law](depth/TWO_BANK_SIGNED_LAW.md#depth-floors) raises the
-worst-case floors to six real and seven phase-dressed layers at arbitrary
-finite width. The [R107 intersection proof](depth/TWO_BANK_INTERSECTION.md#middle-bank-intersection),
+[Paired real-block rejection](depth/REAL_PAIRED_LIFT_REJECTION.md) uses the
+[signed two-bank law](depth/TWO_BANK_SIGNED_LAW.md#depth-floors) to give
+seven-layer floors for both families at arbitrary finite width and counts. The [R107 intersection proof](depth/TWO_BANK_INTERSECTION.md#middle-bank-intersection),
 [partition theorem](depth/TWO_BANK_RELATION_COMPONENTS.md#middle-bank-partition-bound)
 and [stabilizer extent bound](depth/STABILIZER_TRANSITION_RECORDS.md#middle-stabilizer-extent)
 remain structural results for the two-bank geometry.
@@ -400,7 +400,13 @@ thresholds. These are separate from the constructive chain.
 | [Inner clean spread](depth/ONE_CLEAN_INNER_SPREAD.md), R77 | Bounded-spread extension and outer-layer growth; unbounded spread remains eligible. |
 | [Outer-overlap rigidity](depth/OUTER_OVERLAP_RIGIDITY.md), R97 | Bounded outer-axis misalignment floor; both misalignments may grow. |
 | [Choi six-layer lower bound](depth/CHOI_SIX_LAYER_LOWER_BOUND.md#six-layer-lower-bound), R106 | Worst-case phase-dressed complex frames at error $`1/64`$, one clean input and $`q\le K\sqrt N`$ for fixed K and sufficiently large n; analytic endpoint-law argument with an [exact local certificate](depth/CHOI_SIX_LAYER_LOWER_BOUND.md#exact-local-certificate). |
-| [Signed two-bank law](depth/TWO_BANK_SIGNED_LAW.md#depth-floors) | Width-independent signed record for two native banks. At one clean input and error $`1/64`$, the worst-case floors are six real and seven phase-dressed complex layers. |
+| [Signed two-bank law](depth/TWO_BANK_SIGNED_LAW.md#depth-floors) and [paired real-block rejection](depth/REAL_PAIRED_LIFT_REJECTION.md) | Width-independent signed law for two native banks. Paired endpoint lifts exclude depth six at error $`1/64`$ and one clean input for some real frames. |
+| [Clifford interlayer resynthesis](depth/CLIFFORD_COUNT_AT_SQUARE_ROOT_WIDTH.md) | Exact replacement with the same native depth and count gives the sharp worst-case Clifford order at square-root allocation. |
+| [Dense signed Choi packing](depth/FULL_SIGN_CHOI_PACKING.md) and [compatible continuation records](depth/HOPF_RETURN_CONDITIONED_RECORD.md) | Dense signed profile packing and scoped short prefix records under the complete-return promise. |
+| [Bent-state obstruction](depth/TWO_BANK_BENT_STATE_OBSTRUCTION.md) | A significant Gaussian probe need not give a small cubic fiber on an analytic product input. |
+| [All-layer novelty](depth/ALL_BANK_NOVELTY_RETURN.md) and [T gates outside three layers](depth/THREE_BULK_BANK_RETURN.md) | Complete return constrains exclusive Pauli directions. At square-root T-count, some frames require $`\Omega(\sqrt N)`$ T occurrences outside any three layers. |
+| [Sparse Hopf frames](depth/POLYNOMIAL_FEATURE_COMPRESSION.md) | Constant native depth on at most $`n^A`$ touched labels for fixed A, with [sparse star factorization](depth/SPARSE_STAR_FRAME_TRANSFER.md) and [clean-assisted depth](depth/CLEAN_ASSISTED_FRAME_DEPTH.md). |
+| [Exact-return clean rotation](depth/EXACT_RETURN_LINEAR_CLEAN_ROTATIONS.md) and [joint dirty-key barrier](depth/DIRTY_KEY_JOINT_OPERATOR.md) | Linear clean precision workspace gives sublogarithmic rotation depth. Basis-preserving dirty-key sequences retain the old depth order. |
 | [Signed-law proof details](depth/two_bank_signed/GEOMETRY.md) | [Paired geometry and support checks](depth/two_bank_signed/GEOMETRY.md), [syndrome parity](depth/two_bank_signed/SYNDROME_PARITY.md), [signed Gaussian record](depth/two_bank_signed/SIGNED_GAUSSIAN.md) and [conditioned real contrast](depth/two_bank_signed/REAL_CONDITIONED_CONTRAST.md). |
 | [Three-bank exact-support example](depth/THREE_BANK_EXACT_SUPPORT.md) | An arbitrary Boolean table can be present in exact Pauli-transfer support at exponentially small amplitude. |
 

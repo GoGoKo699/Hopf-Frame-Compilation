@@ -13,30 +13,30 @@ This checkpoint owns the current question and next action. Use the proof homes f
 
 ## Current checkpoint
 
-The [signed two-bank law](research/depth/TWO_BANK_SIGNED_LAW.md)
-covers arbitrary pairs of middle native T banks, including unrelated parity bases.
-It resolves the two-bank question posed after [PR #303](https://github.com/GoGoKo699/Hopf-Frame-Compilation/pull/303), using the retained [R106 complex certificate](research/depth/CHOI_SIX_LAYER_LOWER_BOUND.md).
+[Paired dirty lifts and real-block rejection](research/depth/REAL_PAIRED_LIFT_REJECTION.md)
+raise the real floor from six to seven using [PR #304's signed law](research/depth/TWO_BANK_SIGNED_LAW.md).
+[Exact Clifford resynthesis](research/depth/CLIFFORD_COUNT_AT_SQUARE_ROOT_WIDTH.md)
+settles the simultaneous Clifford order at square-root allocation.
 
-The next lower-bound question is whether each fixed depth compresses a
-[fixed family of logical Pauli correlations](research/depth/SELECTOR_MAGNITUDE_PACKING.md).
-The constructive target remains a shallow complete indicator. Its
-[paid transfer](research/depth/NORMALIZED_INDICATOR_TRANSFER.md) accepts a fixed-error source
-with a fixed number of initialized bits and temporary address or bank motion.
+The next lower-bound step is to describe the **logical profiles of representative
+completed two-wide-layer circuits**. A [prefix record given the actual compatible
+continuation](research/depth/HOPF_RETURN_CONDITIONED_RECORD.md) is already short in
+several regimes. The representative profiles across compatible completions still
+need a joint bound. The constructive target remains a shallow complete indicator with
+[paid transfer](research/depth/NORMALIZED_INDICATOR_TRANSFER.md).
 
 <a id="current-depth-frontier"></a>
 
 ## Destination and strongest established statements
 
-At error $`1/64`$ with one clean input, the
-[worst-case native T-depth floors](research/depth/TWO_BANK_SIGNED_LAW.md#depth-floors)
-are six layers for real frames and seven for phase-dressed complex frames.
-These hold for sufficiently large n at arbitrary finite dirty width and
-arbitrary gate counts. With $`N=2^n`$ and $`b=\Theta(\sqrt N)`$ at sufficient
-width, [R96](research/depth/ALL_PRECISION_LINEAR_DEPTH.md) gives
-$`O(\log n)`$ native depth, $`T=O(\sqrt N)`$ and $`G=O(N)`$.
-The asymptotic optimum is open. [R79](manuscript/PUBLICATION_SCOPE.md)
-is selected Result D. The [resource frontier](docs/OPEN_PROBLEM.md#large-width-t-depth)
-records the separate precision and larger-clean regimes.
+At error $`1/64`$ with one clean input, both families have a
+[seven-layer worst-case floor](research/depth/REAL_PAIRED_LIFT_REJECTION.md)
+for sufficiently large n at arbitrary finite width and counts. With $`N=2^n`$
+and sufficient square-root dirty width, [R96](research/depth/ALL_PRECISION_LINEAR_DEPTH.md)
+gives $`O(\log n)`$ depth and $`T=O(\sqrt N)`$. The [sharp simultaneous Clifford
+order](research/depth/CLIFFORD_COUNT_AT_SQUARE_ROOT_WIDTH.md) is $`\Theta(N/n)`$.
+The asymptotic depth optimum is open. [R79](manuscript/PUBLICATION_SCOPE.md)
+is selected Result D. See the [resource frontier](docs/OPEN_PROBLEM.md#large-width-t-depth).
 
 <a id="main-unfinished-route-and-exact-missing-operation"></a>
 
@@ -47,6 +47,9 @@ at one clean input and square-root dirty width, retaining $`T=O_L(\sqrt N)`$,
 $`G=O_L(N)`$ and the complete return contract. Optimal depth remains the destination;
 a growing lower bound is an independent way to narrow that gap.
 The precision and larger-clean results retain their separate parameter regimes.
+For the [joint dirty-key operation](research/depth/DIRTY_KEY_JOINT_OPERATOR.md),
+change the intermediate basis dynamics or synthesize a complete recovery whose
+output no longer exposes the exact select predicate.
 
 ### 1. Main construction: select a mechanism at its recovered cost
 
@@ -120,33 +123,22 @@ and a paid recurrence. The actual public relative word must meet the
 
 ### 3. Independent lower bound through a growing number of layers
 
-Use the [selector packing](research/depth/SELECTOR_MAGNITUDE_PACKING.md)
-with $`m=\Theta(n)`$ labels and $`\ell=2\log_2m`$ fixed
-logical-X directions. At RMS magnitude error $`1/(1024\sqrt m)`$,
-a description of length $`o(m\log m)`$ for every fixed native
-depth d under the project budgets would give unbounded worst-case depth.
-A bound uniform through $`d\le c\log\log n`$ would give
-$`\Omega(\log\log n)`$. Genuine real frames attain the generic
-recording cost by $`O(\log\log n)`$ layers. Track the dependence on
-d and resolution separately. A dirty selector can mimic all of a sign
-target's logical autocorrelations while changing the action on dirty inputs.
-An actual logical selector can mimic any one hash while returning work.
+Start with [dense signed Choi packing](research/depth/FULL_SIGN_CHOI_PACKING.md).
+There are $`M=N/4`$ independent real sign bits. An $`o(N)`$-bit description at
+RMS error $`1/(1024\sqrt M)`$ for each fixed depth would prove unbounded depth
+for both families. Uniform control through $`d\le c\log\log n`$ would give
+$`\Omega(\log\log n)`$. The [smaller selector test](research/depth/SELECTOR_MAGNITUDE_PACKING.md)
+remains available at its own magnitude precision and support scale.
 
-[Conditioned sign reconstruction](research/depth/SIGN_FRAME_PATH_RECORDS.md)
-also recovers an entire dense table at exponential precision. It gives
-logarithmic depth for the specified factorization with a central Clifford
-or polynomially many recombining paths. The
-[cubic T-history theorem](research/depth/CUBIC_T_HISTORY.md) removes
-quadratic hidden directions from this interference count. The admissible
-width still permits a fixed number of layers to carry square-root-scale
-interference. Extending either record requires a bound on coherent
-cancellation across multiple unrestricted changes of basis.
-
+Pilot the [two-wide-layer reduction](research/depth/HOPF_RETURN_CONDITIONED_RECORD.md)
+with the inherited return tests and no exceptional rotations. Bound the signed
+profiles of complete compatible pairs across all representatives. A single
+layer already has $`\Omega(N)`$ bits of response data across arbitrary next
+layers, even with a dirty Bell projector. Counting the compatible components
+also fails: exponentially many exact inverse matches give the same identity
+target. Keep complete return and coherent signed amplitudes in the record.
 The [zero-clean transfer](research/depth/PINCHED_POLAR_SIGN_PROMOTION.md)
-allows a lower bound for literal signs at any fixed error just above
-$`1/64`$ to transfer to both initialized-frame families. The
-[route register](research/ROUTE_DECISIONS.md#lower-scouts-and-settled-earlier-questions)
-holds the earlier geometries and counterexamples.
+can use the corresponding literal-sign lower bound just above $`1/64`$.
 
 ### Work cycle and decision points
 
