@@ -233,6 +233,16 @@ retains promotion, indicator-nullity, Fourier-word and occupied-center
 fixtures; its half-amplitude screen uses the retained two-layer theorem
 without an extra native fixture.
 
+
+### Returned-circuit depth profiles and sparse frames
+
+| Result | Proof and executable evidence | Scope |
+| --- | --- | --- |
+| Seven-layer real floor and exact Clifford resynthesis | [Paired proof](../../research/depth/REAL_PAIRED_LIFT_REJECTION.md), [resynthesis](../../research/depth/CLIFFORD_COUNT_AT_SQUARE_ROOT_WIDTH.md), [replays](../../scripts/certificates/native_depth_frontier/) | Local exact inequalities, literal rotations and elementary Clifford frames. The all-size bounds are analytic. |
+| Layerwise return pressure | [Novelty](../../research/depth/ALL_BANK_NOVELTY_RETURN.md), [three-layer distribution](../../research/depth/THREE_BULK_BANK_RETURN.md), [replays](../../scripts/certificates/three_bank_return/) | Restricted Walsh norms, occupied trace comparisons, contraction and counting at the stated budget. |
+| Compatible signed profiles and key limits | [Continuation records](../../research/depth/HOPF_RETURN_CONDITIONED_RECORD.md), [bent states](../../research/depth/TWO_BANK_BENT_STATE_OBSTRUCTION.md), [dirty keys](../../research/depth/DIRTY_KEY_JOINT_OPERATOR.md), [replays](../../scripts/certificates/returned_sign_profiles/) | Physical one-bank matching, signed returned blocks, analytic product-input limits, basis-transition depth and affine no-hit tests. |
+| Sparse support and precision sources | [Support compression](../../research/depth/POLYNOMIAL_FEATURE_COMPRESSION.md), [exact-return rotation](../../research/depth/EXACT_RETURN_LINEAR_CLEAN_ROTATIONS.md), [replays](../../scripts/certificates/sparse_frames/) | Bounded feature shears, sparse forest factors, exact dyadic rotations and code return. The clean budget of the precision source is part of its scope. |
+
 ## Catalogue index
 
 | Material | Entry point | Scope |

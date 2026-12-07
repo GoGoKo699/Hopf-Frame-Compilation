@@ -33,7 +33,7 @@ evaluation, without an efficient-preprocessing claim.
 | General depth upper | R96 at all precisions. R99–R102 and [R104](../research/depth/EXACT_KEY_COVER_PRECISION.md) improve the precision term at the same budgets. R104 gives sublinear additive depth through $`L=o(N)`$ in its high-precision range. |
 | Precision-dominated depth | [R103](../research/depth/PRECISION_COUNT_DEPTH_TRADEOFF.md) matches R96 at $`L\ge N`$ with one clean input and $`T=O(L)`$. [R105](../research/depth/CLEAN_SPACE_PRECISION_DEPTH.md#structured-coarse-prefix) reaches polylogarithmic depth using nearly linear clean space, with the same count and dirty width. It comes within a logarithmic factor of R103 up to $`t=L/P(n)`$ for a fixed polynomial. |
 | Selected Result D | R79 remains the selected all-precision count/depth theorem |
-| Optimal large-width depth | At error $`1/64`$ and one clean input, the [signed two-bank law](../research/depth/TWO_BANK_SIGNED_LAW.md#depth-floors) gives worst-case lower bounds of six layers for real frames and seven for phase-dressed frames at arbitrary finite width and counts. Both have an $`O(\log n)`$ upper bound at sufficient square-root dirty width. The asymptotic optimum is open. |
+| Optimal large-width depth | At error $`1/64`$ and one clean input, [paired real-block rejection](../research/depth/REAL_PAIRED_LIFT_REJECTION.md) gives a seven-layer worst-case floor for both families at arbitrary finite width and counts. The upper is $`O(\log n)`$ at sufficient square-root dirty width with square-root T-count and sharp $`\Theta(N/n)`$ worst-case [Clifford count](../research/depth/CLIFFORD_COUNT_AT_SQUARE_ROOT_WIDTH.md). The depth optimum is open. |
 | Main constructive question | A sublogarithmic complete indicator or coherent signed-gap source at fixed accuracy. The [work checkpoint](../WORKSPACE.md#main-unfinished-route-and-exact-missing-operation) gives the current mechanism-selection gates and fully recovered cost criteria. |
 | General lower question | A growing native T-depth bound on the prescribed complete-frame family, allowing parameter-specific compilation, arbitrary Clifford interlayers and the admitted dirty width |
 
@@ -289,14 +289,14 @@ frame-depth lower bound or a theorem about initialized-clean sources.
 ## Constant-depth frontier
 
 <a id="one-clean-six-layer-lower-bound-for-complex-frames"></a>
+<a id="one-clean-floors-of-six-real-and-seven-complex-layers"></a>
 
-### One-clean floors of six real and seven complex layers
+### One-clean floors of seven layers for both families
 
-The [signed law](../research/depth/TWO_BANK_SIGNED_LAW.md#depth-floors)
-applies for all sufficiently large n and reuses the [R106 certificate](../research/depth/CHOI_SIX_LAYER_LOWER_BOUND.md#exact-local-certificate).
-[Selector packing](../research/depth/SELECTOR_MAGNITUDE_PACKING.md) gives
-a sufficient record question for growing depth. [Sign-frame path records](../research/depth/SIGN_FRAME_PATH_RECORDS.md)
-give logarithmic depth in the stated factorization.
+The [paired real-block proof](../research/depth/REAL_PAIRED_LIFT_REJECTION.md)
+uses the [signed two-bank law](../research/depth/TWO_BANK_SIGNED_LAW.md) to exclude
+six layers for some real and phase-dressed frames for all sufficiently large n.
+[Dense signed Choi packing](../research/depth/FULL_SIGN_CHOI_PACKING.md) sets the growing-depth record target.
 
 ### Zero-clean error floors and fixed-clean thresholds
 

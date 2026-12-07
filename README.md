@@ -160,12 +160,14 @@ T=O(\sqrt{NL}+L+NL/b),\qquad G=O(NL).
 It retains one clean qubit, $`b\ge17B`$, every integer $`n\ge1,L\ge6`$,
 and full initialized-isometry error at most $`2^{-L}`$.
 At error $`1/64`$ with one clean qubit, the
-[signed two-bank theorem](research/depth/TWO_BANK_SIGNED_LAW.md#depth-floors)
-gives worst-case lower bounds of six native T layers for real frames and
-seven for phase-dressed complex frames, for sufficiently large n. These
-hold at arbitrary finite dirty width and gate counts. At square-root dirty
-width, R96 gives an $`O(\log n)`$ upper bound for both families, and
-optimal asymptotic depth remains open. R79 is selected Result D.
+[paired real-block proof](research/depth/REAL_PAIRED_LIFT_REJECTION.md) gives
+worst-case lower bounds of seven native T layers for both real and
+phase-dressed complex frames, for sufficiently large n at arbitrary finite
+dirty width and gate counts. At sufficient square-root dirty width, R96 gives
+an $`O(\log n)`$ depth upper bound. [Clifford resynthesis](research/depth/CLIFFORD_COUNT_AT_SQUARE_ROOT_WIDTH.md)
+sharpens the simultaneous elementary Clifford count to $`\Theta(N/n)`$ in
+the worst case at square-root dirty width and T-count. Optimal asymptotic
+T-depth remains open. R79 is selected Result D.
 
 The [resource frontier](docs/OPEN_PROBLEM.md#large-width-t-depth) gives the
 sharper precision bounds, the regime of matching depth, and the effect of allowing

@@ -336,7 +336,7 @@ task-level result. Two additional resource points remain separate from C:
 | Resource point | Current guarantee |
 |---|---|
 | $`\eta=2^{-N},a=2,b=N+n+7,n\ge3`$ | $`2N-1\le T^\star\le O(N)`$ for complete real and phase-dressed complex magnitude frames |
-| Fixed accuracy, $`a=1`$, sufficient $`b=\Theta_\eta(\sqrt N)`$ | At error $`1/64`$ and large n, the [signed two-bank law](research/depth/TWO_BANK_SIGNED_LAW.md#depth-floors) gives worst-case floors of six real and seven phase-dressed layers at arbitrary width and counts. |
+| Fixed accuracy, one clean | [Seven-layer floor for both families](research/depth/REAL_PAIRED_LIFT_REJECTION.md) at error $`1/64`$, arbitrary finite width and gate counts. |
 
 The [two-clean endpoint](research/endpoint/GROWING_SOURCE_COMPILER.md#9-complex-magnitude-endpoint)
 saves one dirty qubit for the complex frame at $`L=N`$. The
