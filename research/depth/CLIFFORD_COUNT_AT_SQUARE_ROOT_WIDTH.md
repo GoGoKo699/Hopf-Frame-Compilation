@@ -49,6 +49,14 @@ Pad circuits at smaller allocations to q_max=n+1+ceil(K sqrt(N)) to count all ac
 
 The resynthesis means that at the stated width and T cap, the requirement of a fixed C_G N does not further restrict which targets can be realized at any given physical T-depth, for sufficiently large n. Any circuit obtained without charging Cliffords has an exact replacement costing O_{K,C_T}(N/n). This isolates the mathematical depth question from elementary Clifford synthesis while strengthening its simultaneous ledger.
 
+## Arbitrary pure-state preparation at fixed accuracy
+
+Let $`N=2^n`$ and fix vector-norm error $`0\lt\eta\le 1/64`$ independent of n. Every complex n-qubit pure state admits a measurement-free Clifford+T preparation using $`O_\eta(\sqrt N)`$ T gates and $`O_\eta(N/n)`$ total elementary gates in the same circuit. It starts from all zeros, uses $`O_\eta(\sqrt N)`$ initialized ancillas and returns them exactly to zero. This answers the simultaneous-count question in the Discussion of [Gosset, Kothari and Wu (GKW), *Quantum state preparation with optimal T-count*](https://arxiv.org/pdf/2411.04790v3#page=7).
+
+GKW Theorem 1.1 supplies a circuit on $`q=n+a`$ wires with $`a,t=O_\eta(\sqrt N)`$. Its output is exactly $`|\widetilde\psi\rangle|0^a\rangle`$ with $`\|\widetilde\psi-\psi\|_2\le\eta`$. Pad to $`q=\Theta_\eta(\sqrt N)`$ if needed. The [interlayer resynthesis above](#claim) implements the identical unitary with the same t and $`O((q^2+qt)/\log(q+2))=O_\eta(N/n)`$ elementary Clifford gates. Adding t preserves the total order.
+
+Both orders are worst-case optimal. GKW Theorem 4.1 gives the T-count lower bound. For total gates, any s-gate word touches at most $`2s`$ ancillas. Relabel them by first use, so at most $`2^{O((s+1)\log(n+s+2))}`$ words of length at most s remain over the fixed elementary alphabet. Each pure output covers at most $`\eta^{2(N-1)}`$ of Haar measure. Indeed, vector error at most $`\eta`$ implies squared overlap at least $`1-\eta^2`$, whose Haar tail is $`(\eta^2)^{N-1}`$. Covering all states forces $`s=\Omega(N/n)`$, even with arbitrary initialized workspace.
+
 ## Reproduction
 
 From the repository root, run:
