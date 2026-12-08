@@ -3,8 +3,9 @@
 <a id="mandate"></a>
 
 Work only in **GoGoKo699/Hopf-Frame-Compilation**. Modification and merge
-are authorized. The destination is optimal general native T-depth for complete
-Hopf frames, with simultaneous count, width, precision and work return.
+are authorized. The sole active question is whether every complete real or
+phase-dressed complex magnitude frame on $`n`$ qubits admits $`o(\log n)`$
+native T-depth at the fixed accuracy, gate counts and workspace below.
 Manuscript drafting and the changed-decoder supplement are separate tasks.
 
 This checkpoint owns the current question and next action. Use the proof homes for derivations and the route register for reopening conditions.
@@ -18,12 +19,10 @@ raise the real floor from six to seven using [PR #304's signed law](research/dep
 [Exact Clifford resynthesis](research/depth/CLIFFORD_COUNT_AT_SQUARE_ROOT_WIDTH.md)
 settles the simultaneous Clifford order at square-root allocation.
 
-The next lower-bound step is to describe the **logical profiles of representative
-completed two-wide-layer circuits**. A [prefix record given the actual compatible
-continuation](research/depth/HOPF_RETURN_CONDITIONED_RECORD.md) is already short in
-several regimes. The representative profiles across compatible completions still
-need a joint bound. The constructive target remains a shallow complete indicator with
-[paid transfer](research/depth/NORMALIZED_INDICATOR_TRANSFER.md).
+Start with the [complete indicator](research/depth/NORMALIZED_INDICATOR_TRANSFER.md).
+Can a one-clean decision read an arbitrary addressed bit coherently and still
+beat logarithmic depth after amplification, output and work return? A direct
+full-frame construction at the same budgets also answers the question.
 
 <a id="current-depth-frontier"></a>
 
@@ -35,18 +34,23 @@ for sufficiently large n at arbitrary finite width and counts. With $`N=2^n`$
 and sufficient square-root dirty width, [R96](research/depth/ALL_PRECISION_LINEAR_DEPTH.md)
 gives $`O(\log n)`$ depth and $`T=O(\sqrt N)`$. The [sharp simultaneous Clifford
 order](research/depth/CLIFFORD_COUNT_AT_SQUARE_ROOT_WIDTH.md) is $`\Theta(N/n)`$.
-The asymptotic depth optimum is open. [R79](manuscript/PUBLICATION_SCOPE.md)
-is selected Result D. See the [resource frontier](docs/OPEN_PROBLEM.md#large-width-t-depth).
+For a [real family with shared rotations](docs/OPEN_PROBLEM.md#complete-real-frames-with-shared-rotations),
+two angles per lower level indexed by the first address bit already give
+$`O(\log\log n)`$ depth. The general target allows independent angles at
+every node and arbitrary leaf phases in the complex family.
+[R79](manuscript/PUBLICATION_SCOPE.md) is selected Result D.
 
 <a id="main-unfinished-route-and-exact-missing-operation"></a>
 
 ## Research plan: prove a complete decision mechanism before extending a word
 
-The first constructive milestone is general fixed-accuracy depth $`o_L(\log n)`$
-at one clean input and square-root dirty width, retaining $`T=O_L(\sqrt N)`$,
-$`G=O_L(N)`$ and the complete return contract. Optimal depth remains the destination;
-a growing lower bound is an independent way to narrow that gap.
-The precision and larger-clean results retain their separate parameter regimes.
+Completion means $`o(\log n)`$ T-depth at full-frame error $`1/64`$, with one
+clean input, $`O(\sqrt N)`$ dirty qubits, $`O(\sqrt N)`$ T gates and
+$`O(N/n)`$ elementary Cliffords on the same circuit. The exact Clifford
+rewrite above supplies the Clifford budget at that width and T-count with
+no extra T rounds. A worst-case logarithmic obstruction under these budgets
+would also settle the question.
+
 For the [joint dirty-key operation](research/depth/DIRTY_KEY_JOINT_OPERATOR.md),
 change the intermediate basis dynamics or synthesize a complete recovery whose
 output no longer exposes the exact select predicate.
@@ -121,13 +125,17 @@ $`2^{O(s)}`$ resources. Reopen with a public third-root word outside the
 and a paid recurrence. The actual public relative word must meet the
 [component-rank requirement](research/depth/ROBUST_DECISION_BIAS.md#the-same-components-constrain-literal-phase-precision).
 
-### 3. Independent lower bound through a growing number of layers
+<a id="3-independent-lower-bound-through-a-growing-number-of-layers"></a>
+
+### 3. Lower bounds on the same depth question
 
 Start with [dense signed Choi packing](research/depth/FULL_SIGN_CHOI_PACKING.md).
 There are $`M=N/4`$ independent real sign bits. An $`o(N)`$-bit description at
 RMS error $`1/(1024\sqrt M)`$ for each fixed depth would prove unbounded depth
 for both families. Uniform control through $`d\le c\log\log n`$ would give
-$`\Omega(\log\log n)`$. The [smaller selector test](research/depth/SELECTOR_MAGNITUDE_PACKING.md)
+$`\Omega(\log\log n)`$, which is compatible with a sublogarithmic compiler.
+Use such an intermediate bound to test which mechanisms can reach the target.
+The [smaller selector test](research/depth/SELECTOR_MAGNITUDE_PACKING.md)
 remains available at its own magnitude precision and support scale.
 
 Pilot the [two-wide-layer reduction](research/depth/HOPF_RETURN_CONDITIONED_RECORD.md)

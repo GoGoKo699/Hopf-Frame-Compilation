@@ -10,6 +10,13 @@ matching T-count frontiers with sufficient clean work or one clean qubit,
 and simultaneous count/depth guarantees. Their hypotheses and retained
 corollaries are collected in the [publication scope](manuscript/PUBLICATION_SCOPE.md).
 
+Two results also apply independently of Hopf frames. An [arbitrary addressed
+table of one-qubit gates](manuscript/PUBLICATION_SCOPE.md#a-compiler-capability-beyond-hopf-frames)
+has an optimal worst-case T-count with one clean ancilla. At fixed accuracy,
+[arbitrary pure-state preparation](research/depth/CLIFFORD_COUNT_AT_SQUARE_ROOT_WIDTH.md#arbitrary-pure-state-preparation-at-fixed-accuracy)
+achieves both optimal counts in one circuit, with $`O(\sqrt{2^n})`$ T gates and
+$`O(2^n/n)`$ total elementary gates for an $`n`$-qubit state.
+
 <p align="center">
   <img src="assets/state-vs-frame.svg" width="900" alt="State preparation fixes one column; complete-frame compilation also preserves the designated coordinate-frame columns." />
 </p>
@@ -166,8 +173,9 @@ phase-dressed complex frames, for sufficiently large n at arbitrary finite
 dirty width and gate counts. At sufficient square-root dirty width, R96 gives
 an $`O(\log n)`$ depth upper bound. [Clifford resynthesis](research/depth/CLIFFORD_COUNT_AT_SQUARE_ROOT_WIDTH.md)
 sharpens the simultaneous elementary Clifford count to $`\Theta(N/n)`$ in
-the worst case at square-root dirty width and T-count. Optimal asymptotic
-T-depth remains open. R79 is selected Result D.
+the worst case at square-root dirty width and T-count. Can every complete
+frame achieve $`o(\log n)`$ T-depth with these same resources? This is the
+project's active research question. R79 is selected Result D.
 
 The [resource frontier](docs/OPEN_PROBLEM.md#large-width-t-depth) gives the
 sharper precision bounds, the regime of matching depth, and the effect of allowing

@@ -29,13 +29,14 @@ evaluation, without an efficient-preprocessing claim.
 
 | Question | Strongest established statement or remaining obligation |
 |---|---|
+| **Can every complete frame achieve $`o(\log n)`$ native T-depth?** | For each real or phase-dressed complex magnitude frame, require full-frame error $`1/64`$ including work return, one clean input, $`O(\sqrt N)`$ dirty qubits, $`O(\sqrt N)`$ T gates and $`O(N/n)`$ elementary Cliffords on the same circuit. |
 | Selected count frontier | Results B–C are settled at their stated clean/dirty allocations; the exact-base and banked ranges below remain distinct |
 | General depth upper | R96 at all precisions. R99–R102 and [R104](../research/depth/EXACT_KEY_COVER_PRECISION.md) improve the precision term at the same budgets. R104 gives sublinear additive depth through $`L=o(N)`$ in its high-precision range. |
 | Precision-dominated depth | [R103](../research/depth/PRECISION_COUNT_DEPTH_TRADEOFF.md) matches R96 at $`L\ge N`$ with one clean input and $`T=O(L)`$. [R105](../research/depth/CLEAN_SPACE_PRECISION_DEPTH.md#structured-coarse-prefix) reaches polylogarithmic depth using nearly linear clean space, with the same count and dirty width. It comes within a logarithmic factor of R103 up to $`t=L/P(n)`$ for a fixed polynomial. |
 | Selected Result D | R79 remains the selected all-precision count/depth theorem |
-| Optimal large-width depth | At error $`1/64`$ and one clean input, [paired real-block rejection](../research/depth/REAL_PAIRED_LIFT_REJECTION.md) gives a seven-layer worst-case floor for both families at arbitrary finite width and counts. The upper is $`O(\log n)`$ at sufficient square-root dirty width with square-root T-count and sharp $`\Theta(N/n)`$ worst-case [Clifford count](../research/depth/CLIFFORD_COUNT_AT_SQUARE_ROOT_WIDTH.md). The depth optimum is open. |
-| Main constructive question | A sublogarithmic complete indicator or coherent signed-gap source at fixed accuracy. The [work checkpoint](../WORKSPACE.md#main-unfinished-route-and-exact-missing-operation) gives the current mechanism-selection gates and fully recovered cost criteria. |
-| General lower question | A growing native T-depth bound on the prescribed complete-frame family, allowing parameter-specific compilation, arbitrary Clifford interlayers and the admitted dirty width |
+| General depth at fixed accuracy | At error $`1/64`$ and one clean input, [paired real-block rejection](../research/depth/REAL_PAIRED_LIFT_REJECTION.md) gives a seven-layer worst-case floor for both families at arbitrary finite width and counts. The upper is $`O(\log n)`$ at sufficient square-root dirty width with square-root T-count and sharp $`\Theta(N/n)`$ worst-case [Clifford count](../research/depth/CLIFFORD_COUNT_AT_SQUARE_ROOT_WIDTH.md). |
+| Constructive route | A sublogarithmic complete indicator or coherent signed-gap source at fixed accuracy. The [work checkpoint](../WORKSPACE.md#main-unfinished-route-and-exact-missing-operation) gives the current mechanism-selection gates and fully recovered cost criteria. |
+| Lower-bound route | A worst-case $`\Omega(\log n)`$ bound at the admitted budgets would rule out the target. Smaller growing bounds can narrow the interval. Allow parameter-specific circuits and arbitrary Clifford interlayers. |
 
 <a id="precision-uniform-two-clean-count"></a>
 <a id="precision-uniform-one-clean-count"></a>
@@ -132,8 +133,7 @@ simultaneously: $`T^\star=\Theta(NL/b)`$ and
 $`D_T^\star=\Theta(NL/b^2)`$. Its high-precision branch has
 $`D_T=O(NL/b^2+L)`$ when $`L\gt N/n^2`$.
 
-The [depth catalogue](../research/README.md#large-workspace-t-depth)
-indexes the earlier theorem and component proofs.
+The [depth catalogue](../research/README.md#large-workspace-t-depth) indexes the earlier theorem and component proofs.
 
 ### Complete real frames with shared rotations
 
