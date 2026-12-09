@@ -22,6 +22,64 @@ Let $`Z(a)_{i,S}=\sum_{R\subseteq S, |R|=i}a_R`$. At each S multiply the rank-co
 
 Use arbitrary dirty rank banks $`A_*,B_*,D_*`$. XORing $`Z(a)`$ into $`A_*`$ costs $`O((p+1)^2 m)`$ CNOTs by inverse butterfly on each rank bank, one rank-matched copy per original coefficient, and a forward butterfly. Likewise for B. A fixed native CCZ batch updates $`D_*`$ by the rankwise product of its current $`A_*,B_*`$. Visit this batch at four corners of the two linear additions and undo both additions. The unknown rank bank values cancel, leaving just D in $`D_*`$. Denote the resulting exact returned toggle by U. For extraction let L XOR the desired ranked inverse zeta output from $`D_*`$ into Y. To emit L, apply a butterfly on each rank of $`D_*`$, copy the matching rank for each S, and undo the butterfly. The chronological word $`L,U,L,U^\dagger`$ adds exactly the desired convolution to Y and restores $`D_*`$, including its original unknown value. Return the original group basis by actual inverse Clifford butterflies. All T gates are in eight fixed residue-stage CCZ batches per convolution, with separate masks for simultaneous monomials. They never require an initialized register. The refined count bounds hold for all three gate/width budgets and the improvement is in the discovery volume, with no additional asymptotic sequential-depth claim.
 
+## A returned masked unit suffices
+
+Use the same algebra in its squarefree basis, with
+$`R_p=\mathbb F_2[t_1,\ldots,t_p]/(t_1^2,\ldots,t_p^2)`$ and
+$`t_S=\prod_{i\in S}t_i`$. For an augmentation vector
+$`v=\sum_{S\ne\varnothing}v_St_S`$, define the HRT unit
+$`u(v)=1+F(v)=\prod_{S\ne\varnothing}(1+t_S)^{v_S}`$.
+Each factor squares to one, so $`u(v+v')=u(v)u(v')`$ and
+$`u(v)^2=1`$. Write the public program as $`s(x)=\sum_i x_it_i`$.
+
+Suppose two native words $`E_s,E_0`$ add respectively
+$`u(m(w)+s(x))`$ and $`u(m(w))`$ into an arbitrary coefficient bank,
+with ideal return of the address, clean inputs and all work. Here $`w`$
+denotes arbitrary borrowed basis labels and $`m(w)`$ is an augmentation
+vector independent of the old coefficient bank. Both words must use the
+same mask function on the same input work and fit the same fixed clean
+allocation. The zero program must be an actual callable word on that
+allocation, for example by specializing a circuit's external program
+controls. Allow initialized-isometry error $`\epsilon\le1/256`$ per word.
+
+Use independent dirty banks A and B. In the four-corner word above let V
+be $`E_s`$ acting on A and W be $`E_0`$ acting on B, both using the same work
+$`w`$. The unchanged corners with C add the ring product into Y. Thus the
+net update of Y in the squarefree basis is
+
+```math
+u(m(w)+s(x))u(m(w))=u(s(x))=\prod_{i:x_i=1}(1+t_i).
+```
+
+The ideal word returns A, B and all source work. Since
+$`1+t_i=e_{\{i\}}`$ in the group basis, the displayed product
+is exactly $`e_x`$. Place the fixed zeta basis change and its inverse
+around the word on Y. This produces the complete indicator on an
+arbitrary bank. The column identity holds coherently, including arbitrary
+dirty inputs entangled with references.
+
+Let J append the fixed clean inputs, U be an actual source word and Q its
+ideal returned action. The identity
+$`U^\dagger J-JQ^\dagger=U^\dagger(JQ-UJ)Q^\dagger`$ gives the same error for
+the actual adjoint. Hybrid over the four visits gives $`4\epsilon\le1/64`$
+on the whole initialized input code. If each word instead has a uniform
+initialized-isometry comparison to a consuming action with the correct
+visible updated bank, use the compute-copy-uncompute adapter separately
+for each program. This uses eight visits and suffices at
+$`\epsilon\le1/512`$, with the same mask function of the original work.
+
+The algebra adds constant native T-depth and
+$`O((p+1)^2 2^p)`$ arithmetic volume in T-count, width and Cliffords by
+ranked convolution. A fixed singly exponential discovery envelope for
+the source therefore suffices. With a fixed number of clean inputs, the
+normalization below and the [fixed-stage frame transfer](ITERATED_QUERY_FRAME_TRANSFER.md#4-approximate-read-only-indicator-premise-at-square-root-dirty-width)
+give full-frame $`o(\log n)`$ depth from source depth $`o(\log p)`$ at the
+stated fixed source tolerance. The exact constant-depth case gives
+$`O(\log^* n)`$ via the iterated transfer. The
+[Clifford resynthesis](CLIFFORD_COUNT_AT_SQUARE_ROOT_WIDTH.md) supplies
+the simultaneous $`O(N/n)`$ elementary Clifford budget at square-root
+width and T-count. The native masked source is the remaining premise.
+
 ## Optional constant-error sharpening with an arbitrary dirty signal qubit
 
 Let E' be the above read-only-address implementation at error ε'≤1/16. Use a private indicator bank A rather than the user's bank. With user bank Y temporarily in its Fourier basis, put $`B_Y=(-1)^{A\cdot Y}`$ and $`F=(E\prime)^\dagger B_Y E\prime B_Y`$. On a fixed x,Y sector the actual F is a unitary on private work and its full operator error from $`(-1)^{Y_x} I`$ is at most 2ε'. The external x and Y remain read-only, even if E' changes its own indicator bank internally. A control c of F is exact with the same unconditionally applied E' and actual inverse and the two controlled B_Y phases. Each controlled B_Y is a fixed chronological batch of dirty-mask CCZs. The source and its actual inverse run unconditionally.
