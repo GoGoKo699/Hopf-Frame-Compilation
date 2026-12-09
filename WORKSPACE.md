@@ -14,167 +14,88 @@ This checkpoint owns the current question and next action. Use the proof homes f
 
 ## Current checkpoint
 
-[Paired dirty lifts and real-block rejection](research/depth/REAL_PAIRED_LIFT_REJECTION.md)
-raise the real floor from six to seven using [PR #304's signed law](research/depth/TWO_BANK_SIGNED_LAW.md).
-[Exact Clifford resynthesis](research/depth/CLIFFORD_COUNT_AT_SQUARE_ROOT_WIDTH.md)
-settles the simultaneous Clifford order at square-root allocation.
-
-Start with the [complete indicator](research/depth/NORMALIZED_INDICATOR_TRANSFER.md).
-Can a one-clean decision read an arbitrary addressed bit coherently and still
-beat logarithmic depth after amplification, output and work return? A direct
-full-frame construction at the same budgets also answers the question.
+The [masked-unit reduction](research/depth/NORMALIZED_INDICATOR_TRANSFER.md#a-returned-masked-unit-suffices)
+turns a returned masked lookup into the complete indicator. It cancels the mask
+using the same arbitrary work at the supplied program and at program zero.
+The missing step is a physical source at sublogarithmic native depth. The
+[feedback and recovery checks](research/ROUTE_DECISIONS.md#stopped-source-words)
+identify where the tested layouts fail.
 
 <a id="current-depth-frontier"></a>
 
 ## Destination and strongest established statements
 
-At error $`1/64`$ with one clean input, both families have a
-[seven-layer worst-case floor](research/depth/REAL_PAIRED_LIFT_REJECTION.md)
-for sufficiently large n at arbitrary finite width and counts. With $`N=2^n`$
-and sufficient square-root dirty width, [R96](research/depth/ALL_PRECISION_LINEAR_DEPTH.md)
-gives $`O(\log n)`$ depth and $`T=O(\sqrt N)`$. The [sharp simultaneous Clifford
-order](research/depth/CLIFFORD_COUNT_AT_SQUARE_ROOT_WIDTH.md) is $`\Theta(N/n)`$.
-For a [real family with shared rotations](docs/OPEN_PROBLEM.md#complete-real-frames-with-shared-rotations),
-two angles per lower level indexed by the first address bit already give
-$`O(\log\log n)`$ depth. The general target allows independent angles at
-every node and arbitrary leaf phases in the complex family.
-[R79](manuscript/PUBLICATION_SCOPE.md) is selected Result D.
+For $`N=2^n`$, the target is $`o(\log n)`$ native T-depth at full-frame
+operator error $`1/64`$, with one clean input, $`O(\sqrt N)`$ dirty qubits,
+$`O(\sqrt N)`$ T gates and $`O(N/n)`$ elementary Cliffords on the same
+circuit. Preserve the joint action on every logical input and arbitrary
+dirty work, including work entangled with a reference.
+
+[R96](research/depth/ALL_PRECISION_LINEAR_DEPTH.md) gives the
+$`O(\log n)`$ upper bound at square-root dirty width and T-count.
+[Exact Clifford resynthesis](research/depth/CLIFFORD_COUNT_AT_SQUARE_ROOT_WIDTH.md)
+supplies the simultaneous Clifford budget. The
+[resource frontier](docs/OPEN_PROBLEM.md#current-status) records the finite
+worst-case floor and the structured families.
 
 <a id="main-unfinished-route-and-exact-missing-operation"></a>
+<a id="research-plan-prove-a-complete-decision-mechanism-before-extending-a-word"></a>
+<a id="1-main-construction-select-a-mechanism-at-its-recovered-cost"></a>
 
-## Research plan: prove a complete decision mechanism before extending a word
+## Next task: implement a returned masked unit
 
-Completion means $`o(\log n)`$ T-depth at full-frame error $`1/64`$, with one
-clean input, $`O(\sqrt N)`$ dirty qubits, $`O(\sqrt N)`$ T gates and
-$`O(N/n)`$ elementary Cliffords on the same circuit. The exact Clifford
-rewrite above supplies the Clifford budget at that width and T-count with
-no extra T rounds. A worst-case logarithmic obstruction under these budgets
-would also settle the question.
+For p address bits, find a native word that adds the HRT unit
+$`1+F(m(w)+s(x))`$ to an arbitrary coefficient bank, with
+$`s(x)=\sum_i x_i t_i`$ and $`F`$ the inverse HRT logarithm. Its zero-program
+companion must use the same arbitrary input work $`w`$ and same mask
+$`m(w)`$. The [source contract](research/depth/NORMALIZED_INDICATOR_TRANSFER.md#a-returned-masked-unit-suffices)
+requires $`o(\log p)`$ depth, a fixed number of clean inputs, a fixed
+$`2^{O(p)}`$ discovery budget and initialized-isometry error at most
+$`1/256`$ per returned word. It gives the corresponding tolerance for
+a consuming word.
 
-For the [joint dirty-key operation](research/depth/DIRTY_KEY_JOINT_OPERATOR.md),
-change the intermediate basis dynamics or synthesize a complete recovery whose
-output no longer exposes the exact select predicate.
-
-### 1. Main construction: select a mechanism at its recovered cost
-
-The [one-clean decision interface](research/depth/PRESCRIBED_SCALAR_TABLES.md#one-clean-decision-source)
-allows raw garbage, nonflat accepted spectra and nonzero marked acceptance.
-For a programmable bank, its sufficient premise is
-$`[M_p,\Omega]=0`$ and $`\Omega M_p\succeq\gamma(p)I`$, where
-$`M_p=J^\dagger V_p^\dagger Z_cV_pJ`$ and $`\Omega=(-1)^{Y_x}`$.
-The sign and margin must hold on the entire initialized code, with arbitrary
-principal work and references. Computational-basis bias is insufficient.
-
-Same-signal sharpening, bank Hadamards and the paid one-clean vector promotion
-give a complete indicator. At fixed tolerance, the sufficient recovered-depth
-criterion is
-
-```math
-\gamma(p)^{-1}\bigl[d_V(p)+1+\log(1/\gamma(p))\bigr]=o(\log p).
-```
-
-Use the [fixed singly exponential source contract](research/depth/POLYNOMIAL_OVERHEAD_INDICATOR_FUSION.md#fixed-singly-exponential-source-overhead)
-with a common exponent across tolerances. Charge native signal accuracy before recovery.
-
-The [three-stage family](research/depth/BANK_COUPLED_SELECTOR_DYNAMICS.md#single-hole-signed-gap)
-stays stopped. Reopen with a changed complete work operator or a
-uniformly separating recovery within the source budget.
-
-The bounded alternative is a **prescribed-table** decision retaining
-$`T,w=O(2^{a/2})`$ and $`G=O(2^a)`$ after recovery. At constant gap
-the [square-root transfer](research/depth/PRESCRIBED_SCALAR_TABLES.md#square-root-width-signed-gap-transfer)
-accepts depth $`O(\log a/\log\log a)`$. The
-[complete root commutator](research/depth/PRESCRIBED_SCALAR_TABLES.md#root-commutator-readout)
-sets the full-space error by the forbidden root-X block, without a
-promise on the work state. The tested classical, Clifford-fiber, and
-single-Fourier graph words retain the old address cost. A single fixed interior with
-[short endpoint descriptions](research/depth/PRESCRIBED_SCALAR_TABLES.md#table-dependent-gaussian-endpoints)
-fails with table-dependent Gaussian boundaries. Test joint address and
-work action. A two-band Clifford-seed copy needs a
-[shared dressed span](research/depth/CLIFFORD_SEED_COPY_STRUCTURE.md#two-copy-band-dressed-intersection)
-and correct literal endpoint signs.
-
-For an alternative programmable source, use the
-[partial particle–hole criterion](research/depth/BANK_MOTION_WALSH_INDICATOR.md#partial-particle-hole-determinant).
-A real mode word can move modes internally. Its restriction to the modes
-selected by the bank must have the correct orientation, and the sum of
-its final cross-block principal angles must be uniformly small.
-Give an actual bank-dependent candidate and check both orientations
-on the same address with opposite selected bits. The unchanged
-bank-independent one-mode lift would need a trace-norm certificate.
-The [character-access results](research/depth/BANK_MIXING_AND_LOOKUP_PHASE.md#coherent-bank-character-queries)
-give a separate test of work-mask multiplicities, and the two-visit
-escape still owes the two addressed translations at improved depth.
-
-The [reference-side triangle](research/depth/BOUNDED_DENSITY_DEPTH.md#signed-carleson-paraproduct)
-has constant call multiplicity. Its [reverse](research/depth/BOUNDED_DENSITY_DEPTH.md#reverse-triangle-contains-complete-frame)
-contains a complete frame for a fixed balanced reference. Test a joint
-assembly or a reference that changes with the bottom choice.
-In marker coordinates, the [heavy-path adapter](research/depth/WEIGHTED_CHAIN_FACTORIZATION.md#reversible-logical-marker-pair-adapter)
-pays pair relabeling at $`O(\log n)`$ depth. Preparing the two
-overlap sources, in particular the coherent depth choice for deep
-markers, is the next operation. A separate exact gap-one validity
-test would already read an arbitrary table.
-
-### 2. Phase synthesis stays paused under its specific reopening condition
-
-The [two fixed angles](research/depth/COHERENT_COUNTER_SOURCE.md#a-finite-angle-precision-target-suffices)
-require error $`2^{-s}`$, zero clean inputs, depth $`o(\log(s+2))`$ and
-$`2^{O(s)}`$ resources. Reopen with a public third-root word outside the
-[screened phase gauge](research/depth/COHERENT_COUNTER_SOURCE.md#public-phase-gauge-screens)
-and a paid recurrence. The actual public relative word must meet the
-[component-rank requirement](research/depth/ROBUST_DECISION_BIAS.md#the-same-components-constrain-literal-phase-precision).
-
-<a id="3-independent-lower-bound-through-a-growing-number-of-layers"></a>
-
-### 3. Lower bounds on the same depth question
-
-Start with [dense signed Choi packing](research/depth/FULL_SIGN_CHOI_PACKING.md).
-There are $`M=N/4`$ independent real sign bits. An $`o(N)`$-bit description at
-RMS error $`1/(1024\sqrt M)`$ for each fixed depth would prove unbounded depth
-for both families. Uniform control through $`d\le c\log\log n`$ would give
-$`\Omega(\log\log n)`$, which is compatible with a sublogarithmic compiler.
-Use such an intermediate bound to test which mechanisms can reach the target.
-The [smaller selector test](research/depth/SELECTOR_MAGNITUDE_PACKING.md)
-remains available at its own magnitude precision and support scale.
-
-Pilot the [two-wide-layer reduction](research/depth/HOPF_RETURN_CONDITIONED_RECORD.md)
-with the inherited return tests and no exceptional rotations. Bound the signed
-profiles of complete compatible pairs across all representatives. A single
-layer already has $`\Omega(N)`$ bits of response data across arbitrary next
-layers, even with a dirty Bell projector. Counting the compatible components
-also fails: exponentially many exact inverse matches give the same identity
-target. Keep complete return and coherent signed amplitudes in the record.
-The [zero-clean transfer](research/depth/PINCHED_POLAR_SIGN_PROMOTION.md)
-can use the corresponding literal-sign lower bound just above $`1/64`$.
+For a new candidate, state how its physical layout pays the feedback
+normalization or how its full input-output amplitudes establish the
+visible lookup before recovery. Charge the actual adjoints, all
+recovery and every borrowed register. A pass is an all-size source
+with the stated depth and operator contract.
 
 ### Work cycle and decision points
 
-1. Before extending a route, specify one candidate's full operator or record, allocation, valid parameter range and source of scaling gain. Check its reopening condition in the route register.
-2. Derive an all-size operator or covering estimate and its paid resource/error bounds. For a recursive proposal, inspect two symbolic levels before assuming it iterates. Use small exact fixtures to test specific identities or counterexamples.
-3. Audit the complete native costs, actual inverse and arbitrary dirty/reference action. A successful component must pass the existing full-frame transfer at its actual requested tolerance.
-4. Choose explicitly: continue a qualifying mechanism, revise a concrete failed premise, or retire the candidate. Keep the joint construction and lower-bound investigations independent of the phase outcome.
-5. Integrate only established results and decision-relevant failures in their existing homes, run the required checks, and replace this checkpoint with the next unpaid operation.
+1. Specify the physical word, its input and output registers, and the operation that could improve the depth scaling.
+2. Check the first unresolved operator identity on arbitrary inputs. Use a finite fixture when it can identify a concrete failure.
+3. If the same deficit recurs, use the [recorded reopening condition](research/ROUTE_DECISIONS.md#stopped-source-words) to decide whether a changed mechanism is warranted.
 
 <a id="the-two-useful-source-interfaces"></a>
 <a id="other-retained-results-and-alternatives"></a>
 
-### Choose a complete source interface
+### Retained routes
 
-| Alternative entry point | First operation to establish |
-| --- | --- |
-| [Complete indicator](research/depth/NORMALIZED_INDICATOR_TRANSFER.md) | Toggle the addressed bit on an arbitrary dirty bank in sublogarithmic native depth at error $`1/64`$, with a fixed number of initialized bits and a fixed singly exponential resource envelope. Intermediate address and bank motion are allowed. The transfer pays actual inverses, address and work recovery, precision and native sharing. |
-| [One-clean scalar decision](research/depth/PRESCRIBED_SCALAR_TABLES.md#square-root-width-signed-gap-transfer) | On the entire initialized code, $`M=J^\dagger V^\dagger Z_c VJ`$ needs sign $`D_f\otimes I`$ and a uniform positive gap for any prescribed table f on a bits. Raw garbage is allowed. With $`T,b_{\rm dirty}=O(2^{a/2})`$ and $`G=O(2^a)`$, depth $`O(\log a/\log\log a)`$ suffices at $`b=\lceil K_L\sqrt N\rceil`$. The transfer pays for amplification, promotion and reversal. |
-| [Direct positive-frame construction](research/depth/BOUNDED_DENSITY_DEPTH.md#bounded-density-scalar-transfer) | A paid reference and target-to-reference density in a fixed positive interval give constant scalar-call multiplicity. Extending to general frames must accommodate the [embedded Boolean table](research/depth/BOOLEAN_QUERY_FRAME_REDUCTION.md#near-uniform-positive-frames), already present for strictly positive near-uniform targets. |
-| [Lower bound from complete return](research/depth/TEMPORAL_AXIS_BIAS.md#two-boundary-cones-of-returned-probes) | Compress the completed dense-table contraction at a genuinely noncommuting cut. The [rare cycle](research/depth/ROBUST_DECISION_BIAS.md#rare-cycle-reflection-upper) already has constant depth at fixed error. |
+The [complete indicator](research/depth/NORMALIZED_INDICATOR_TRANSFER.md),
+[one-clean signed-gap source](research/depth/PRESCRIBED_SCALAR_TABLES.md#one-clean-decision-source)
+and [direct frame transfer](research/depth/BOUNDED_DENSITY_DEPTH.md#bounded-density-scalar-transfer)
+remain sufficient interfaces under their stated budgets. The
+[route register](research/ROUTE_DECISIONS.md#find-the-decision-for-the-proposed-operation)
+and [route history](research/ROUTE_HISTORY.md) retain the earlier candidates.
+
+<a id="3-independent-lower-bound-through-a-growing-number-of-layers"></a>
+
+A logarithmic worst-case lower bound at infinitely many sizes would
+settle the same question. The [signed packing](research/depth/FULL_SIGN_CHOI_PACKING.md)
+and [two-wide-layer reduction](research/depth/HOPF_RETURN_CONDITIONED_RECORD.md)
+are available for an argument that controls arbitrary Clifford interlayers.
+The bounded-Pauli-spread obstruction from the read-only session is scoped
+to its spread hypothesis.
 
 ## Stopped routes, reopening conditions and superseded instructions
 
-Look up the proposed operation in [route decisions](research/ROUTE_DECISIONS.md#find-the-decision-for-the-proposed-operation) before revisiting it.
-In particular, check the [separated-block margin](research/depth/PRESCRIBED_SCALAR_TABLES.md#two-address-block-margin) for split-address sources,
-the [Gauss example](research/depth/GAUSS_SUM_QUERY_ENCODING.md#constant-depth-raw-decisions) for basis-only decisions and
-the [sparse-bank dimension bound](research/depth/GATEWISE_READ_ONLY_EQUALITY.md#sparse-code-preprocessing) for preprocessing.
-The register records the excluded class and what would reopen it. Historical session prompts describe earlier work.
+The previous multi-route work plan is superseded by the masked-unit
+task above. Consult the [route register](research/ROUTE_DECISIONS.md#find-the-decision-for-the-proposed-operation)
+for a specific operation and its reopening condition. The
+[fixed-angle phase source](research/depth/COHERENT_COUNTER_SOURCE.md#a-finite-angle-precision-target-suffices)
+still requires a third-root relative word outside the
+[screened phase gauge](research/depth/COHERENT_COUNTER_SOURCE.md#public-phase-gauge-screens)
+and a paid recurrence.
 
 <a id="research-decision-and-stopping-rules"></a>
 <a id="continuing-toward-the-general-answer"></a>
