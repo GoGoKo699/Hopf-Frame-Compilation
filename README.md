@@ -10,12 +10,41 @@ matching T-count frontiers with sufficient clean work or one clean qubit,
 and simultaneous count/depth guarantees. Their hypotheses and retained
 corollaries are collected in the [publication scope](manuscript/PUBLICATION_SCOPE.md).
 
-Two results also apply independently of Hopf frames. An [arbitrary addressed
-table of one-qubit gates](manuscript/PUBLICATION_SCOPE.md#a-compiler-capability-beyond-hopf-frames)
-has an optimal worst-case T-count with one clean ancilla. At fixed accuracy,
-[arbitrary pure-state preparation](research/depth/CLIFFORD_COUNT_AT_SQUARE_ROOT_WIDTH.md#arbitrary-pure-state-preparation-at-fixed-accuracy)
-achieves both optimal counts in one circuit, with $`O(\sqrt{2^n})`$ T gates and
-$`O(2^n/n)`$ total elementary gates for an $`n`$-qubit state.
+## Hopf-independent Clifford+T results
+
+**Arbitrary pure-state preparation with simultaneously optimal gate counts.**
+Let $`N=2^n`$ and fix state-vector error $`0\lt\eta\le1/64`$ independently of
+$`n`$. Every complex $`n`$-qubit pure state admits a single measurement-free
+circuit with $`O_\eta(\sqrt N)`$ T gates and $`O_\eta(N/n)`$ total elementary
+gates. Both orders are worst-case optimal. The circuit starts from all zeros
+and returns its $`O_\eta(\sqrt N)`$ initialized ancillas exactly to zero.
+[State-preparation theorem](research/depth/CLIFFORD_COUNT_AT_SQUARE_ROOT_WIDTH.md#arbitrary-pure-state-preparation-at-fixed-accuracy)
+
+The construction resynthesizes the Clifford interlayers of the optimal
+T-count circuit of Gosset, Kothari and Wu. It reduces their elementary
+Clifford-count bound from $`O_\eta(N)`$ to $`O_\eta(N/n)`$ while preserving
+the literal circuit unitary, T-count and workspace. This answers the
+simultaneous-count question in their Discussion.
+[Gosset–Kothari–Wu, arXiv:2411.04790v3](https://arxiv.org/pdf/2411.04790v3#page=7) ·
+[Exact Clifford interlayer resynthesis](research/depth/CLIFFORD_COUNT_AT_SQUARE_ROOT_WIDTH.md#claim)
+
+**Optimal T-count for one-clean quantum multiplexors.** A quantum multiplexor,
+or uniformly controlled one-qubit gate, applies an arbitrary $`U(2)`$ block
+selected coherently by $`k\ge1`$ address qubits. For $`M=2^k`$ blocks,
+operator error $`0\lt\eta\le1/64`$ and $`L=\lceil\log_2(1/\eta)\rceil`$, one
+clean ancilla and $`b\ge2(L+k+9)`$ dirty ancillas give the matching worst-case
+T-count
+
+```math
+T^\star=\Theta\!\left(\sqrt{ML}+L+\frac{ML}{k+2+b}\right).
+```
+
+The same circuit uses $`O(ML)`$ elementary Cliffords. The error bound
+includes literal phases and joint return of all work, including dirty
+inputs entangled with references. The compiler also gives a one-clean
+arbitrary diagonal unitary theorem with its own dirty-width threshold.
+[Multiplexor and diagonal compiler](docs/ONE_CLEAN_COMPILER.md#7-literal-diagonals-and-complete-one-target-multiplexors) ·
+[Matching count and scope](manuscript/PUBLICATION_SCOPE.md#a-compiler-capability-beyond-hopf-frames)
 
 <p align="center">
   <img src="assets/state-vs-frame.svg" width="900" alt="State preparation fixes one column; complete-frame compilation also preserves the designated coordinate-frame columns." />
@@ -29,7 +58,7 @@ $`O(2^n/n)`$ total elementary gates for an $`n`$-qubit state.
 | [Current depth frontier](docs/OPEN_PROBLEM.md) | Locate the proved resource bounds and the remaining one-clean question |
 | [Research catalogue](research/README.md) | Find the endpoint proof dependencies, earlier constructions, and scoped limits |
 | [Working checkpoint](WORKSPACE.md) | Resume the active research question and its full operator/resource contract |
-| [LLM guide](llms.txt) | Follow the source-of-truth, scope and evidence rules |
+| [LLM guide](llms.txt) | Retrieve the Hopf-independent claims and their canonical proofs |
 
 ## Target and resource contract
 

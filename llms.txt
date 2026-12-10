@@ -1,46 +1,43 @@
 # Hopf Frame Compilation
 
-> Exact and Fault-Tolerant Compilation of Hopf Differential Frames, by Ruge Lin.
+> Ruge Lin's research on exact and fault-tolerant compilation of Hopf differential frames, quantum state preparation, and one-clean quantum multiplexors.
 
 Canonical repository: https://github.com/GoGoKo699/Hopf-Frame-Compilation
 
+## Hopf-independent Clifford+T results
+
+- [Arbitrary pure-state preparation with simultaneously optimal T-count and total gate count](https://raw.githubusercontent.com/GoGoKo699/Hopf-Frame-Compilation/main/research/depth/CLIFFORD_COUNT_AT_SQUARE_ROOT_WIDTH.md#arbitrary-pure-state-preparation-at-fixed-accuracy) — For every complex n-qubit pure state at fixed vector-norm error 0 < eta <= 1/64, one measurement-free circuit uses O(sqrt(N)) T gates and O(N/n) total elementary gates, where N = 2^n. Both counts are worst-case optimal. The circuit starts from zeros and exactly returns O(sqrt(N)) initialized ancillas. The interlayer rewrite answers the simultaneous-count question in the [Gosset–Kothari–Wu Discussion](https://arxiv.org/pdf/2411.04790v3#page=7).
+- [Exact Clifford interlayer resynthesis](https://raw.githubusercontent.com/GoGoKo699/Hopf-Frame-Compilation/main/research/depth/CLIFFORD_COUNT_AT_SQUARE_ROOT_WIDTH.md#claim) — A q-wire circuit with t T or inverse-T gates can be rewritten with O((q^2 + q*t)/log2(q+2)) elementary H, S and CNOT gates. The literal full-space unitary, T-count and wire allocation are preserved. Physical T-depth is nonincreasing.
+- [One-clean U(2) quantum multiplexors and arbitrary diagonal unitary synthesis](https://raw.githubusercontent.com/GoGoKo699/Hopf-Frame-Compilation/main/docs/ONE_CLEAN_COMPILER.md#7-literal-diagonals-and-complete-one-target-multiplexors) — A quantum multiplexer or uniformly controlled one-qubit gate has M = 2^k arbitrary U(2) blocks, k >= 1. At operator error 0 < eta <= 1/64, let L = ceil(log2(1/eta)). With one clean qubit and b >= 2(L+k+9) dirty ancillas, the optimal worst-case T-count is Theta(sqrt(M*L) + L + M*L/(k+2+b)), with O(M*L) elementary Cliffords. The corresponding arbitrary k-qubit diagonal uses b >= 2(L+k+7) for the same count order. The error includes literal phases and full return of arbitrary borrowed work, including work entangled with references. [Selected claim and exact reservations](https://raw.githubusercontent.com/GoGoKo699/Hopf-Frame-Compilation/main/manuscript/PUBLICATION_SCOPE.md#a-compiler-capability-beyond-hopf-frames).
+
 ## Start by task
 
-- Continuing research: inspect the worktree, fetch current main and compare intervening changes, then read [WORKSPACE](https://raw.githubusercontent.com/GoGoKo699/Hopf-Frame-Compilation/main/WORKSPACE.md). Follow its current dependency branch and next unpaid operation; historical session prompts do not override the checkpoint.
-- Understanding the result: [README](https://raw.githubusercontent.com/GoGoKo699/Hopf-Frame-Compilation/main/README.md) gives the target and selected A–D claims; [REVIEW](https://raw.githubusercontent.com/GoGoKo699/Hopf-Frame-Compilation/main/REVIEW.md) explains their mechanisms.
-- Checking a theorem: [PUBLICATION_SCOPE](https://raw.githubusercontent.com/GoGoKo699/Hopf-Frame-Compilation/main/manuscript/PUBLICATION_SCOPE.md) owns selected statements and literal reservations; [docs/README](https://raw.githubusercontent.com/GoGoKo699/Hopf-Frame-Compilation/main/docs/README.md) maps proof dependencies.
-- Checking the current frontier: [OPEN_PROBLEM](https://raw.githubusercontent.com/GoGoKo699/Hopf-Frame-Compilation/main/docs/OPEN_PROBLEM.md) owns general resource bounds, their matching intervals and scoped lower bounds.
-- Choosing a mechanism: [ROUTE_DECISIONS](https://raw.githubusercontent.com/GoGoKo699/Hopf-Frame-Compilation/main/research/ROUTE_DECISIONS.md) owns failed mechanisms and their reopening conditions. [research/README](https://raw.githubusercontent.com/GoGoKo699/Hopf-Frame-Compilation/main/research/README.md) is the complete proof-home catalogue.
-- Reproducing evidence: [VERIFICATION](https://raw.githubusercontent.com/GoGoKo699/Hopf-Frame-Compilation/main/docs/VERIFICATION.md) routes to tests and receipts; [the finite-evidence catalogue](https://raw.githubusercontent.com/GoGoKo699/Hopf-Frame-Compilation/main/docs/reference/VERIFICATION_CATALOGUE.md) records their exact scopes.
-- Running checks: [research validation](https://raw.githubusercontent.com/GoGoKo699/Hopf-Frame-Compilation/main/scripts/README.md#research-validation) owns the focused test map and complete final gate. Use the evidence catalogue for other components; keep exact-tree receipts in the review record.
-- Checking attribution: [SOURCE_MAP](https://raw.githubusercontent.com/GoGoKo699/Hopf-Frame-Compilation/main/docs/SOURCE_MAP.md), [RELATED_WORK](https://raw.githubusercontent.com/GoGoKo699/Hopf-Frame-Compilation/main/docs/RELATED_WORK.md) and machine-readable provenance distinguish imported premises from local contributions.
+- [README](https://raw.githubusercontent.com/GoGoKo699/Hopf-Frame-Compilation/main/README.md) gives results A–D. [REVIEW](https://raw.githubusercontent.com/GoGoKo699/Hopf-Frame-Compilation/main/REVIEW.md) explains their mechanisms.
+- [PUBLICATION_SCOPE](https://raw.githubusercontent.com/GoGoKo699/Hopf-Frame-Compilation/main/manuscript/PUBLICATION_SCOPE.md) owns selected statements. [Proof map](https://raw.githubusercontent.com/GoGoKo699/Hopf-Frame-Compilation/main/docs/README.md) locates dependencies.
+- [WORKSPACE](https://raw.githubusercontent.com/GoGoKo699/Hopf-Frame-Compilation/main/WORKSPACE.md) owns the active research question. Verify the current main commit and follow its checkpoint.
+- [OPEN_PROBLEM](https://raw.githubusercontent.com/GoGoKo699/Hopf-Frame-Compilation/main/docs/OPEN_PROBLEM.md) owns the current resource frontier, matching intervals and scoped lower bounds.
+- [Route decisions](https://raw.githubusercontent.com/GoGoKo699/Hopf-Frame-Compilation/main/research/ROUTE_DECISIONS.md) owns tested mechanisms and reopening conditions. [Research catalogue](https://raw.githubusercontent.com/GoGoKo699/Hopf-Frame-Compilation/main/research/README.md) locates proof homes.
+- [Verification](https://raw.githubusercontent.com/GoGoKo699/Hopf-Frame-Compilation/main/docs/VERIFICATION.md) leads to executable evidence and the [finite-evidence catalogue](https://raw.githubusercontent.com/GoGoKo699/Hopf-Frame-Compilation/main/docs/reference/VERIFICATION_CATALOGUE.md). [Research validation](https://raw.githubusercontent.com/GoGoKo699/Hopf-Frame-Compilation/main/scripts/README.md#research-validation) gives the focused checks and final gate.
+- [Source map](https://raw.githubusercontent.com/GoGoKo699/Hopf-Frame-Compilation/main/docs/SOURCE_MAP.md) and [related work](https://raw.githubusercontent.com/GoGoKo699/Hopf-Frame-Compilation/main/docs/RELATED_WORK.md) document imported premises and local contributions.
 
 ## Scientific contract
 
-State preparation fixes one column; this project compiles a prescribed complete Hopf frame, including coordinate-frame columns. The phase-dressed complex magnitude target is a real frame followed by supplied leaf phases, not arbitrary complex-unitary synthesis.
+The complete Hopf frame includes its state column and the prescribed coordinate-frame columns. The phase-dressed complex magnitude frame is a real frame followed by specified leaf phases.
 
-The full initialized-isometry norm includes every logical input, arbitrary dirty work entangled with references, literal phases and clean leakage. Use the actual adjoint. Earlier approximation error is carried through later unitaries; approximate work is not silently reset to clean. Exact-return promises are construction-specific. Every source preparation, query, control, inverse, precision requirement and simultaneous workspace pool is charged.
+The initialized-isometry error includes all logical inputs, dirty work entangled with references, literal phases and clean leakage. Work-return guarantees are construction-specific. Charge source preparation, queries, actual inverses, precision and simultaneous workspace. Use the actual adjoint and carry prior approximation error through later unitaries.
 
-The exact model uses arbitrary one-qubit gates and CNOTs. The coherent Clifford+T model has no measurements, reset, postselection, QRAM, supplied catalysts or free data-loading/evaluation oracles. Certified classical preprocessing is separate from quantum costs. T-depth allows arbitrary Clifford interlayers and is distinct from total physical depth; Clifford gate counts remain charged.
+The exact model uses arbitrary one-qubit gates and CNOTs. Coherent Clifford+T circuits exclude measurements, resets, postselection, QRAM and free loading or precision sources. Classical preprocessing is separate from quantum gate costs. T-depth counts sequential T or inverse-T layers with arbitrary Clifford interlayers.
 
-Upper theorems hold for all admitted parameters. Matching lower bounds are worst-case over the named frame family. Keep literal dirty reservations and precision ranges; one-clean count optimality supplies no extra depth theorem or matching transition between its base and doubled-base reservations.
+## Complete-frame results and open question
 
-## Current versus selected claims
+- A gives the optimal exact all-workspace size, CNOT-count and total-depth frontier.
+- B gives matching T-count at a sufficient clean allocation.
+- C gives the precision-uniform one-clean T-count frontier. Keep the base and doubled-base dirty reservations distinct. [Growing-source proof](https://raw.githubusercontent.com/GoGoKo699/Hopf-Frame-Compilation/main/research/endpoint/GROWING_SOURCE_COMPILER.md#11-precision-uniform-one-clean-count).
+- Selected D is [R79, uniform subtree depth](https://raw.githubusercontent.com/GoGoKo699/Hopf-Frame-Compilation/main/research/depth/UNIFORM_SUBTREE_DEPTH.md). [R96](https://raw.githubusercontent.com/GoGoKo699/Hopf-Frame-Compilation/main/research/depth/ALL_PRECISION_LINEAR_DEPTH.md) gives the general all-precision one-clean upper.
+- The general o(log n) native T-depth question remains open for complete frames at fixed error and square-root borrowed width. See the [current depth bounds](https://raw.githubusercontent.com/GoGoKo699/Hopf-Frame-Compilation/main/docs/OPEN_PROBLEM.md#current-status) and WORKSPACE.
 
-- A: exact all-workspace size, CNOT-count and total-depth frontier.
-- B: matching T-count with a sufficient clean allocation, not a necessary clean-space bound.
-- C: precision-uniform one-clean count and the banked frontier. [Growing-source Sections 11–12](https://raw.githubusercontent.com/GoGoKo699/Hopf-Frame-Compilation/main/research/endpoint/GROWING_SOURCE_COMPILER.md#11-precision-uniform-one-clean-count) are authoritative; retained two-clean corollaries keep distinct allocations.
-- Selected D: [R79, uniform subtree depth](https://raw.githubusercontent.com/GoGoKo699/Hopf-Frame-Compilation/main/research/depth/UNIFORM_SUBTREE_DEPTH.md), with R78 decoder and R72 terminal/fallback dependencies.
-- [R96](https://raw.githubusercontent.com/GoGoKo699/Hopf-Frame-Compilation/main/research/depth/ALL_PRECISION_LINEAR_DEPTH.md) gives the general all-precision upper at one clean qubit. The [resource frontier](https://raw.githubusercontent.com/GoGoKo699/Hopf-Frame-Compilation/main/docs/OPEN_PROBLEM.md#large-width-t-depth) locates the sharper precision bounds, matching regimes and larger-clean tradeoff.
-- [Signed two-bank law](https://raw.githubusercontent.com/GoGoKo699/Hopf-Frame-Compilation/main/research/depth/TWO_BANK_SIGNED_LAW.md#depth-floors) gives worst-case lower bounds of six native T layers for real frames and seven for phase-dressed frames at error $`1/64`$ and one clean input, at arbitrary finite width and counts. R96 gives the general $`O(\log n)`$ upper at square-root dirty width. The [selector record question](https://raw.githubusercontent.com/GoGoKo699/Hopf-Frame-Compilation/main/research/depth/SELECTOR_MAGNITUDE_PACKING.md) gives a sufficient test for growing depth.
-- Optimal general T-depth remains open. A source-specific obstruction, logical-call lower bound or smaller component constant is not an unrestricted depth bound or a complete-circuit improvement. Read WORKSPACE for the current unpaid native operation and chosen research question.
+## Evidence and attribution
 
-## Separate evidence and task boundaries
+The [state-based QBP supplement](https://raw.githubusercontent.com/GoGoKo699/Hopf-Frame-Compilation/main/supplements/state_based_qbp/README.md) has a separate decoder and task guarantee. Fixed-decoder QBP separately prices executions, observable access and classical output. Finite checks cover named identities, inverses, work return and resource ledgers. Universal asymptotic claims belong to the analytical proof homes. Internal audits and finite fixtures carry their stated scope. The repository's main research deliverable is the theorems and their evidence.
 
-The [state-based QBP supplement](https://raw.githubusercontent.com/GoGoKo699/Hopf-Frame-Compilation/main/supplements/state_based_qbp/README.md) changes the decoder and has a separate task-level guarantee. The fixed-decoder QBP consequences separately price executions, observable access and classical output; they claim no optimality among all gradient algorithms or end-to-end training advantage.
-
-Finite checks support named identities, phases, inverses, work return and ledgers. They do not prove universal asymptotic claims. Internal audits are not external peer review or formal proof certification; no general native emitter is claimed.
-
-Preserve one proof home per claim, stable identifiers and inbound anchors. Follow WORKSPACE's update-ownership map: replace its checkpoint when the next action changes, revise the affected route assessment, and index new proof homes without copying their outcome inventories across maps. Keep useful component proofs, scoped failed attempts and unfinished records when a stronger headline supersedes an old benchmark. This guide retains stable contracts; WORKSPACE owns the live research choice.
-
-Use the exact consulted commit and CITATION.cff for attribution. MIT licensed. Contact: gogoko699@gmail.com.
+Use [CITATION.cff](https://raw.githubusercontent.com/GoGoKo699/Hopf-Frame-Compilation/main/CITATION.cff) and the exact consulted commit for attribution. MIT licensed. Contact: gogoko699@gmail.com.
