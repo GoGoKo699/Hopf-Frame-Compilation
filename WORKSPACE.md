@@ -14,12 +14,15 @@ This checkpoint owns the current question and next action. Use the proof homes f
 
 ## Current checkpoint
 
-The [masked-unit reduction](research/depth/NORMALIZED_INDICATOR_TRANSFER.md#a-returned-masked-unit-suffices)
-turns a returned masked lookup into the complete indicator. It cancels the mask
-using the same arbitrary work at the supplied program and at program zero.
-The missing step is a physical source at sublogarithmic native depth. The
-[feedback and recovery checks](research/ROUTE_DECISIONS.md#stopped-source-words)
-identify where the tested layouts fail.
+[Parallel block fusion](research/depth/POLYNOMIAL_OVERHEAD_INDICATOR_FUSION.md#parallel-block-fusion)
+now allows a sublogarithmic indicator with intermediate costs
+$`2^{p^{1+o(1)}}`$. A degree $`p^{o(1)}`$ polynomial of a single returned
+shift can be decoded with four source visits. The
+[bilinear test](research/depth/NORMALIZED_INDICATOR_TRANSFER.md#bilinear-recovery-and-a-test-for-asymmetric-masks)
+also shows why two affine HRT programs give no scaling advantage over
+one. The [joint Bell trial](research/depth/COHERENT_FEEDBACK_SOURCES.md#cubic-graph-feedback)
+fails even with coherent Clifford mixing. These results change the
+sufficient source conditions. The physical sublogarithmic source is open.
 
 <a id="current-depth-frontier"></a>
 
@@ -42,23 +45,24 @@ worst-case floor and the structured families.
 <a id="research-plan-prove-a-complete-decision-mechanism-before-extending-a-word"></a>
 <a id="1-main-construction-select-a-mechanism-at-its-recovered-cost"></a>
 
-## Next task: implement a returned masked unit
+## Next task — find a jointly accessible family of translates
 
-For p address bits, find a native word that adds the HRT unit
-$`1+F(m(w)+s(x))`$ to an arbitrary coefficient bank, with
-$`s(x)=\sum_i x_i t_i`$ and $`F`$ the inverse HRT logarithm. Its zero-program
-companion must use the same arbitrary input work $`w`$ and same mask
-$`m(w)`$. The [source contract](research/depth/NORMALIZED_INDICATOR_TRANSFER.md#a-returned-masked-unit-suffices)
-requires $`o(\log p)`$ depth, a fixed number of clean inputs, a fixed
-$`2^{O(p)}`$ discovery budget and initialized-isometry error at most
-$`1/256`$ per returned word. It gives the corresponding tolerance for
-a consuming word.
+Can one physical circuit expose all translates of a single bit with odd
+truth parity on $`k=p^{1-o(1)}`$ directions? The
+[precise test](research/depth/POLYNOMIAL_OVERHEAD_INDICATOR_FUSION.md#one-high-degree-bit-with-accessible-translates)
+allows the pattern to depend on arbitrary work and on the other address
+bits. A degree $`p^{o(1)}`$ decoder must obtain every translate from
+the same shift. A fixed clean count, depth $`o(\log p)`$, volume
+$`2^{p^{1+o(1)}}`$ and error $`1/512`$ per returned word suffice
+($`1/1024`$ if consuming). This is one sufficient construction.
 
-For a new candidate, state how its physical layout pays the feedback
-normalization or how its full input-output amplitudes establish the
-visible lookup before recovery. Charge the actual adjoints, all
-recovery and every borrowed register. A pass is an all-size source
-with the stated depth and operator contract.
+Start outside the affine HRT and quadratic Bell layouts. For a proposed
+native word, identify the actual bank shift on every old input. Test
+whether translating the address acts by a known linear transformation
+of that shift and whether one decoded bit has odd parity on every
+required slice. If either property fails, check the more general
+polynomial decoder before pursuing recovery. Independent approximate
+row circuits need a joint error proof. Charge all adjoints and leakage.
 
 ### Work cycle and decision points
 
@@ -89,8 +93,9 @@ to its spread hypothesis.
 
 ## Stopped routes, reopening conditions and superseded instructions
 
-The previous multi-route work plan is superseded by the masked-unit
-task above. Consult the [route register](research/ROUTE_DECISIONS.md#find-the-decision-for-the-proposed-operation)
+The [returned masked unit](research/depth/NORMALIZED_INDICATOR_TRANSFER.md#a-returned-masked-unit-suffices)
+remains sufficient. The broader test above supersedes the earlier
+instruction to target that particular form. Consult the [route register](research/ROUTE_DECISIONS.md#find-the-decision-for-the-proposed-operation)
 for a specific operation and its reopening condition. The
 [fixed-angle phase source](research/depth/COHERENT_COUNTER_SOURCE.md#a-finite-angle-precision-target-suffices)
 still requires a third-root relative word outside the

@@ -251,7 +251,7 @@ These are complete interfaces and conditional transfers, not constructions of th
 - [Constant-accuracy readouts and the complete frame transfer](depth/APPROXIMATE_QUERY_FRAME_TRANSFER.md)
 - [Boolean XOR queries inside the complete real frame](depth/BOOLEAN_QUERY_FRAME_REDUCTION.md), including [near-uniform positive frames](depth/BOOLEAN_QUERY_FRAME_REDUCTION.md#near-uniform-positive-frames) and the [width-independent raw-decision T-count bound](depth/BOOLEAN_QUERY_FRAME_REDUCTION.md#raw-decision-count)
 - [Short-label permutation wrappers with paired dirty arrays](depth/PAIRED_PERMUTATION_ROUTING.md)
-- [Indicator fusion](depth/POLYNOMIAL_OVERHEAD_INDICATOR_FUSION.md) · [Shared-layer fusion for fixed singly exponential source costs](depth/POLYNOMIAL_OVERHEAD_INDICATOR_FUSION.md#shared-layer-indicator-fusion)
+- [Indicator fusion](depth/POLYNOMIAL_OVERHEAD_INDICATOR_FUSION.md) · [Shared layers](depth/POLYNOMIAL_OVERHEAD_INDICATOR_FUSION.md#shared-layer-indicator-fusion) · [Parallel blocks and polynomial decoding](depth/POLYNOMIAL_OVERHEAD_INDICATOR_FUSION.md#parallel-block-fusion)
 - [Removing a bounded clean bank from a complete XOR query](depth/DIRTY_PROMOTION_OF_CLEAN_QUERIES.md) — [general-k extension](depth/DIRTY_PROMOTION_OF_CLEAN_QUERIES.md#63-recovering-a-general-clean-bank-compression-with-one-extra-flag)
 - [Parallel clean-source promotion: packing and spectral alternatives](depth/PARALLEL_CLEAN_PROMOTION.md) — [shifted-sector votes](depth/PARALLEL_CLEAN_PROMOTION.md#random-shift-clean-promotion)
 - [Spectral clean-source promotion with paid paving frames](depth/MSS_SPECTRAL_PROMOTION.md) — [seven-selector alternative](depth/MSS_SPECTRAL_PROMOTION.md#8-a-lazy-seven-selector-filter-improves-uniform-precision)
