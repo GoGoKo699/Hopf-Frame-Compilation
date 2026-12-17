@@ -10,7 +10,27 @@ matching T-count frontiers with sufficient clean work or one clean qubit,
 and simultaneous count/depth guarantees. Their hypotheses and retained
 corollaries are collected in the [publication scope](manuscript/PUBLICATION_SCOPE.md).
 
+The [fixed-accuracy depth theorem](research/depth/SHIFTED_KEY_ROUTING.md)
+gives **sublogarithmic native T-depth** for both complete frame families.
+At error $`1/64`$, with $`N=2^n`$, the same circuit uses one clean qubit,
+$`O(\sqrt N)`$ borrowed qubits, $`O(\sqrt N)`$ T gates and $`O(N/n)`$
+elementary Cliffords. Its depth is
+
+```math
+ D_T=2^{O(\sqrt{\log\log(n+4)})}=(\log n)^{o(1)}.
+```
+
 ## Hopf-independent Clifford+T results
+
+**Exact coherent lookup without initialized workspace.**
+[Signed-clock alignment](research/depth/SIGNED_CLOCK_ALIGNMENT.md#5-normalization-and-fixed-accuracy-frames)
+with [recursive key routing](research/depth/SHIFTED_KEY_ROUTING.md)
+gives an exact indicator on p address bits at the same depth order
+in p, with $`O(2^p)`$ T gates, elementary Cliffords and dirty wires.
+It also gives arbitrary word lookup at the R91 count and width
+bounds. The circuit returns every borrowed input, including inputs
+entangled with a reference. Its classical preprocessing and constants
+can be large.
 
 **Arbitrary pure-state preparation with simultaneously optimal gate counts.**
 Let $`N=2^n`$ and fix state-vector error $`0\lt\eta\le1/64`$ independently of
@@ -55,9 +75,9 @@ arbitrary diagonal unitary theorem with its own dirty-width threshold.
 | [Proof roadmap](REVIEW.md) | Follow the four claims and their proof mechanisms |
 | [Documentation map](docs/README.md) | Find authoritative proofs and their dependencies |
 | [Verification](docs/VERIFICATION.md) | Inspect executable evidence and its limits |
-| [Current depth frontier](docs/OPEN_PROBLEM.md) | Locate the proved resource bounds and the remaining one-clean question |
+| [Current depth frontier](docs/OPEN_PROBLEM.md) | Compare the fixed-accuracy upper bound with the worst-case floor |
 | [Research catalogue](research/README.md) | Find the endpoint proof dependencies, earlier constructions, and scoped limits |
-| [Working checkpoint](WORKSPACE.md) | Resume the active research question and its full operator/resource contract |
+| [Working checkpoint](WORKSPACE.md) | Trace the sublogarithmic proof and its full operator contract |
 | [LLM guide](llms.txt) | Retrieve the Hopf-independent claims and their canonical proofs |
 
 ## Target and resource contract
@@ -199,16 +219,15 @@ At error $`1/64`$ with one clean qubit, the
 [paired real-block proof](research/depth/REAL_PAIRED_LIFT_REJECTION.md) gives
 worst-case lower bounds of seven native T layers for both real and
 phase-dressed complex frames, for sufficiently large n at arbitrary finite
-dirty width and gate counts. At sufficient square-root dirty width, R96 gives
-an $`O(\log n)`$ depth upper bound. [Clifford resynthesis](research/depth/CLIFFORD_COUNT_AT_SQUARE_ROOT_WIDTH.md)
-sharpens the simultaneous elementary Clifford count to $`\Theta(N/n)`$ in
-the worst case at square-root dirty width and T-count. Can every complete
-frame achieve $`o(\log n)`$ T-depth with these same resources? This is the
-project's active research question. R79 is selected Result D.
+dirty width and gate counts. The [signed-clock upper bound](research/depth/SIGNED_CLOCK_ALIGNMENT.md)
+uses [exact Clifford resynthesis](research/depth/CLIFFORD_COUNT_AT_SQUARE_ROOT_WIDTH.md)
+to retain the sharp $`\Theta(N/n)`$ worst-case Clifford count alongside
+sublogarithmic T-depth. The optimal depth order is still unknown.
+R79 is selected Result D.
 
 The [resource frontier](docs/OPEN_PROBLEM.md#large-width-t-depth) gives the
 sharper precision bounds, the regime of matching depth, and the effect of allowing
-more clean qubits. [WORKSPACE](WORKSPACE.md) identifies the next research question.
+more clean qubits. [WORKSPACE](WORKSPACE.md) gives the proof and audit order.
 The [publication scope](manuscript/PUBLICATION_SCOPE.md) retains
 the distinct [two-clean endpoint](research/endpoint/GROWING_SOURCE_COMPILER.md#9-complex-magnitude-endpoint),
 [diagonal and multiplexor corollaries](docs/ONE_CLEAN_COMPILER.md#7-literal-diagonals-and-complete-one-target-multiplexors),

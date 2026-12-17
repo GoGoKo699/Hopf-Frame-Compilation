@@ -11,7 +11,7 @@ A method-specific obstruction is not a lower bound for every compiler.
 
 Use the [minimal count-proof chain](../docs/README.md#c-one-clean-compilation-and-its-corollaries)
 for selected dependencies. Use the [working checkpoint](../WORKSPACE.md)
-for the current outcome, active question and continuation contract.
+for the current result, audit order and continuation contract.
 The [changed-decoder supplement](../supplements/state_based_qbp/README.md)
 has a separate task-level guarantee.
 
@@ -123,6 +123,11 @@ The table identifies dependencies rather than repeating their proofs.
 
 | Proof home | Role and scope |
 |---|---|
+| [Recursive depth improvement](depth/SHIFTED_KEY_ROUTING.md) | Reversible key shifts and smaller exact indicator calls give $`2^{O(\sqrt{\log\log(n+4)})}`$ native T-depth. |
+| [Signed-clock alignment](depth/SIGNED_CLOCK_ALIGNMENT.md) | Sublogarithmic T-depth for complete frames at fixed accuracy via exact zero-clean word lookup, R98 and Clifford resynthesis. |
+| [Relative extraction](depth/RELATIVE_CLOCK_EXTRACTION.md) | Symmetrization and one exact amplification step recover a relative Fourier label on a small clean workspace. |
+| [Relative windows](depth/RELATIVE_CLOCK_WINDOWS.md) | Reuse scratch across windows of digits and remove it once to read out a pair of arbitrary clocks. |
+| [Ternary key routing](depth/TERNARY_KEY_ROUTING.md) | Remove K clean inputs from an exact returned XOR at additive $`O(K\log(K+2)+1)`$ T-depth and singly exponential volume factor. |
 | [Precision-uniform subtree depth](depth/UNIFORM_SUBTREE_DEPTH.md) | R79 selected Result D: R78 decoder plus R72 interfaces, uniformly priced at every precision. |
 | [Dirty catalogue terminal](depth/DIRTY_CATALOGUE_TERMINAL.md) | R90 fixed-accuracy catalogue construction; no uniform-in-precision or depth-optimality claim. |
 | [Parallel bilinear word query](depth/PARALLEL_BILINEAR_WORD_QUERY.md) | R91 exact parallel word-query component; removes additive output-length depth. |

@@ -102,6 +102,7 @@ precision ranges.** Their statements and open optimality gap are in the
 
 | Research depth proof | Role |
 | --- | --- |
+| [Signed-clock alignment](../research/depth/SIGNED_CLOCK_ALIGNMENT.md) and [recursive refinement](../research/depth/SHIFTED_KEY_ROUTING.md) | Sublogarithmic fixed-accuracy depth from [relative extraction](../research/depth/RELATIVE_CLOCK_EXTRACTION.md), [windows](../research/depth/RELATIVE_CLOCK_WINDOWS.md), [ternary routing](../research/depth/TERNARY_KEY_ROUTING.md) and [R98](../research/depth/QUERY_DEPTH_FRAME_TRANSFER.md) |
 | [All-precision linear depth, R96](../research/depth/ALL_PRECISION_LINEAR_DEPTH.md) | General all-precision theorem with original-width resource and error closure |
 | [Programmed rotations, R99](../research/depth/PROGRAMMED_ROTATION_DEPTH.md) | Full-space shallow rotations and improved growing-precision frame depth |
 | [Geometric source chunks, R100](../research/depth/GEOMETRIC_CHUNK_DEPTH.md) | Short zero-clean loader chunks with tensor-sector accuracy, and unchanged mask-query volume |

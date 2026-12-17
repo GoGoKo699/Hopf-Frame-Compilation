@@ -3,107 +3,91 @@
 <a id="mandate"></a>
 
 Work only in **GoGoKo699/Hopf-Frame-Compilation**. Modification and merge
-are authorized. The sole active question is whether every complete real or
-phase-dressed complex magnitude frame on $`n`$ qubits admits $`o(\log n)`$
-native T-depth at the fixed accuracy, gate counts and workspace below.
-Manuscript drafting and the changed-decoder supplement are separate tasks.
-
-This checkpoint owns the current question and next action. Use the proof homes for derivations and the route register for reopening conditions.
+are authorized. The sole task was to decide whether every complete real
+and phase-dressed complex magnitude frame admits $`o(\log n)`$ native
+T-depth with the simultaneous resources below. The
+[signed-clock construction](research/depth/SIGNED_CLOCK_ALIGNMENT.md)
+gives an affirmative answer. Manuscript drafting and the changed-decoder
+supplement are separate tasks.
 
 <a id="current-checkpoint-native-source-scope-and-complete-readout"></a>
 
 ## Current checkpoint
 
-[Parallel block fusion](research/depth/POLYNOMIAL_OVERHEAD_INDICATOR_FUSION.md#parallel-block-fusion)
-now allows a sublogarithmic indicator with intermediate costs
-$`2^{p^{1+o(1)}}`$. A degree $`p^{o(1)}`$ polynomial of a single returned
-shift can be decoded with four source visits. The
-[bilinear test](research/depth/NORMALIZED_INDICATOR_TRANSFER.md#bilinear-recovery-and-a-test-for-asymmetric-masks)
-also shows why two affine HRT programs give no scaling advantage over
-one. The [joint Bell trial](research/depth/COHERENT_FEEDBACK_SOURCES.md#cubic-graph-feedback)
-fails even with coherent Clifford mixing. A new
-[signed clock circuit](research/depth/COHERENT_COUNTER_SOURCE.md#signed-clock-translates)
-gives an exact full-degree bit on every Fourier sector with no clean
-inputs in $`O(\log^3\!\log(p+4))`$ T-depth. The joint bank is open.
+The construction compares **ratios** of unknown Fourier labels. Within
+each row, a tree of pairwise ratios lets all distributed clocks contribute
+the same odd multiple of the mismatch count. The counter starts at an
+unknown label. Comparing its old and new values in units of the root
+clock detects a match exactly. The final bit is independent of the
+entire clock sector. Distinct rows can therefore run on disjoint private
+registers with only the address shared.
 
 <a id="current-depth-frontier"></a>
 
 ## Destination and strongest established statements
 
-For $`N=2^n`$, the target is $`o(\log n)`$ native T-depth at full-frame
-operator error $`1/64`$, with one clean input, $`O(\sqrt N)`$ dirty qubits,
-$`O(\sqrt N)`$ T gates and $`O(N/n)`$ elementary Cliffords on the same
-circuit. Preserve the joint action on every logical input and arbitrary
-dirty work, including work entangled with a reference.
+For $`N=2^n`$, with one clean qubit and full error at most $`1/64`$,
+both prescribed families have a single native circuit with
 
-[R96](research/depth/ALL_PRECISION_LINEAR_DEPTH.md) gives the
-$`O(\log n)`$ upper bound at square-root dirty width and T-count.
-[Exact Clifford resynthesis](research/depth/CLIFFORD_COUNT_AT_SQUARE_ROOT_WIDTH.md)
-supplies the simultaneous Clifford budget. The
-[resource frontier](docs/OPEN_PROBLEM.md#current-status) records the finite
-worst-case floor and the structured families.
+```math
+ \begin{aligned}
+ D_T&=2^{O(\sqrt{\log\log(n+4)})}=(\log n)^{o(1)},\\
+ T,\ b_{\rm dirty}&=O(\sqrt N),\qquad G=O(N/n).
+ \end{aligned}
+```
+
+This includes all columns, literal phase, arbitrary dirty inputs and
+references, leakage and work return. It uses terminating classical
+preprocessing with no efficiency claim. The construction is asymptotic.
+Its auxiliary table sizes can be very large.
+
+The [direct proof](research/depth/SIGNED_CLOCK_ALIGNMENT.md) already gives
+$`O(\sqrt{\log(n+2)}\,(\log\log(n+4))^4)`$. The stronger bound uses
+[recursive key routing](research/depth/SHIFTED_KEY_ROUTING.md).
+
+The [resource frontier](docs/OPEN_PROBLEM.md#current-status) distinguishes
+this result from [R96](research/depth/ALL_PRECISION_LINEAR_DEPTH.md) at
+growing precision. R79 remains selected Result D. The exact worst-case
+depth order and the possibility of a constant bound remain undecided.
 
 <a id="main-unfinished-route-and-exact-missing-operation"></a>
 <a id="research-plan-prove-a-complete-decision-mechanism-before-extending-a-word"></a>
 <a id="1-main-construction-select-a-mechanism-at-its-recovered-cost"></a>
+<a id="next-task--find-a-jointly-accessible-family-of-translates"></a>
 
-## Next task — find a jointly accessible family of translates
+## Proof and audit order
 
-Can one physical circuit expose all translates of a single bit with odd
-truth parity on $`k=p^{1-o(1)}`$ directions? The
-[precise test](research/depth/POLYNOMIAL_OVERHEAD_INDICATOR_FUSION.md#one-high-degree-bit-with-accessible-translates)
-allows the pattern to depend on arbitrary work and on the other address
-bits. A degree $`p^{o(1)}`$ decoder must obtain every translate from
-the same shift. A fixed clean count, depth $`o(\log p)`$, volume
-$`2^{p^{1+o(1)}}`$ and error $`1/512`$ per returned word suffice
-($`1/1024`$ if consuming). This is one sufficient construction.
+1. [Relative extraction](research/depth/RELATIVE_CLOCK_EXTRACTION.md) uses a short probe list. Check that the success event tests the ratio and that the symmetrized success probability is dyadic. One coherent amplification step is then exact.
+2. [Relative windows](research/depth/RELATIVE_CLOCK_WINDOWS.md) correct the **entire** residual numerator phase. Check that the extracted digits occupy retired wires and the small initialized bank is reused.
+3. [Ternary key routing](research/depth/TERNARY_KEY_ROUTING.md) removes that bank once. Check zero-key selection, cancellation on its orthogonal complement and the two complementary root sectors.
+4. [Alignment](research/depth/SIGNED_CLOCK_ALIGNMENT.md) uses three edge matchings, four visits to the joint ratio shift and exact displaced indicators. Check the arithmetic sign, all actual adjoints and disjoint T targets across rows.
+5. [Normalization and frame transfer](research/depth/SIGNED_CLOCK_ALIGNMENT.md#5-normalization-and-fixed-accuracy-frames) use three balanced blocks, the R91 allocation, R98 and exact Clifford resynthesis. The source is exact, so the frame approximation budget is unchanged.
+6. [Recursive improvement](research/depth/SHIFTED_KEY_ROUTING.md) replaces the ternary step with reversible binary shifts. Check the collision count, the strictly smaller input arities, the constant number of recursive table layers and the final volume induction.
 
-Start with the [fixed readout M](research/depth/COHERENT_COUNTER_SOURCE.md#signed-clock-translates)
-on the signed clocks. The sector translation and one coordinate are
-paid. Can all the commuting tests toggle their own target bits on
-the **same** sector in sublogarithmic T-depth? Four visits to M at
-joint error $`1/256`$ would suffice. Independent copies with short
-fixed query lists fail even with sector labels available. A different
-odd pattern transforming by the same translations would also work.
-Charge all adjoints and leakage.
-
-### Work cycle and decision points
-
-1. Specify the physical word, its input and output registers, and the operation that could improve the depth scaling.
-2. Check the first unresolved operator identity on arbitrary inputs. Use a finite fixture when it can identify a concrete failure.
-3. If the same deficit recurs, use the [recorded reopening condition](research/ROUTE_DECISIONS.md#stopped-source-words) to decide whether a changed mechanism is warranted.
+The [finite replays](scripts/certificates/indicator_transfer/README.md)
+verify individual steps at small sizes. The universal claims rest on
+the analytical proofs. Independent technical review should audit these
+steps before relying on the result for publication.
 
 <a id="the-two-useful-source-interfaces"></a>
 <a id="other-retained-results-and-alternatives"></a>
-
-### Retained routes
-
-The [complete indicator](research/depth/NORMALIZED_INDICATOR_TRANSFER.md),
-[one-clean signed-gap source](research/depth/PRESCRIBED_SCALAR_TABLES.md#one-clean-decision-source)
-and [direct frame transfer](research/depth/BOUNDED_DENSITY_DEPTH.md#bounded-density-scalar-transfer)
-remain sufficient interfaces under their stated budgets. The
-[route register](research/ROUTE_DECISIONS.md#find-the-decision-for-the-proposed-operation)
-and [route history](research/ROUTE_HISTORY.md) retain the earlier candidates.
-
 <a id="3-independent-lower-bound-through-a-growing-number-of-layers"></a>
-
-A logarithmic worst-case lower bound at infinitely many sizes would
-settle the same question. The [signed packing](research/depth/FULL_SIGN_CHOI_PACKING.md)
-and [two-wide-layer reduction](research/depth/HOPF_RETURN_CONDITIONED_RECORD.md)
-are available for an argument that controls arbitrary Clifford interlayers.
-The bounded-Pauli-spread obstruction from the read-only session is scoped
-to its spread hypothesis.
 
 ## Stopped routes, reopening conditions and superseded instructions
 
-The [returned masked unit](research/depth/NORMALIZED_INDICATOR_TRANSFER.md#a-returned-masked-unit-suffices)
-remains sufficient. The broader test above supersedes the earlier
-instruction to target that particular form. Consult the [route register](research/ROUTE_DECISIONS.md#find-the-decision-for-the-proposed-operation)
-for a specific operation and its reopening condition. The
-[fixed-angle phase source](research/depth/COHERENT_COUNTER_SOURCE.md#a-finite-angle-precision-target-suffices)
-still requires a third-root relative word outside the
-[screened phase gauge](research/depth/COHERENT_COUNTER_SOURCE.md#public-phase-gauge-screens)
-and a paid recurrence.
+The earlier [shared-clock readout M](research/depth/COHERENT_COUNTER_SOURCE.md#signed-clock-translates)
+is no longer needed. Its direct simultaneous implementation was not
+used. Independent short lists of its original shifted predicates
+still fail. Alignment instead modifies the power of every clock using
+data from neighboring clocks and compares to the original counter.
+The list obstruction does not cover those operations.
+
+The [route register](research/ROUTE_DECISIONS.md) and [history](research/ROUTE_HISTORY.md)
+retain the earlier approaches. Statements that a sublogarithmic source
+is missing refer to their local construction or to the earlier state
+of the project. The proof above supersedes those general status claims.
+The [signed packing](research/depth/FULL_SIGN_CHOI_PACKING.md) remains
+relevant to optimality. No further research target is assumed here.
 
 <a id="research-decision-and-stopping-rules"></a>
 <a id="continuing-toward-the-general-answer"></a>
@@ -137,7 +121,7 @@ and receipt hashes; change mechanisms when complete synthesis restores the old c
 
 ## Restore and verify
 
-Check worktree status and remote, fetch main, and compare it to the scientific baseline above.
+Check worktree status and remote, fetch main, and compare it to the proof chain above.
 Preserve unrelated work. Follow the proof links for the chosen operation.
 
 [Research validation](scripts/README.md#research-validation) owns focused

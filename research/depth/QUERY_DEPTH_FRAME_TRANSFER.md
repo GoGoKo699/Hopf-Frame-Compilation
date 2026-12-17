@@ -5,8 +5,13 @@
 [Paired permutation wrappers](PAIRED_PERMUTATION_ROUTING.md) ·
 [Native query baseline R91](PARALLEL_BILINEAR_WORD_QUERY.md)
 
-The general upper bound still contains logarithmic depth in the number
-of logical qubits. A faster exact dirty query would address this cost,
+The [signed-clock query](SIGNED_CLOCK_ALIGNMENT.md#5-normalization-and-fixed-accuracy-frames)
+now satisfies (1) at sublogarithmic depth. The
+[recursive version](SHIFTED_KEY_ROUTING.md) shortens the depth further.
+The transfer below applies to both.
+
+The R96 upper bound contains logarithmic depth in the number
+of logical qubits. A faster exact dirty query addresses this cost,
 but substituting it into the old circuit alone leaves logarithmic
 barrel-routing depth. Paired permutation wrappers remove that residual
 cost. Four decreasing early stages then make the finite terminal small
@@ -66,10 +71,10 @@ The constants may depend on fixed L and on the absolute constants of
 (1), not on n,b or the target. No uniform growing-L improvement is
 claimed. The T-count remains worst-case optimal on these allocations.
 
-In particular, $`d(a)=o(\log(a+2))`$ would give sublogarithmic
-general depth at $`b=\Theta(\sqrt N)`$ and fixed L. This is a
-sufficient route toward optimal depth, not a necessity theorem or an
-unconditional improvement to R96. R79 remains selected Result D.
+In particular, the [aligned query](SIGNED_CLOCK_ALIGNMENT.md#5-normalization-and-fixed-accuracy-frames)
+supplies $`d(a)=o(\log(a+2))`$, giving sublogarithmic general depth
+at $`b=\Theta(\sqrt N)`$ and fixed L. The transfer is sufficient.
+It gives no necessity theorem. R79 remains selected Result D.
 
 The error contract includes every logical column, literal signs and
 phases, singular and zero coefficients, all work leakage and return,
@@ -403,10 +408,8 @@ it, including four stages and the complete terminal. It neither proves
 that queries are necessary for every frame representation nor turns
 an architecture-specific query obstruction into a general lower bound.
 
-The concrete resumption question is: can an arbitrary Boolean/word
-table be queried in the complete arbitrary-dirty sense of (1), at
-sublogarithmic address T-depth, with the same simultaneous count and
-minimum-pool guarantees? Exact address return suffices: the audited
+The signed-clock construction supplies the arbitrary-table query
+at all eligible allocations. Exact address return suffices because the audited
 joint-query and packing schedule removes the former gate-level read-only
 premise. It does not convert every such query into a native read-only
 query or validate interleaving words that temporarily change a shared
