@@ -8,7 +8,11 @@ This is an exact conditional reduction. Independent dirty source banks
 permit parallel source use even when the source genuinely uses its clean
 bank between native boundaries. Section 5.1 pays the fixed packing by
 exact permutation synthesis when its register is sufficiently small.
-An actual qualifying clean source remains absent.
+The later [ternary routing](TERNARY_KEY_ROUTING.md) removes K
+initialized bits from an exact returned XOR in additive
+$`O(K\log(K+2)+1)`$ depth, and
+[shifted keys](SHIFTED_KEY_ROUTING.md) use smaller indicator calls
+to reduce that overhead. Both apply to [relative clock readout](RELATIVE_CLOCK_WINDOWS.md).
 
 The source and error conventions are those of
 [clean promotion Sections 1–4](DIRTY_PROMOTION_OF_CLEAN_QUERIES.md#1-the-source-is-a-complete-query-not-a-prepared-state).
@@ -737,9 +741,9 @@ No such Clifford-frame family is supplied here. The later
 frames and adds their T cost to this filter's ledger. Local product frames do
 not establish (14), and no average-state or random-state argument can
 replace its whole-space gap. Both this spectral alternative and the
-packing alternative also require an actual qualifying clean source V,
-which is still absent. Paying a wrapper alone does not improve the
-complete unrestricted frontier.
+packing alternative require a qualifying clean source V. The later
+[window circuit](RELATIVE_CLOCK_WINDOWS.md) uses a different routing
+argument to remove the clean work.
 
 [Structured spectral-frame limits](SPECTRAL_PROMOTION_FRAME_LIMITS.md)
 give three separate obstructions using this tensor reflection: frames
@@ -802,7 +806,7 @@ E&=D^\dagger L^\dagger DL=(-1)^{Fa}.
 Then $`E^\dagger X_aEX_a=(-1)^F`$ on the entire space. This uses
 four original phase batches and eight CU/actual-inverse occurrences,
 returning all arbitrary keys, weights and helpers. It pays extraction
-conditional on C. It does not implement C.
+conditional on C. The [ternary permutation](TERNARY_KEY_ROUTING.md#2-a-reversible-compression-on-three-keys) uses a different leaf count, certifies a zero on the opposite root sector and directly routes a usable payload.
 
 This concentration also does not retain Section 4's one-active-fiber
 error cancellation: a Q=1 sector can contain many active source copies.

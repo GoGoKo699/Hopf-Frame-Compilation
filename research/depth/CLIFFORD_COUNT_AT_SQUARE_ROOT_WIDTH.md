@@ -12,7 +12,7 @@ A q-wire coherent Clifford+T word with t T or T-dagger gates admits a replacemen
 
 elementary H, S and CNOT gates. The hidden constant is absolute. There is no initialized workspace and no measurement in the replacement.
 
-For either complete Hopf-frame family at fixed error 1/64, [the R96 construction](ALL_PRECISION_LINEAR_DEPTH.md) then gives simultaneously one clean bit, dirty width O(sqrt(N)), T-count O(sqrt(N)), Clifford count O(N/n), and native depth O(log n). For every fixed square-root width and T-count cap, a worst-case real frame, and hence a worst-case phase-dressed frame, requires Ω(N/n) elementary Clifford gates even with arbitrary native depth. Thus the Clifford-count order is sharp at this allocation. The result does not improve the native T-depth floors or the log n upper bound.
+For either complete Hopf-frame family at fixed error 1/64, [the R96 construction](ALL_PRECISION_LINEAR_DEPTH.md) then gives simultaneously one clean bit, dirty width O(sqrt(N)), T-count O(sqrt(N)), Clifford count O(N/n), and native depth O(log n). For every fixed square-root width and T-count cap, a worst-case real frame, and hence a worst-case phase-dressed frame, requires Ω(N/n) elementary Clifford gates even with arbitrary native depth. Thus the Clifford-count order is sharp at this allocation. Applying the same resynthesis to the [signed-clock construction](SHIFTED_KEY_ROUTING.md#5-final-normalization) preserves its sublogarithmic upper bound.
 
 ## Rectangular binary elimination
 

@@ -10,6 +10,13 @@
 [Local companion bound](#local-companion-depth-count) ·
 [MOD3 row and finite-angle target](#private-gauge-mod3)
 
+**Current result.** [Signed-clock alignment](SIGNED_CLOCK_ALIGNMENT.md)
+uses the signed powers in Section 11.6 and reads ratios of adjacent
+keys. It gives an exact sublogarithmic complete indicator. The
+[recursive version](SHIFTED_KEY_ROUTING.md) further reduces its depth.
+Earlier missing schedules in this chapter describe the indicated
+counter circuits. The new construction bypasses the shared readout M.
+
 A counter gives an exact complete indicator identity with logarithmically
 many clean wires. A precise phase-gradient state is unnecessary: one
 clean bit selects all odd Fourier keys of a modular register, and every
@@ -960,7 +967,7 @@ whose Boolean degree in the address is p on every sector of the
 arbitrary work. The sectors are in a fixed Fourier basis. The bit
 itself depends on the sector. No Fourier transform is synthesized.
 The circuit also gives a short word for changing the address on the
-sector labels. What remains is a simultaneous readout on those labels.
+sector labels. A direct simultaneous readout on those labels would also suffice.
 
 **One block.** First take $`p=Q-1`$, $`Q=2^k`$ and $`q=Q/2`$.
 On each of p independent dirty clocks of length q, use the signed cycle

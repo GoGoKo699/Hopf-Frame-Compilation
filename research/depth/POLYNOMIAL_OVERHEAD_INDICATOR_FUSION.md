@@ -8,6 +8,11 @@
 [Complete approximate frame transfer](APPROXIMATE_QUERY_FRAME_TRANSFER.md) ·
 [Two-band source obstruction](FIXED_CLIFFORD_SUM_SOURCE_GAP.md)
 
+The [aligned indicator](SIGNED_CLOCK_ALIGNMENT.md#5-normalization-and-fixed-accuracy-frames)
+uses this fusion with three balanced blocks and zero source error.
+The [recursive refinement](SHIFTED_KEY_ROUTING.md#5-final-normalization)
+also normalizes just once.
+
 In [shared-layer fusion](#shared-layer-indicator-fusion), each tree layer
 applies one complete zero-clean indicator and its actual inverse,
 regardless of the number of parents. A constant number of balanced layers
