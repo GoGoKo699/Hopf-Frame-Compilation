@@ -21,8 +21,10 @@ shift can be decoded with four source visits. The
 [bilinear test](research/depth/NORMALIZED_INDICATOR_TRANSFER.md#bilinear-recovery-and-a-test-for-asymmetric-masks)
 also shows why two affine HRT programs give no scaling advantage over
 one. The [joint Bell trial](research/depth/COHERENT_FEEDBACK_SOURCES.md#cubic-graph-feedback)
-fails even with coherent Clifford mixing. These results change the
-sufficient source conditions. The physical sublogarithmic source is open.
+fails even with coherent Clifford mixing. A new
+[signed clock circuit](research/depth/COHERENT_COUNTER_SOURCE.md#signed-clock-translates)
+gives an exact full-degree bit on every Fourier sector with no clean
+inputs in $`O(\log^3\!\log(p+4))`$ T-depth. The joint bank is open.
 
 <a id="current-depth-frontier"></a>
 
@@ -56,13 +58,14 @@ the same shift. A fixed clean count, depth $`o(\log p)`$, volume
 $`2^{p^{1+o(1)}}`$ and error $`1/512`$ per returned word suffice
 ($`1/1024`$ if consuming). This is one sufficient construction.
 
-Start outside the affine HRT and quadratic Bell layouts. For a proposed
-native word, identify the actual bank shift on every old input. Test
-whether translating the address acts by a known linear transformation
-of that shift and whether one decoded bit has odd parity on every
-required slice. If either property fails, check the more general
-polynomial decoder before pursuing recovery. Independent approximate
-row circuits need a joint error proof. Charge all adjoints and leakage.
+Start with the [fixed readout M](research/depth/COHERENT_COUNTER_SOURCE.md#signed-clock-translates)
+on the signed clocks. The sector translation and one coordinate are
+paid. Can all the commuting tests toggle their own target bits on
+the **same** sector in sublogarithmic T-depth? Four visits to M at
+joint error $`1/256`$ would suffice. Independent copies with short
+fixed query lists fail even with sector labels available. A different
+odd pattern transforming by the same translations would also work.
+Charge all adjoints and leakage.
 
 ### Work cycle and decision points
 

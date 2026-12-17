@@ -4,6 +4,7 @@
 [Clean-source promotion](DIRTY_PROMOTION_OF_CLEAN_QUERIES.md) ·
 [Paid affine phase batches](PARALLEL_AFFINE_DETUNING.md) ·
 [Distributed counter and common shift](#distributed-cyclic-counter) ·
+[Signed clock translates](#signed-clock-translates) ·
 [Monomial clock repair](#monomial-clock-repair-bank) ·
 [Summable approximate repair](#distance-weighted-clock-repair) ·
 [Local companion bound](#local-companion-depth-count) ·
@@ -948,6 +949,154 @@ with no equality predicate needed in that reduction. The standard
 uses initialized fanout copies and the nonnative cyclic eigenbasis.
 A read-only, few-clean native modulo-three row with the required
 exact return and depth remains unpaid.
+
+<a id="signed-clock-translates"></a>
+
+### 11.6 A full-degree bit on every dirty sector, with no initialized wires
+
+There is an exact native circuit of T-depth
+$`O(\log^3\!\log(p+4))`$ and polynomial volume for **one** bit
+whose Boolean degree in the address is p on every sector of the
+arbitrary work. The sectors are in a fixed Fourier basis. The bit
+itself depends on the sector. No Fourier transform is synthesized.
+The circuit also gives a short word for changing the address on the
+sector labels. What remains is a simultaneous readout on those labels.
+
+**One block.** First take $`p=Q-1`$, $`Q=2^k`$ and $`q=Q/2`$.
+On each of p independent dirty clocks of length q, use the signed cycle
+
+```math
+ T|z\rangle=(-1)^{[z=q-1]}|z+1\bmod q\rangle.
+```
+
+Use an arbitrary k-bit register C with computational label j.
+The Section 11.1 visit with $`e_i=x_i`$ implements
+
+```math
+ S_x=\sum_j |j\rangle\langle j|_C\otimes\bigotimes_i T_i^{jx_i}.
+```
+
+Indeed, append an arbitrary high bit to each clock. Apply Z there,
+add $`jx_i`$ modulo Q to the extended clock, apply Z there again
+and reverse the addition. The phase is
+$`(-1)^{\lfloor(z+jx_i)/q\rfloor}`$ for either old high bit.
+Now add the low part of $`jx_i`$ modulo q on the original clock.
+This restores the high bit and gives the stated signed power.
+At $`q=1`$ just use the sign $`(-1)^{jx_i}`$.
+All clocks run in parallel with j and x as shared Clifford controls.
+The costs from Section 11.1 change by a constant factor.
+
+Write $`\zeta=\exp(2\pi i/Q)`$. The q orthonormal vectors
+
+```math
+ |\xi_\theta\rangle=q^{-1/2}\sum_{z=0}^{q-1}\zeta^{-\theta z}|z\rangle,
+ \qquad \theta\text{ odd modulo }Q,
+```
+
+have eigenvalues $`\zeta^\theta`$ under T, including the wrap sign.
+On the sector $`\sigma=(c,\theta_1,\ldots,\theta_p)`$ with C in
+$`|\chi_c\rangle`$ from (3) and the clocks in these eigenvectors,
+$`S_x`$ sends c to $`c-\sum_i\theta_i x_i`$. Toggle any old target
+on C being all plus, using Hadamards and a zero test. Then apply
+$`S_x^\dagger`$. This toggles exactly
+
+```math
+ h_\sigma(x)=\left[c=\sum_i\theta_i x_i\pmod Q\right].
+```
+
+All sector labels are preserved. The target may become entangled
+with them. The proof treats arbitrary superpositions, including
+references, by this joint controlled action.
+
+The parity of the truth table is the coefficient of $`z^c`$ in
+
+```math
+ \prod_i(1+z^{\theta_i})=(1+z)^{Q-1}=\sum_{j=0}^{Q-1}z^j
+ \quad\text{in }\mathbb F_2[z]/((1+z)^Q).
+```
+
+Each factor has a simple zero at one, since every key is odd.
+The product of the remaining units is one modulo $`1+z`$, and
+$`(1+z)^Q=1+z^Q`$. Thus every c works, including an uncontrolled
+counter origin. The parity equals the full monomial coefficient.
+
+**All arities.** For each nonzero digit $`2^a`$ of p take blocks
+of sizes $`2^a-1`$ and 1, omitting zero sizes. Run all visits in
+parallel and use one joint all-plus test on the
+$`O(\log^2(p+2))`$ counter wires before reversing the visits.
+The [dirty conjunction](../../docs/DIRTY_SUM_COMPRESSION.md#6-indicator-and-complete-frame-consequences)
+adds $`O(\log\log(p+4))`$ depth and polynomial volume.
+The resulting predicate is the product on disjoint blocks, so
+its truth parity is one on every sector.
+
+**A fixed readout would suffice.** After $`S_x`$, complement
+every low clock word whose address bit is one. These CNOTs
+replace $`\theta_i`$ by $`-\theta_i`$ up to a sector phase.
+Call the composite $`L_x`$. Block by block it sends $`\sigma`$ to
+
+```math
+ \sigma_x=\left(c-\sum_i\theta_i x_i,\; ((-1)^{x_i}\theta_i)_i\right),
+ \qquad h_{\sigma_x}(v)=h_\sigma(x\oplus v).
+```
+
+For a single-bit block the sign change is trivial modulo two.
+Consider the **address-independent** operator
+
+```math
+ M:\quad |\sigma,Y\rangle\longmapsto
+ |\sigma,Y\oplus (h_\sigma(v))_{v\in\mathbb F_2^p}\rangle .
+```
+
+On each coordinate this is the all-plus test conjugated by the
+corresponding visit $`S_v`$. These projectors commute. The entire
+bank must use the same clocks and counters. Conjugating M by
+$`L_x`$ gives every translate, since the phase cancels under
+the actual inverse. Use M on one bank and $`L_x^\dagger M L_x`$
+on a second in the [four-corner word](RETURNED_MASK_AND_ZERO_TEST.md#1-a-shifted-odd-mask-on-the-same-hidden-sector).
+The two patterns convolve to $`e_x`$ on every sector and the
+entire work returns. Four M visits including adjoints at joint
+error $`1/256`$ each suffice for error $`1/64`$. Thus a native M
+with fixed clean count, volume $`2^{p^{1+o(1)}}`$ and
+depth $`o(\log p)`$ would give the
+[complete-frame improvement](POLYNOMIAL_OVERHEAD_INDICATOR_FUSION.md#parallel-block-fusion).
+One can also replace the pattern by any odd binary word obeying
+the same translation law, or obtain it by the low-degree polynomial
+decoder there with its additional visit and error charges.
+
+**Why independent clocks fail.** On each block choose any string d,
+set $`\theta_i=(-1)^{d_i}`$ and $`c=-|d|\bmod Q`$. The test becomes
+$`[|x\oplus d|=0\bmod Q]=[x=d]`$. Thus the sectors include
+*every* point predicate, also for the product of blocks.
+
+Suppose each independent sector supplies just a fixed list of
+$`h_\sigma(x\oplus v)`$ bits for fewer than $`2^{p-1}`$ translates.
+For two different addresses x and y choose d outside both translated
+lists in that sector. Every answer is then zero at both addresses,
+on the **same** work input. Make these choices independently in
+every copy. Even a nonlinear decoder with the original sector labels
+and all the answers cannot distinguish x and y from those data.
+This includes additional address-independent observations of those
+labels. Conversely, even the full translated pattern by itself is
+ambiguous without a reference. The transformation from $`\sigma`$ to
+its translated sector is a permutation, so the set of possible
+patterns is the same at each address. The four-corner word uses
+the unshifted pattern on the same sector as its reference.
+
+On one sector there is also a sharp test for a bilinear decoder.
+If a binary matrix B gives
+$`f(x)=\sum_{u,v}B_{uv}h_\sigma(x\oplus u)h_\sigma(v)`$
+on every sector, the point predicate at d forces
+$`B_{x\oplus d,d}=f(x)`$. Thus the only possible matrix is
+$`B_{uv}=f(u\oplus v)`$. It works by the same odd convolution.
+Every row and column is needed even for one nonzero f in this model.
+
+Serial evaluation on one sector takes a visit pair per tested row.
+This argument concerns that list model. It allows no conclusion
+about a joint circuit that interacts with the sectors in other ways.
+
+The [finite replay](../../scripts/certificates/indicator_transfer/verify_signed_clock.py)
+checks both high-bit values, signed visits, sector phases, address
+translations and parity. It does not implement a shallow joint M.
 
 <a id="monomial-clock-repair-bank"></a>
 
