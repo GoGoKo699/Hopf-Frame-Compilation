@@ -15,6 +15,10 @@ absorbs fixed singly exponential source counts and dirty width when the
 exponent is common across fixed tolerances. A sublogarithmic source depth then improves the
 general fixed-accuracy frame bound through the [R98 transfer](#7-conditional-complete-frame-consequence-with-its-source-tolerance).
 
+[Parallel block fusion](#parallel-block-fusion) allows
+$`2^{b^{1+o(1)}}`$ costs at fixed error by evaluating all the block
+matches in four visits to the simultaneous source.
+
 Sections 1–5 give the one-prefix construction. A large approximate
 indicator and an exact short suffix absorb polynomial overhead even
 when its exponent depends on tolerance. The completed echo has eight
@@ -822,3 +826,190 @@ space, and constant additional T-depth beyond the charged visits.
 Hence the zero-clean amplified compiler retains a uniform
 singly exponential exponent and sublogarithmic depth. The
 displacement premise is an additional source condition.
+
+<a id="parallel-block-fusion"></a>
+
+## Parallel block fusion at a larger intermediate width
+
+Suppose a terminating compiler supplies a complete indicator at every
+arity b. It now suffices to have **fixed** error
+$`1/64`$, with a fixed number of initialized bits, arbitrary intermediate
+address motion, depth $`o(\log b)`$ and each of T-count, dirty width and
+elementary Clifford count at most $`2^{b^{1+o(1)}}`$. As usual the
+comparison is on the whole initialized code, including all work return.
+For example this allows $`2^{O(b\log b)}`$ gates. This is a sufficient
+condition. The sublogarithmic circuit at that cost remains to be found.
+
+The proof first spends a singly exponential budget to combine a growing
+number of blocks at once. Section 9 then brings this intermediate cost
+back to the linear indicator budget with a fixed number of layers.
+
+### A polynomial of a returned shift in four visits
+
+Let E ideally add $`F(x,w)`$ to an arbitrary binary bank T and return
+everything else, including arbitrary w. Take initialized-isometry error
+$`\epsilon`$ for E. Let P be a vector of binary polynomials with maximum
+degree d and M nonconstant monomial occurrences across its outputs.
+There is a returned XOR of $`P(F(x,w))`$ with
+
+```math
+ \begin{aligned}
+ \text{error}&\le 4\epsilon,\\
+ D_T&\le 4D_T(E)+O(\log(d+2)),\\
+ T_{\rm gates},G,w_{\rm extra}
+ &\ \le\ 4\,(\text{corresponding source cost})
+        +M\,2^{O(d+1)}+O(|T|+|P|).
+ \end{aligned}
+```
+
+Here $`|P|`$ counts output coordinates. Use common forward and
+actual-inverse costs. The original clean register suffices. This
+extends the [displaced-indicator test](INDICATOR_PRECISION_AMPLIFICATION.md#exact-tests-of-supplied-returned-boolean-xors)
+by sharing **one** pair of source visits per displacement over the
+entire polynomial.
+
+For each occurrence with variable set S, let A toggle a private dirty bank
+by $`e_{T_S}`$. Let B toggle a second such bank by
+$`e_{T_S+F_S}`$ using E, the same kind of indicator batch and the
+actual inverse of E. These are simultaneous batches over every
+occurrence. The [exact dirty indicators](../../docs/DIRTY_SUM_COMPRESSION.md#6-indicator-and-complete-frame-consequences)
+use shared T bits only as Clifford controls, with disjoint private work.
+Take C to add to the corresponding output the binary inner product of
+the first bank with the second bank indexed in complemented order.
+Sum over occurrences with the same output in one cubic sign batch,
+using Hadamards on the output and private dirty phase targets.
+Chronologically run
+
+```math
+ C,\ A,\ C,\ B,\ C,\ A^\dagger,\ C,\ B^\dagger .
+```
+
+For each pair of arbitrary old banks, polarization leaves precisely
+
+```math
+ \sum_v [v=T_S][v+\mathbf1=T_S+F_S]=\prod_{i\in S} F_i.
+```
+
+The old banks, T and w return in the ideal circuit. Add any constants
+with X gates. Each B or its actual adjoint uses two source visits
+regardless of M. Compare at the four ideal boundaries, which preserve
+the initialized code. This charges leakage and arbitrary reference
+inputs without multiplying the error by the number of monomials.
+If the physical source instead consumes its data but exposes the
+correct shifted T, the [two-visit adapter](NORMALIZED_INDICATOR_TRANSFER.md#four-corners-of-a-convolution)
+gives eight original visits and error $`8\epsilon`$.
+
+### From growing blocks to complete frames
+
+[Normalize and remove the fixed clean register](NORMALIZED_INDICATOR_TRANSFER.md#removing-a-fixed-number-of-initialized-bits)
+at fixed tolerance first. This gives a gatewise read-only, zero-clean
+indicator at error $`1/64`$ and the same asymptotic source bounds.
+Count its output bank and inverse in its volume V(b). For an intermediate
+p-bit indicator, choose the largest $`1\le b\le p`$ with
+$`V(b)\le 2^p`$. For every fixed $`0\lt\alpha\lt1`$, the candidate
+$`\lfloor p^\alpha\rfloor`$ works eventually. Thus $`b=p^{1-o(1)}`$
+and $`J=\lceil p/b\rceil=p^{o(1)}`$. Inspecting finite emitted circuits
+suffices to choose b. Handle bounded exceptions by exact indicators.
+
+Use J equal b-bit addresses, padding the last with arbitrary borrowed
+bits. [Amplify](INDICATOR_PRECISION_AMPLIFICATION.md) each to
+$`1/(256J)`$ with polynomial volume overhead in J and additive
+$`O(\log(2+\log J))`$ depth. For a short last block, project its
+indicator by summing all extensions of each prefix. This works for
+every value of the padding. The linear projection can be implemented
+in the old bank by an invertible CNOT change of coordinates bracketing
+the source, with the inverse change after the call. Choose one
+representative per disjoint group for each parity, leaving the other
+coordinates as additional shift outputs.
+
+Run these disjoint sources concurrently as E. By a unitary hybrid its
+error is at most $`1/256`$. For each full address candidate v use the
+single monomial picking its matching indicator coordinate from each
+of the J blocks. In the ideal comparison the product is $`[x=v]`$.
+This gives a read-only zero-clean indicator of error at most $`1/64`$.
+Even the unused shifts in the padded bank are reversed. The volume is
+at most $`2^p\,\mathrm{poly}(J)+2^p 2^{O(J)}=2^{O(p)}`$, and depth is
+
+```math
+ O\bigl(D_T(E_b)+\log(J+2)\bigr)=o(\log p),
+```
+
+where $`E_b`$ is the fixed-error normalized source before amplification.
+In particular the source depth is **not multiplied by J**.
+
+Amplification to each fixed tolerance retains a common volume exponent.
+Apply [fixed-block fusion](#fixed-singly-exponential-source-overhead)
+and the [fixed number of frame stages](ITERATED_QUERY_FRAME_TRANSFER.md#5-shorten-ordinary-precision-banks-with-initialized-cutoff-programs-inside-the-same-suffix)
+with the conservative discovery arity $`2n+O(1)`$. This yields
+$`o(\log n)`$ depth at frame error $`1/64`$, one clean bit,
+$`O(\sqrt N)`$ dirty bits and T gates, and
+$`O(N/n)`$ Cliffords by [exact resynthesis](CLIFFORD_COUNT_AT_SQUARE_ROOT_WIDTH.md).
+It applies to both frame families. For a constant-depth source and
+growing J retain the displayed logarithmic-in-J term.
+
+In particular, one jointly returned shift of the same enlarged volume
+and depth suffices at error $`1/256`$ if a specified vector polynomial of
+degree $`p^{o(1)}`$ maps it to $`e_x`$ for every w. With F of this length
+there are at most $`2^p(1+|F|)^{d+1}=2^{p^{1+o(1)}}`$ monomial
+occurrences, so the four-visit construction still fits. A consuming
+version needs $`1/512`$. Multiple separately supplied shifts require
+their own joint error and schedule before this statement applies.
+
+[Finite replay](../../scripts/certificates/indicator_transfer/verify_parallel_block_fusion.py)
+checks overlapping monomials, padding, all four visits and dirty return.
+
+### One high-degree bit with accessible translates
+
+The useful degree is that of a bit **after** decoding as a function
+of the address. The following condition allows arbitrary work dependence
+and avoids assuming that a full HRT unit is visible.
+
+Let E supply the preceding shift F on p address bits, with fixed clean
+count, depth $`o(\log p)`$ and volume $`2^{p^{1+o(1)}}`$. Let
+$`k=p^{1-o(1)}`$ and insert k bits into a specified set of address
+positions by $`\iota`$. Suppose fixed vector components $`P_v`$ of
+degree at most $`d=p^{o(1)}`$ give
+
+```math
+ P_v(F(z,w))=h(z+\iota v,w),\qquad
+ \bigoplus_{v\in\mathbb F_2^k} h(z+\iota v,w)=1
+```
+
+for every z and w. The second condition says the full k-variable
+monomial has coefficient one on every such slice. The first requires
+all translates from **the same shift**, with a joint error on that
+shift. For example, a fixed linear action on the visible coordinates
+implementing address translations preserves the degree of any decoder
+for h.
+
+On an arbitrary private z, apply E into two separate banks, once at z
+and once at $`z+\iota x`$ using CNOT controls from the actual k-bit x.
+This supplies a joint shift on T and T' with error at most
+$`2\epsilon`$. On the two shift vectors apply the polynomial
+
+```math
+ Q_u(F,F')=\bigoplus_v P_v(F)P_{v+u}(F').
+```
+
+For $`x=u`$ this is one by the parity hypothesis. Otherwise v and
+$`v+x+u`$ give equal terms that cancel. This is the
+[odd-parity convolution](COHERENT_COUNTER_SOURCE.md#odd-parity-row-kernel)
+on the unknown slice selected by the original z and w. The physical
+source need not produce the same row pattern on different slices.
+The polynomial of degree at most $`2d`$ gives a complete k-bit indicator
+in eight original visits, hence at error $`1/64`$ for
+$`\epsilon\le1/512`$ (sixteen visits at $`1/1024`$ if consuming).
+For linear decoding the [direct bilinear word](NORMALIZED_INDICATOR_TRANSFER.md#bilinear-recovery-and-a-test-for-asymmetric-masks)
+halves these visit counts.
+
+For clarity, k need not hit every integer. At target arity n choose the
+least p with $`k(p)\ge n`$. Then $`n\le p\le n^{1+o(1)}`$, since
+$`p=\lceil n^{1+\delta}\rceil`$ suffices eventually for each fixed
+$`\delta\gt0`$. Use arbitrary borrowed bits for the address padding
+and sum extension parities in Q itself at no extra visit. For linear
+decoding, compose the same parity projection with the bilinear map.
+The volume is still $`2^{n^{1+o(1)}}`$ and the depth is $`o(\log n)`$.
+No approximate row calls are repeated over v.
+
+The [replay](../../scripts/certificates/indicator_transfer/verify_parallel_block_fusion.py)
+also checks distinct work-dependent odd rows and the even-parity failure.

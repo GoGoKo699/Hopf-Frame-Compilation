@@ -526,3 +526,197 @@ exclude the dummy generator, the [weaker central probe source](COHERENT_CENTRAL_
 can tolerate motion in the other coefficient fibers. Its correctness is
 a separate complete-probe identity. The star compiler does not yet supply
 a sublogarithmic schedule for all pairs or change the general frame bound.
+
+<a id="cubic-graph-feedback"></a>
+
+## 7. Joint feedback after a cubic phase
+
+Can two asymmetric Bell outputs be mixed coherently and decoded before
+the masks are restored? The following test allows arbitrary Clifford
+mixing of **all** their labels at a fixed address, including interference
+between different Fourier outcomes. It bounds the degree of a visible
+bit even when the circuit consumes the address-dependent state and
+returns no helpers at its output.
+
+### Physical trial and scope
+
+Use the [returned-indicator problem](NORMALIZED_INDICATOR_TRANSFER.md#bilinear-recovery-and-a-test-for-asymmetric-masks)
+with p public bits x. In (4), apply Hadamards to u. In coordinates
+$`(y,v,t)`$ the column is exactly
+
+```math
+ 2^{-3w/2}\sum_{y,v,t}
+ (-1)^{v\cdot k(y)+a\cdot y+(c+b)\cdot v+b\cdot t}|y,v,t\rangle .
+```
+
+All Fourier labels $`(a,c+b,b)`$ are free on arbitrary dirty inputs.
+The phase $`v\cdot k(y)`$ is cubic. Two copies on disjoint dirty
+registers give the sum of their cubics. After this preparation try
+an arbitrary sequence of fixed Clifford mixers and address-dependent
+quadratic sign rounds. For instance, between full Hadamard walls use
+
+```math
+ (-1)^{\sum_i x_i\left(
+ [y_1 v_2]_{\Omega\setminus\{i\}}
+ + k_{\Omega\setminus\{i\}}(y_2+v_1)\right)}
+```
+
+with $`\Omega=[p+1]`$. The brackets take a coefficient of the
+squarefree ring product. Decode the resulting raw bits jointly by a
+binary bilinear map into an old output bank, allowing all linear and
+constant terms. Each initial query, the displayed address coupling
+and the final quadratic XOR use fixed-depth cubic sign batches with
+private dirty masks. Even a dense bilinear decoder and fixed Clifford
+walls fit singly exponential volume on these banks by ordinary
+elimination. This is a physical circuit, with no projection onto a
+chosen Bell outcome. It fails at growing p for the reason below.
+
+### Degree bound on the zero label
+
+More generally let h be any fixed Boolean polynomial of degree at most
+three on m bits. Write $`D_h|y\rangle=(-1)^{h(y)}|y\rangle`$.
+Use graph columns
+
+```math
+ |\psi_a\rangle=D_h H^{\otimes m}|a\rangle\otimes|0\rangle_S
+```
+
+with every a allowed. The spectator register S can include external
+clean inputs and a fixed zero test column of other dirty inputs.
+Let $`K_x`$ be the readout sign pulled back to these columns. Assume
+
+```math
+ \|K_x|\psi_a\rangle-(-1)^{f(x,a)}|\psi_a\rangle\|
+ \le 2\epsilon,\qquad \epsilon\le1/64 .
+```
+
+This follows for a visible output bit of a consuming isometry at
+error $`\epsilon`$ by conjugating its Z by the actual circuit.
+Suppose $`K_x`$ consists of fixed native Clifford walls with literal
+phases and r diagonal Boolean sign rounds, quadratic in the work
+with coefficients affine in x.
+Then $`\deg_x f(x,0)=O(r+1)`$, uniformly in all widths.
+For a quadratic output test after l such rounds the pulled-back
+word uses at most $`2l+1`$ rounds. Affine label offsets are allowed
+by conjugating the readout with the corresponding Pauli Z word.
+
+We use one quantitative consequence of the
+[Gaussian scalar proof](GAUSSIAN_SCALAR_LOOP_OBSTRUCTION.md#3-literal-zero-column-return-makes-the-path-form-nonsingular).
+For rounds whose coefficient degrees sum to B, a literal zero-column
+sign at error below $`\sqrt{2-\sqrt2}`$ has degree at most
+$`6(B+1)`$. Indeed realification preserves the real sign rounds and
+rounds the column exactly by the stabilizer gap. Fixed Clifford
+walls give constant coefficients. The path quadratic and its scalar
+term have degree at most B, and each suffix symplectic matrix has
+degree at most B by multiplication. Hence the two-marker formula
+bounds the inverse polar entries by $`2B`$. The second characteristic
+coefficient of the inverse polar times the path matrix has degree
+at most $`2(2B+B)`$. The empty path has just its scalar term.
+Fixed input and output Clifford basis changes are free in this degree
+argument only.
+
+Let R be the radical of the cubic part, namely the directions u
+for which $`h(y+u)+h(y)`$ is affine in y. This is a linear subspace.
+Choose fixed linear coordinates $`y=(q,z)`$ with z along R. Every
+cubic monomial involving z vanishes, since a derivative in its z
+coordinate would retain the corresponding quadratic term. Absorb
+the degree-at-most-two remainder into the fixed Clifford walls by
+conjugation. We can thus take h to depend only on q. This coordinate
+change permutes all Fourier labels linearly and fixes label zero.
+
+Write $`\sigma_a=(-1)^{f(x,a)}`$. For each q coordinate i, the Pauli
+
+```math
+ P_i=K_x^\dagger Z_i K_x Z_i
+```
+
+satisfies $`\|(P_i-\sigma_0\sigma_{e_i})|\psi_0\rangle\|\le4\epsilon`$
+by comparing the zero and $`e_i`$ columns. Its expectation therefore
+has modulus greater than $`1/\sqrt2`$. It cannot flip any spectator.
+Up to a fourth root of unity the expectation is the uniform average
+of the binary sign with exponent
+
+```math
+ h(y+u)+h(y)+v\cdot y
+```
+
+for the X and Z labels u,v on the graph. A nonconstant quadratic sign
+has average of magnitude at most one half, by its alternating polar
+rank or linear cancellation. Hence u belongs to R, and then $`v=0`$
+because h is independent of z. The phase is exactly
+$`\sigma_0\sigma_{e_i}=(-1)^{t_i(x)}`$ by the norm bound.
+
+In particular $`P_i`$ has this sign on **every**
+$`|q\rangle|+\rangle_R|0\rangle_S`$. On the all-plus graph input
+without $`D_h`$, the Gaussian scalar bound applied to $`P_i`$
+therefore gives $`\deg t_i\le 6(2r+1)`$. Since
+$`K_x^\dagger Z_i K_x=P_i Z_i`$, the output of K on each of these
+q slices has first label exactly $`q+t(x)`$. Its other registers
+can still mix. The two cubic phases now reduce on the required column to
+
+```math
+ D_h K_x D_h |+^m,0_S\rangle
+   = K_x D_{h(q+t(x))+h(q)} |+^m,0_S\rangle .
+```
+
+The extra phase is quadratic in q, with coefficient degrees at most
+$`18(2r+1)`$ in x. The right side is within $`2\epsilon`$ of the
+literal sign $`\sigma_0`$ on the same input. A second application of
+the Gaussian bound proves the claim. Only the quotient by the radical
+was forced to translate. No diagonal or monomial behavior on the
+remaining wires was used.
+
+### A bank of unavailable input labels
+
+The same bound holds when a ranges over a fixed linear subspace and
+the cubic part vanishes on its annihilator U, provided the sign
+comparison holds in operator norm on the span of the available
+columns. This stronger norm follows from the consuming contract.
+For example, in $`v\cdot k(y)`$ either the v or the y Fourier labels
+can be fixed to zero while the others remain arbitrary.
+
+Split coordinates as $`(q,b,z)`$ with z along R, b along a complement
+of $`U\cap R`$ in U and q completing the space. Absorb the quadratic
+part as before. All Fourier labels $`(a,0,0)`$ are available. The same
+Pauli test for q coordinates forces the translation t and its degree
+bound. On these labels $`P_i`$ always has sign $`(-1)^{t_i}`$ since
+it shifts only z and fixes spectators on their zero input. Comparing
+each pair of neighboring labels therefore gives
+$`\sigma_{(a,0,0)}=\sigma_0(-1)^{t\cdot a}`$.
+
+Uniformly superpose these labels in the operator comparison. With
+$`|\chi_q\rangle=2^{-|b|/2}\sum_b(-1)^{h(q,b)}|b\rangle`$ the result is
+
+```math
+ K_x|0,\chi_0,+_R,0_S\rangle
+ \ \approx_{2\epsilon}\ \sigma_0|t,\chi_t,+_R,0_S\rangle .
+```
+
+Both b phases are quadratic in b because the restriction to U has
+degree at most two. Preparing the input and reversing the indicated
+output preparation in this comparison adds fixed Hadamards, an X shift
+by t and quadratic sign rounds with coefficient degrees $`O(r+1)`$.
+The scalar bound again applies. This step uses no choice or conditioning
+on a measured label.
+
+### Consequences and boundary
+
+For the joint trial the decoded coordinate at address $`1^p`$ on
+zero old bank must be $`\prod_i x_i`$. Thus $`r=o(p)`$ is impossible
+in this architecture. For two **separately** visible outputs use the
+bound on each bit at zero work. A bilinear decoder adds their degree
+bounds. Even a degree $`p^{o(1)}`$ [polynomial decoder](POLYNOMIAL_OVERHEAD_INDICATOR_FUSION.md#parallel-block-fusion)
+fails for $`r=p^{o(1)}`$. For the joint trial only the final quadratic
+readout needs a deterministic ideal label.
+
+This argument counts the specified rounds, not unrestricted native
+T-depth. It requires the available graph labels used in the Pauli
+tests or the stated restriction on missing labels. A further nonlinear
+interaction that makes the pulled-back readout non-Clifford need not
+obey the proof. Other input codes require their own analysis.
+
+The [bounded replay](../../scripts/certificates/indicator_transfer/verify_cubic_feedback.py)
+checks two-shift examples, coherent mixing on the radical and an
+asymmetric two-bank Clifford mixer. The latter leaks squared norm
+$`15/32`$ out of each graph column. Dressing that mixer with the cubic
+sign restores graph diagonality but takes a Pauli outside the Pauli group.

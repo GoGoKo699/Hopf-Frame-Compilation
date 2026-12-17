@@ -80,6 +80,96 @@ $`O(\log^* n)`$ via the iterated transfer. The
 the simultaneous $`O(N/n)`$ elementary Clifford budget at square-root
 width and T-count. The native masked source is the remaining premise.
 
+### Bilinear recovery and a test for asymmetric masks
+
+The two returned words can instead add binary vectors $`a(x,w),b(x,w)`$
+of any specified lengths to separate arbitrary banks. Each shift must
+be independent of both old banks. Both words use the same initial work,
+and the ideal returned actions fix x and w. For a fixed binary linear
+map L, use the four corners with
+
+```math
+ C_L:\quad Y\gets Y+L(A\otimes B).
+```
+
+The old-bank terms cancel, leaving $`L(a\otimes b)`$. Each nonzero
+entry of L costs one cubic sign term after Hadamards on Y. The
+[dirty phase batches](DIRTY_CUBIC_PHASE_COMPILER.md#1-a-complete-diagonal-compiler)
+therefore give constant extra T-depth and linear cost in the number of
+entries plus the bank lengths. The error is at most
+$`2(\epsilon_a+\epsilon_b)`$, or twice that for two consuming words
+repaired separately as above. A consuming word must expose the correct
+updated bank on its whole ideal output, including every branch with
+nonzero amplitude. Its other outputs may be arbitrary. Two individually
+specified shifts do not follow from a pair of correlated measurement
+outcomes.
+
+There is an exact test for the existence of L. Put $`h(x,w)=a(x,w)\otimes b(x,w)`$
+and form the binary subspace
+
+```math
+ D=\mathrm{span}\{h(x,w)+h(x,0):x,w\}.
+```
+
+The $`2^p`$ vectors $`h(x,0)+D`$ must be independent in the quotient.
+Necessity follows since L kills D and sends those representatives to
+distinct standard basis vectors. For sufficiency extend that assignment
+from their span to a basis of the quotient and compose with the quotient
+map. All tests are finite for specified computable shifts. Enumerating
+work labels can be expensive and gives no efficient preprocessing claim.
+
+### When one masked output already suffices
+
+Consider a successful bilinear pair in the squarefree rings above, with
+possibly different numbers of generators. Suppose the two shifts are
+
+```math
+ a(x,w)=u(m_1(w)+P x),\qquad b(x,w)=u(m_2(w)+Q x),
+```
+
+with fixed binary linear P and Q. Neither mask need be surjective or
+linear. **One of the two physical words already suffices on at least
+half the address bits.** This is a statement about the scaling of this
+construction, independent of whether ordinary multiplication decodes
+the original pair.
+
+At zero work, remove the two constant units by invertible linear
+multiplications in the two factors. Put $`r_i=1+u(P e_i)`$ and
+$`s_i=1+u(Q e_i)`$ for the coordinate vectors $`e_i`$. Independence
+implies the sum of all address columns is nonzero. Factoring this sum
+in the tensor product ring gives
+
+```math
+ 0\ne\prod_{i=1}^p (r_i\otimes1+1\otimes s_i+r_i\otimes s_i).
+```
+
+Some expanded term survives. Thus two index sets covering the address
+have nonzero products of the corresponding r and s elements. One has
+size at least $`p/2`$. Take any k indices from that set, say I on the
+first side. Every $`r_i^2=0`$. The products over all subsets of I are
+independent. In a nontrivial relation multiply by the product on the
+complement in I of an inclusion-minimal supported subset. Only that
+subset survives, contradicting the nonzero full product. A triangular
+subset expansion now gives independence of the $`2^k`$ units
+$`u(P\iota x)`$, where $`\iota`$ inserts k bits at I.
+
+Use the first physical word at an arbitrary private address z and at
+$`z+\iota x`$ by surrounding the latter call with CNOTs. Ring
+multiplication of the two shifts gives $`u(P\iota x)`$ on **every**
+z and w. Compose multiplication with the fixed linear left inverse
+just proved and use it as the bilinear map in the four corners.
+This takes four visits with the same $`1/256`$ threshold, or eight
+at $`1/512`$ for a consuming word. It never initializes z or assumes
+that the physical address can be specialized to zero. Taking $`p=2k`$
+retains sublogarithmic depth and the [allowed source costs](POLYNOMIAL_OVERHEAD_INDICATOR_FUSION.md#parallel-block-fusion).
+A split into disjoint halves, with each bank a group-basis unit on
+its own half and zero masks, attains the half-size guarantee.
+
+[Exact finite replay](../../scripts/certificates/indicator_transfer/verify_bilinear_recovery.py)
+checks the quotient and the restricted single-bank construction.
+The [coherent feedback test](COHERENT_FEEDBACK_SOURCES.md#cubic-graph-feedback)
+also covers a joint readout without two separately visible shifts.
+
 ## Optional constant-error sharpening with an arbitrary dirty signal qubit
 
 Let E' be the above read-only-address implementation at error ε'≤1/16. Use a private indicator bank A rather than the user's bank. With user bank Y temporarily in its Fourier basis, put $`B_Y=(-1)^{A\cdot Y}`$ and $`F=(E\prime)^\dagger B_Y E\prime B_Y`$. On a fixed x,Y sector the actual F is a unitary on private work and its full operator error from $`(-1)^{Y_x} I`$ is at most 2ε'. The external x and Y remain read-only, even if E' changes its own indicator bank internally. A control c of F is exact with the same unconditionally applied E' and actual inverse and the two controlled B_Y phases. Each controlled B_Y is a fixed chronological batch of dirty-mask CCZs. The source and its actual inverse run unconditionally.
