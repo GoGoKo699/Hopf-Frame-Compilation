@@ -15,6 +15,7 @@ import unittest
 
 import numpy as np
 
+from tests.test_interval_barrel_routing import _interval_word, _run
 from tests.test_parallel_bilinear_word_query import (
     _bilinear_phase, _inverse, _monomial,
 )
@@ -112,6 +113,28 @@ class PairedPermutationRoutingTests(unittest.TestCase):
             self.assertEqual(phase, (-1 if active and ((body_a >> 2) & 1) else 1))
             if not active:
                 self.assertEqual((actual_a, actual_e, phase), (a, e, 1))
+
+    def test_malformed_barrel_row_keeps_physical_padding_in_the_permutation(self):
+        # Three data sites, padding at 3, one external bank bit at 4.
+        # An active start of 3 and length 1 swaps the padding with the bank.
+        word = _interval_word(4, 4, 1, "start", "length")
+        params = {"start": 3, "length": 1}
+        for active, dirty in itertools.product(range(2), itertools.product(range(2), repeat=2)):
+            sites, returned = _run(word, range(5), dirty, active, params)
+            self.assertEqual(returned, list(dirty))
+            self.assertEqual(sites, [0, 1, 2, 4, 3] if active else list(range(5)))
+            for a in range(32):
+                bits = [(a >> i) & 1 for i in range(5)]
+                routed, work = _run(word, bits, dirty, active, params)
+                routed[4] ^= active
+                result, work = _run(reversed(word), routed, work, active, params)
+                self.assertEqual(work, list(dirty))
+                expected = sum(bit << i for i, bit in enumerate(result))
+                self.assertEqual(expected, a ^ (active << 3))
+                for e in range(32):
+                    x, y = _shear_word(a, e, sites)
+                    actual = _shear_word(x ^ (active << 4), y, sites, reverse=True)
+                    self.assertEqual(actual, (expected, e))
 
     def test_mutating_selector_can_prevent_auxiliary_return(self):
         identity, cycle = (0, 1, 2), (1, 2, 0)

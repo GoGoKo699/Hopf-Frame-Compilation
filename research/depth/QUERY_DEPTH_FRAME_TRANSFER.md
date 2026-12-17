@@ -373,8 +373,9 @@ The total real error in the wide large-n branch is at most
 All original prefix sectors take a maximum. The ideal intermediate
 operators return the same sole clean flag; ordinary initialized-isometry
 telescoping includes actual flag, source and dirty-core leakage. Each
-pair of new routing arrays returns exactly, and each actual inverse is
-charged. This proves the complete real operator guarantee in this branch.
+auxiliary array E in a [paired wrapper](PAIRED_PERMUTATION_ROUTING.md#4-fair-baseline-and-applications)
+returns exactly. The routed array A undergoes the original conjugated
+body on every selector row. Each actual inverse is charged. This proves the complete real operator guarantee in this branch.
 
 For $`b\lt\sqrt N/n`$, use the original-width R96 circuit:
 $`N/b^2\gt n^2`$ absorbs its fixed-L additive

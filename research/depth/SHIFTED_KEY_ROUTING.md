@@ -137,7 +137,12 @@ indicator on m bits suffices. Use a binary table shear before and
 after its toggle of an arbitrary indicator bank, and reverse the
 indicator. This costs two indicator visits and $`O(l2^m)`$ elementary
 Cliffords. All routing tables have input and output lengths at most
-$`a_*=C(K+w+1)2^{5K}`$ for an absolute C. The several full sweeps of
+$`a_*=(K+w)L=(K+w)2^{5K+1}`$ by counting the entire key and
+payload layout. Each promoted XOR has two root sectors. Each uses
+the routed operation and its inverse, both with one J and one inverse J.
+Each J has two packing tables and three payload tables, so there are
+at most $`2\cdot2\cdot2\cdot5\cdot2=80`$ sequential child indicator
+visits, including the reverse calls. The several full sweeps of
 V and its actual inverse run on disjoint leaves. The zero-key copy
 tests use the [earlier dirty construction](../../docs/DIRTY_SUM_COMPRESSION.md#6-indicator-and-complete-frame-consequences)
 with $`O(\log(K+2))`$ depth. Thus the combined depth is at most an
@@ -177,11 +182,13 @@ to raw indicators have arities at most
  a_*(p)\le 2^{O(s+\log(k+2))}=2^{O(s)}=p^{o(1)}.
 ```
 
-For all p below a fixed cutoff use the original exact dirty indicator.
-Choose the cutoff large enough that $`a_*(p)\le p/4`$ above it.
-Use the explicit register counts or absolute upper bounds from the
-constructions to fix it. All tables and finite searches terminate.
-No classical running-time bound is needed.
+For zero or one address bit use the direct Clifford word. Otherwise
+count K and w for both completed relative XORs before emitting any
+recursive table. Use their maximum $`a_*(p)`$ and fall back to the
+original exact dirty indicator whenever $`a_*(p)\gt p/4`$. This
+computable guard fires only finitely often by the preceding estimate.
+All tables and finite searches terminate. No classical running-time
+bound is needed.
 
 For the maximum of the forward and actual-inverse depths D and an
 upper bound $`V_0`$ on each volume measure the preceding schedules give

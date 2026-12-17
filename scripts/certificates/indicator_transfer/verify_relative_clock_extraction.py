@@ -50,8 +50,15 @@ def trials():
     for d, e, e_hat in product(range(Q), ODD, ODD):
         d_hat = d * pow(e, -1, Q) * e_hat % Q
         total += mul(law[d, d_hat], law[e, e_hat])
+    # Jointly wrong estimates can preserve the ratio. Requiring both
+    # estimates to be individually correct gives an irrational weight.
+    both = sum((mul(law[d, d], law[e, e]) for d, e in product(range(Q), ODD)),
+               start=np.zeros(2, dtype=np.int64))
+    scale = Q * len(ODD) * denominator**2
+    assert tuple(both) == (7 * scale // 16, scale // 4)
+    assert tuple(law[1, 5]) == (3 * denominator // 8, -denominator // 4)
     assert total[1] == 0
-    probability = Fraction(int(total[0]), Q * len(ODD) * denominator**2)
+    probability = Fraction(int(total[0]), scale)
     alpha = Fraction((4 * Q) // (4 * probability), 4 * Q)
     beta = Q * (Fraction(1, 4) - alpha * probability)
     assert (probability, alpha, beta) == (Fraction(7, 8), Fraction(9, 32), Fraction(1, 32))
