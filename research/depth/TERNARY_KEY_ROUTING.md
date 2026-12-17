@@ -140,3 +140,6 @@ parallel repetition is inferred.
 
 [Finite replay](../../scripts/certificates/indicator_transfer/verify_ternary_key_routing.py)
 checks the key permutations and the selection and return identities.
+An exact 64-column leaf test uses data in the X basis, a minus sign on
+the zero-key sector and dense mixing on its complement. Substituting
+the forward word for the actual inverse fails this test.

@@ -64,10 +64,25 @@ depth order and the possibility of a constant bound remain undecided.
 5. [Normalization and frame transfer](research/depth/SIGNED_CLOCK_ALIGNMENT.md#5-normalization-and-fixed-accuracy-frames) use three balanced blocks, the R91 allocation, R98 and exact Clifford resynthesis. The source is exact, so the frame approximation budget is unchanged.
 6. [Recursive improvement](research/depth/SHIFTED_KEY_ROUTING.md) replaces the ternary step with reversible binary shifts. Check the collision count, the strictly smaller input arities, the constant number of recursive table layers and the final volume induction.
 
+### Internal audit of [3e1dde48](https://github.com/GoGoKo699/Hopf-Frame-Compilation/commit/3e1dde48c768f49893c5a673bf825fba2048fee3)
+
+The audit found one overstatement in the earlier
+[paired router](research/depth/PAIRED_PERMUTATION_ROUTING.md#4-fair-baseline-and-applications).
+A malformed active interval can move padding. Copying the entire
+physical permutation preserves the old action on these rows. The
+resource and error bounds above are unchanged.
+
+Two checks of the proof use [signed permutations](research/depth/SIGNED_CLOCK_ALIGNMENT.md#6-computational-basis-check)
+to verify the comparison and a [slower arithmetic schedule](research/depth/SIGNED_CLOCK_ALIGNMENT.md#7-independent-arithmetic-bound-for-the-clocks)
+to recover both depth bounds. The [recursion](research/depth/SHIFTED_KEY_ROUTING.md#3-native-cost-of-routing-and-return)
+uses at most 80 sequential child indicator visits per promoted relative
+XOR. Count the physical slots before recursing. The guard in Section 4
+ensures strict descent.
+
 The [finite replays](scripts/certificates/indicator_transfer/README.md)
 verify individual steps at small sizes. The universal claims rest on
-the analytical proofs. Independent technical review should audit these
-steps before relying on the result for publication.
+the analytical proofs. External technical review remains
+advisable before relying on the result for publication.
 
 <a id="the-two-useful-source-interfaces"></a>
 <a id="other-retained-results-and-alternatives"></a>

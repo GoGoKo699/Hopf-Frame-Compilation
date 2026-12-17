@@ -199,12 +199,22 @@ extension, not just its action on ideal loaded parameters. H-zero rows
 are identity by the old exact guard. Every listed selector field is
 disjoint from both A and E and remains unchanged by its actual body.
 
-Every selected permutation fixes its prescribed padding at the completed
-boundary. Any padding and the new E arrays are arbitrary, and remain
-excluded from the body's initialization predicates. This replacement
-does not modify a source, remove an inverse, or change the decoded
-operator. Its relevance to the remaining long-query contribution is
-proved separately in the conditional transfer chapter.
+Include every site of the physical permutation in A, including barrel padding.
+The [interval exchange](SELECTED_DIRTY_ROUTING.md#complete-interval-exchanges-and-the-selected-coin-layout)
+fixes the padding for valid active parameters and is identity for H zero.
+A malformed active row can move it. For example, take three data sites
+padded to four, a one-site bank, start 3 and length 1. The completed
+exchange swaps the padding with the bank. An X on the bank between
+layout and unlayout then flips the padding. Replacing the row by
+identity would flip the bank instead.
+
+Equation (3) returns E for **every** row and reproduces the original
+body conjugated by the original permutation on the enlarged A. Only
+the ideal active image and the inactive sector use the padding guarantee.
+On leakage the entire old unitary is reproduced, so the
+[frame error estimate](QUERY_DEPTH_FRAME_TRANSFER.md#2-audit-of-one-modified-early-stage)
+is unchanged. Arbitrary padding and E remain outside the initialization
+predicates.
 
 ## 5. Selected address packing for completed XOR queries
 
@@ -299,7 +309,7 @@ X. Selected packing supplies the alternative when ragged physical
 subsets have a large union. The conditional R98 proof audits these two
 cases separately and charges their common output word and live arrays.
 
-The [six bounded fixtures](../../tests/test_paired_permutation_routing.py)
+The [bounded fixtures](../../tests/test_paired_permutation_routing.py)
 check the native sparse-grid phase echo on all 32,768 occupied inputs,
 all three-site permutations including noninvolutive cycles, actual
 inverse work return with every selector and activity value, and a
@@ -308,6 +318,8 @@ return. The two packing fixtures check a native body that temporarily
 changes its address and selector but restores them, and a ragged
 maximum-width-two/union-width-three example with common prefix, explicit
 inactive and invalid rows, arbitrary output offsets and paired arrays.
+The barrel regression compares the physical interval word and paired
+wrapper even when a malformed active row routes a padding site.
 The native evaluator is shared with R91's retained tests. These exact
 finite checks support the identities; the resource bounds above are
 analytic and do not assert a scalable emitter.

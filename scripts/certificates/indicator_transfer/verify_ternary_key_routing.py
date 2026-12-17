@@ -3,6 +3,33 @@
 from itertools import product
 from random import Random
 
+import numpy as np
+
+
+def check_mixing_leaf():
+    """All columns of a selective copy with a dense, noninvolutive complement."""
+    # Order: two key bits, data, internal target t, private work, copy y.
+    # On key zero the data basis is the X basis. The minus state toggles t.
+    def eye(n):
+        return np.eye(n, dtype=np.int64)
+
+    x = eye(2)[::-1]
+    plus, minus = eye(2) + x, eye(2) - x  # Twice the two projectors.
+    scaled = np.zeros((32, 32), dtype=np.int64)
+    scaled[:8, :8] = -6 * (np.kron(plus, eye(4)) + np.kron(minus, np.kron(x, eye(2))))
+    # On the 24-dimensional complement use a scaled reflection followed by
+    # a cyclic permutation. This mixes all nonzero keys and private work.
+    scaled[8:, 8:] = np.roll(12 * eye(24) - 1, 1, axis=0)
+    v = np.kron(scaled, eye(2))
+    assert np.array_equal(v.T @ v, 144 * eye(64))
+    copy = eye(64)
+    cols = np.arange(16)
+    copy[:, cols] = copy[:, cols ^ ((cols >> 2) & 1)]
+    expected = 144 * eye(64)
+    expected[:16, :16] = 72 * (np.kron(plus, eye(8)) + np.kron(minus, np.kron(eye(4), x)))
+    assert np.array_equal(v.T @ copy @ v @ copy, expected)
+    assert not np.array_equal(v @ copy @ v @ copy, expected)
+
 
 def exchange(a, b, enabled, old):
     b ^= int(b >= 2)
@@ -79,6 +106,8 @@ def check_tree(row, k, rng):
 
 
 if __name__ == "__main__":
+    check_mixing_leaf()
+    print("Selective copy with dense off-code mixing: 64 columns")
     rng = Random(739)
     triples = trees = 0
     for k in range(1, 7):

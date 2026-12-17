@@ -473,9 +473,10 @@ and $`Z_{\mathrm{coin}}`$ of capacities $`q_{\max}`$ and $`r_{\max}`$,
 respectively. They are disjoint from A and all metadata.
 
 Pad A to $`W=2^{\lceil\log_2\max\{L,2\}\rceil}`$ sites with arbitrary
-dirty wires, obtaining $`\widetilde A`$. The padding may move during a
-barrel rotation; every completed interval exchange fixes it. No padding
-wire is assumed clean.
+dirty wires, obtaining $`\widetilde A`$. Padding can move during a
+barrel rotation. Valid active exchanges and all inactive exchanges
+restore it. [Malformed active rows](PAIRED_PERMUTATION_ROUTING.md#4-fair-baseline-and-applications)
+can exchange padding with a bank. No padding wire is assumed clean.
 
 Reserve four parameter words, each of $`O(\ell)`$ bits, outside the free
 reserve: the two starts a,b and the two lengths q,r. These words are zero

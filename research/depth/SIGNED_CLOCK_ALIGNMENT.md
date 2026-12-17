@@ -207,7 +207,7 @@ clock with an arbitrary k-bit output z. Use this chronological word.
 
 The first XOR adds $`u=c\beta_1^{-1}\bmod Q`$ to z. The actual inverse
 readout is also an XOR, now by $`u-m\bmod Q`$. The final inverse V
-restores c. Thus the whole word E' returns all clocks and adds by XOR
+restores c. Thus on each joint clock eigenvector E' adds by XOR
 the bit string
 
 ```math
@@ -216,7 +216,9 @@ the bit string
 
 For every c and every odd root key, $`F=0`$ if and only if $`m=0`$,
 since $`0\le m\le p\lt Q`$. The displacement can depend on the keys.
-The test of whether it vanishes is independent of them.
+This intermediate word can entangle the clocks with z. The zero
+test is independent of the keys. The [operator check](#6-computational-basis-check)
+below shows where the clocks factor out.
 The bound for E' is $`194d(k)+O(\log^3(k+2))`$.
 
 Apply the [exact displaced-indicator test](INDICATOR_PRECISION_AMPLIFICATION.md#exact-tests-of-supplied-returned-boolean-xors)
@@ -338,3 +340,141 @@ circuit U satisfies
 
 The norm covers all logical columns, literal phases, clean leakage
 and arbitrary entangled dirty inputs, including return of the work.
+
+## 6. Computational-basis check
+
+The following calculation checks the connection between a completed
+relative XOR, the aligned power and the equality test. The native
+costs come from Sections 1–5, including the circuit for the relative
+XOR.
+
+Let A be an ordinary or signed cycle and B a signed cycle on a
+separate register. For $`u\in\mathbb Z_Q`$ set
+
+```math
+ P_u(A,B)=\frac1Q\sum_{j=0}^{Q-1} A^j B^{-uj}.
+```
+
+This group average projects onto the fixed space of $`AB^{-u}`$,
+so $`AP_u=B^uP_u`$. The projectors commute. Different u cannot
+share a nonzero vector in their ranges. Indeed, for nonzero
+$`d=u-v\bmod Q`$, some multiple of d equals q modulo Q because Q
+is a power of two. A vector fixed by $`B^d`$ would be fixed by
+$`B^q=-I`$. Similarly $`\sum_u B^{-uj}=0`$ for nonzero j by
+translating u by a value that negates every summand. Hence
+$`\sum_u P_u=I`$. For signed A, even u give zero by pairing j with
+$`j+q`$. On the eigenvectors of Section 1 the surviving u is the
+relative label. Thus
+
+```math
+ D_k=\sum_u P_u(A,B)\otimes X^{[u]},\qquad
+ X^{[u]}|z\rangle=|z\oplus u\rangle .
+```
+
+In particular every computational entry is real and dyadic. Only
+signed permutations enter the sum. This identity requires no physical
+implementation of a Fourier transform or a free sum of unitaries.
+
+For the tree, multiply the commuting edge projectors for one tuple
+of ratios and call the product P. Along every path the edge
+identities give $`T_i^{R_i}P=T_1P`$. Summing over all tuples
+therefore gives the following form of the aligned power on the full
+space, with identities on the other clocks understood.
+
+```math
+ V_m=\sum_{j=0}^{Q-1}|j\rangle\langle j|_C\otimes T_1^{jm}.
+```
+
+Let U increment C. Then $`V_m U V_m^\dagger=U T_1^m`$, including
+the wrap at Q since $`T_1^Q=I`$. Consequently
+$`V_m P_u(U,T_1)V_m^\dagger=P_{u-m}(U,T_1)`$.
+The comparison of Section 4 is
+
+```math
+ E'=V_m^\dagger R^\dagger V_m R
+   =\sum_u P_u(U,T_1)\otimes X^{[u\oplus((u-m)\bmod Q)]}.
+```
+
+In the four corners every term with a fixed u toggles the same
+equality bit and returns z and both banks. Summing the projectors
+then leaves identity on both clocks, even with a reference. The
+[integer replay](../../scripts/certificates/indicator_transfer/verify_clock_projectors.py)
+checks the projector identities, a two-edge path and all comparison
+columns for $`Q=2,4,8`$.
+
+## 7. Independent arithmetic bound for the clocks
+
+Both final depth bounds survive a slower implementation of the
+intermediate tables. Here is a check using only the
+[binary counter tree](../../docs/PARALLEL_DIRTY_LOOKUP.md#6-a-polylogarithmic-depth-indicator-using-dirty-counters)
+and a direct schedule for the
+[reduced Remaud–Vandaele adder](../../docs/PARALLEL_DIRTY_LOOKUP.md#exact-modular-adders).
+It avoids using optimized ladder depths or pipelined sum compression
+in the new raw indicator.
+
+Write a,b for the original m-bit addends in A,B, and c for the carries
+with $`c_0=0`$. The following word adds A into B modulo $`2^m`$.
+
+1. XOR $`A_i`$ into $`B_i`$ for positive i. In descending order
+   XOR $`A_{i-1}`$ into $`A_i`$ for $`i\ge2`$.
+2. In ascending order from i=0 to $`m-2`$ perform
+   $`A_{i+1}\gets A_{i+1}\oplus A_iB_i`$.
+3. Repeat the first B update. Complement $`B_i`$ for
+   $`1\le i\le m-2`$, apply the inverse of step 2 with the current
+   controls, then undo the complements.
+4. Reverse the descending A updates and XOR every $`A_i`$ into $`B_i`$.
+
+After step 2, $`A_i=a_i\oplus c_i`$. The first edge uses
+$`c_1=a_0 b_0`$, and the later edges use
+$`c_{i+1}=a_i\oplus(a_i\oplus c_i)(a_i\oplus b_i)`$.
+After the second B update $`B_i=b_i\oplus c_i`$ for every i.
+On the interior edges,
+
+```math
+ (a_i\oplus c_i)(1\oplus b_i\oplus c_i)
+ =(a_i\oplus c_i)(a_i\oplus b_i).
+```
+
+Thus the descending nonlinear gates restore exactly the former A
+differences. The bottom edge has unchanged controls. Step 4 returns A
+and finishes the sum. At one bit only the final CNOT is needed.
+
+First use the serial word with linear T-depth in the binary counter
+tree, including its [two-addition increments](../../docs/PARALLEL_DIRTY_LOOKUP.md#a-read-only-controlled-increment-using-two-additions).
+A t-input table needs only $`O(\log(t+2))`$ stages of additions on
+$`O(\log(t+2))`$ bits, plus cyclic routing and the output echo. This
+gives $`O(\log^2(t+2))`$ depth and $`2^{O(t)}`$ volume for a Boolean
+table, retaining read-only shared controls.
+
+Now accelerate step 2 on m-bit **private** operands. Split the
+A sequence at an edge after index h. Run the left and right internal
+ladders in parallel. For every $`j\gt h`$ in the right part, XOR
+
+```math
+ A_h\prod_{i=h}^{j-1} B_i
+```
+
+into $`A_j`$ in one parallel table batch. This is the missing term
+from the left part by expansion of the ascending recurrence. The
+controls remain fixed throughout that batch. Halve recursively and
+use actual adjoints for the descending ladder. The serial counter
+tables just proved give $`O(\log^3(m+2))`$ depth and $`2^{O(m)}`$
+volume for the private adder. There is no call from the serial
+adder back to the accelerated one.
+
+For the functional addition in each window, use the same balanced
+split as in [virtual addition](VIRTUAL_FUNCTION_ARITHMETIC.md#3-functional-addition-into-an-arbitrary-register).
+Implement each carry increment by two private additions with the
+low helper bit toggled by the carry table, as in Section 3. This
+costs $`O(\log^4(k+2))`$ depth across all split levels. Section 3's
+sum trees also cost $`O(\log^4(k+2))`$ with this adder. Short probes
+and path tables now cost $`O(\log^2(k+2))`$ depth, and ternary
+routing costs $`O(K\log^2(K+2))`$. These changes fit both the direct
+bound and the [recursive depth recurrence](SHIFTED_KEY_ROUTING.md#4-the-decreasing-recursion).
+This substitution concerns only the raw indicator. The later word
+allocation, frame transfer and Clifford counts use their original
+proofs.
+
+The [ladder replay](../../scripts/certificates/indicator_transfer/verify_clock_ladders.py)
+checks both directions of the split schedule, its controls and its
+sum against integer addition.

@@ -213,4 +213,8 @@ the resulting two-clock operation on disjoint pairs within a layer.
 A [finite replay](../../scripts/certificates/indicator_transfer/verify_relative_clock_extraction.py)
 uses five probes per label at modulus eight. It checks the probability
 and mixture exactly, and tests the verification, reflection and copy
-on the small sector columns numerically.
+on the small sector columns numerically. In that fixture the success
+probability is $`7/8`$, whereas the probability of decoding both labels
+correctly is $`7/16+\sqrt 2/4`$. For instance, when $`d=e=1`$ the
+two estimates can both be 5 and preserve the ratio. Demanding two
+correct labels would lose the dyadic calibration.
