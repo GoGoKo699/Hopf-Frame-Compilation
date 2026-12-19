@@ -1,18 +1,19 @@
-# Sublogarithmic T-Depth for Quantum State Preparation and Hopf Frames
+# Sublogarithmic T-Depth for Complete Hopf Frames
+
+<a id="sublogarithmic-t-depth-for-quantum-state-preparation-and-hopf-frames"></a>
 
 <a id="exact-and-fault-tolerant-compilation-of-hopf-differential-frames"></a>
 
-**How few T rounds can prepare an arbitrary quantum state with optimal
-T-count and total gate count?**
+**How few T rounds suffice to compile every column of a prescribed Hopf frame?**
 
-For $`n`$ qubits, **sublogarithmically many rounds suffice**. At fixed
-error $`1/64`$, one measurement-free Clifford+T circuit per target achieves
-both the optimal worst-case T-count and the optimal worst-case total
-elementary gate count. The same bounds hold even when we prescribe every
-column of the Hopf frame containing the state.
+A frame fixes a state and the directions used to read its gradient.
+Even when the state is a single basis vector, another column can encode
+an arbitrary quantum state. The circuit must implement both coherently.
 
-Write $`N=2^n`$. The state and frame constructions achieve all of the
-following bounds together.
+At operator error $`1/64`$, every real or phase-dressed complex magnitude
+frame admits a measurement-free Clifford+T circuit with sublogarithmic
+T-depth, optimal worst-case T-count and optimal worst-case total elementary
+gate count. Write $`N=2^n`$. The same circuit achieves all five bounds.
 
 | Resource | Bound |
 |---|---|
@@ -30,24 +31,8 @@ The optimal T-depth remains open.
 
 ## Three main theorems
 
-### Theorem 1. Quantum state preparation
-
-Every complex $`n`$-qubit pure state $`|\psi\rangle`$ can be prepared
-from an all-zero system register with the resources above. For every
-joint state $`|\chi\rangle`$ of the borrowed register and an external
-reference, the output is within vector norm $`1/64`$ of
-
-```math
- |\psi\rangle\,|0\rangle_{\rm clean}\,|\chi\rangle .
-```
-
-This single error bound includes the return of all workspace. To see
-why the result holds for arbitrary amplitudes, split the state recursively
-by its first bit. The norms of the two branches determine a real rotation
-at each node. The phases of the leaves recover the complex amplitudes.
-The resulting state is the first column of the frame in Theorem 2.
-
-[State reduction and input assumptions](manuscript/PUBLICATION_SCOPE.md#theorem-1) · [Gate-count lower bounds](research/depth/CLIFFORD_COUNT_AT_SQUARE_ROOT_WIDTH.md#arbitrary-pure-state-preparation-at-fixed-accuracy)
+Theorem 2 is the main result. The theorem numbers follow the [original
+statements](https://github.com/GoGoKo699/Hopf-Frame-Compilation/tree/v1.1.0).
 
 <a id="target-and-resource-contract"></a>
 
@@ -93,6 +78,32 @@ Restricting the input to $`|0^n\rangle`$ proves Theorem 1.
 
 [Frame definition](docs/HOPF_INTERFACE.md) · [Full statement](manuscript/PUBLICATION_SCOPE.md#theorem-2) · [From queries to frames](research/depth/QUERY_DEPTH_FRAME_TRANSFER.md)
 
+### Theorem 1. Quantum state preparation
+
+**First-column corollary of Theorem 2.**
+
+Every complex $`n`$-qubit pure state $`|\psi\rangle`$ can be prepared
+from an all-zero system register with the resources above. For every
+joint state $`|\chi\rangle`$ of the borrowed register and an external
+reference, the output is within vector norm $`1/64`$ of
+
+```math
+ |\psi\rangle\,|0\rangle_{\rm clean}\,|\chi\rangle .
+```
+
+This single error bound includes the return of all workspace. To see
+why the result holds for arbitrary amplitudes, split the state recursively
+by its first bit. The norms of the two branches determine a real rotation
+at each node. The phases of the leaves recover the complex amplitudes.
+The resulting state is the first column of the frame in Theorem 2.
+
+[State reduction and input assumptions](manuscript/PUBLICATION_SCOPE.md#theorem-1) · [Gate-count lower bounds](research/depth/CLIFFORD_COUNT_AT_SQUARE_ROOT_WIDTH.md#arbitrary-pure-state-preparation-at-fixed-accuracy)
+
+For state preparation alone, [The Cost of Initialization in Quantum State
+Preparation](https://github.com/GoGoKo699/Borrowed-Qubit-State-Preparation) gives a direct construction with no initialized helpers
+and exact borrowed return. It treats every workspace budget and variable
+precision. The two proofs share the [signed-clock lookup](docs/RELATED_WORK.md#shared-lookup-and-state-preparation).
+
 ### Theorem 3. Exact coherent lookup
 
 For every Boolean function on $`n`$ bits, a circuit with **zero initialized
@@ -135,10 +146,24 @@ and may be expensive. The bounds concern quantum circuits.
 <a id="two-clean-count-theorem-and-remaining-depth-gap"></a>
 <a id="one-clean-count-frontier-and-remaining-depth-gap"></a>
 
+## What if no helpers start at zero?
+
+A [separate complete-frame corollary](docs/ZERO_CLEAN_FRAMES.md) handles
+both families at $`1/64`$ for $`n\ge8`$, with exact borrowed return.
+For any borrowed budget $`B\ge0`$ put $`W=\min\{n+B,\sqrt N\}`$.
+The optimal worst-case counts are $`\Theta(N/W)`$ T gates and
+$`\Theta(N/\log_2(W+2))`$ total gates. With only the logical wires
+the optimal worst-case T-depth is $`\Theta(N/n^2)`$.
+
+This circuit processes the levels in order. The sublogarithmic-depth
+compiler above uses one clean qubit. At seven qubits with no extra
+wires, a [determinant obstruction](docs/ZERO_CLEAN_FRAMES.md#4-why-seven-qubits-do-not-suffice-uniformly)
+rules out the literal-phase guarantee for some phase-dressed frames.
+
 ## Can the T-depth be constant?
 
-The question is open for state preparation and for complete frames under
-the simultaneous bounds above. For sufficiently large $`n`$, some real
+The question is open for complete frames under the simultaneous bounds
+of Theorem 2. It is also open for its state corollary. For sufficiently large $`n`$, some real
 and phase-dressed frames require [at least seven T layers](research/depth/REAL_PAIRED_LIFT_REJECTION.md)
 with one clean qubit at error $`1/64`$. This lower bound concerns the
 complete operator. A first-column preparation may use a different completion.

@@ -9,16 +9,17 @@
 
 [Theorems and supporting results](../manuscript/PUBLICATION_SCOPE.md) · [Proof map](README.md#proof-chapters) · [Research catalogue](../research/README.md) · [Continuing workspace](../WORKSPACE.md)
 
-**Can constant T-depth suffice for arbitrary state preparation? Can it suffice for every prescribed Hopf frame?**
+**Can every prescribed Hopf frame be compiled in constant T-depth? Can an arbitrary state be prepared in constant T-depth?**
 Both questions remain open at error $`1/64`$ with one clean ancilla, $`O(\sqrt N)`$ borrowed qubits, $`O(\sqrt N)`$ T gates and $`O(N/n)`$ total elementary gates, where $`N=2^n`$.
 
 ## Current status
 
 | Target | Established native T-depth and scope |
 |---|---|
+| Theorem 2 · Complete frames | The [recursive signed-clock construction](../research/depth/SHIFTED_KEY_ROUTING.md) gives $`2^{O(\sqrt{\log\log(n+4)})}`$ depth for both families. The [seven-layer worst-case lower bound](#constant-depth-frontier) holds for sufficiently large $`n`$ with one clean ancilla, even at arbitrary finite dirty width and gate counts. The bound is independent of system size. |
 | Theorem 1 · Arbitrary pure states | $`2^{O(\sqrt{\log\log(n+4)})}=o(\log n)`$. Restrict a [phase-dressed frame](HOPF_INTERFACE.md#6-phase-dressed-complex-magnitude-frame) to the zero system input. The error includes joint work return. A state preparer may choose any completion, so the frame lower bound does not transfer. |
-| Theorem 2 · Complete frames | The [recursive signed-clock construction](../research/depth/SHIFTED_KEY_ROUTING.md) gives the same depth for both families. The [seven-layer worst-case lower bound](#constant-depth-frontier) holds for sufficiently large $`n`$ with one clean ancilla, even at arbitrary finite dirty width and gate counts. The bound is independent of system size. |
 | Theorem 3 · Exact Boolean lookup | [Relative clock readout](../research/depth/RELATIVE_CLOCK_WINDOWS.md) and [alignment](../research/depth/SIGNED_CLOCK_ALIGNMENT.md) enable a [general word query](#exact-word-queries-and-frame-depth) with zero clean ancillas and exact return. For one output bit, $`O(\sqrt N)`$ borrowed qubits and T gates suffice at the same depth bound. The frame construction uses multiple output lengths and widths. |
+| [Zero-clean complete frames](ZERO_CLEAN_FRAMES.md) | At $`1/64`$ and $`n\ge8`$ both counts are optimal at every borrowed budget with exact borrowed return. On the logical wires alone the optimal worst-case depth is $`\Theta(N/n^2)`$. The layerwise proof gives no sublogarithmic depth bound at square-root width. |
 | Gate counts | [Clifford resynthesis](../research/depth/CLIFFORD_COUNT_AT_SQUARE_ROOT_WIDTH.md) gives the sharp worst-case gate counts for Theorems 1 and 2 without increasing T-depth. The optimal depth order remains open for both. |
 
 ### Complete-frame contract and precision tradeoffs

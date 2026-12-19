@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "compiler-robust-hopf-qbp"
 version = "1.0.2"
-description = "Constructions and verification for sublogarithmic T-depth quantum state preparation and complete Hopf frames."
+description = "Clifford+T compilation of complete Hopf frames, exact coherent lookup and verification."
 requires-python = ">=3.11"
 dependencies = ["numpy>=1.24,<3"]
 

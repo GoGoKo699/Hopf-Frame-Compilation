@@ -1,6 +1,6 @@
-# Sublogarithmic T-Depth for Quantum State Preparation and Hopf Frames
+# Sublogarithmic T-Depth for Complete Hopf Frames
 
-> Ruge Lin. At fixed joint error 1/64, arbitrary complex states and complete prescribed Hopf frames admit the same optimal worst-case gate counts with sublogarithmic native T-depth. Exact coherent lookup is the main construction.
+> Ruge Lin. Complete prescribed Hopf frames at operator error 1/64 with optimal gate counts and sublogarithmic native T-depth. State preparation is a first-column corollary.
 
 Canonical repository: https://github.com/GoGoKo699/Hopf-Frame-Compilation
 
@@ -8,9 +8,12 @@ Canonical repository: https://github.com/GoGoKo699/Hopf-Frame-Compilation
 
 Write N = 2^n. In Theorems 1 and 2 a single measurement-free Clifford+T circuit for each target uses one clean ancilla, O(sqrt(N)) borrowed qubits, O(sqrt(N)) T gates, O(N/n) total elementary gates and 2^{O(sqrt(log log(n+4)))} T-depth. Work return is included in the joint error. Optimal T-depth remains open.
 
-1. [Arbitrary quantum state preparation](https://raw.githubusercontent.com/GoGoKo699/Hopf-Frame-Compilation/main/manuscript/PUBLICATION_SCOPE.md#theorem-1). Joint vector error includes an arbitrary borrowed register and any reference. [First-column reduction](https://raw.githubusercontent.com/GoGoKo699/Hopf-Frame-Compilation/main/REVIEW.md#3-from-state-preparation-to-hopf-frames).
-2. [Complete Hopf frames](https://raw.githubusercontent.com/GoGoKo699/Hopf-Frame-Compilation/main/manuscript/PUBLICATION_SCOPE.md#theorem-2). Full operator guarantee for real and phase-dressed complex magnitude frames. [Query transfer](https://raw.githubusercontent.com/GoGoKo699/Hopf-Frame-Compilation/main/research/depth/QUERY_DEPTH_FRAME_TRANSFER.md) uses the full word lookup below. The seven-layer worst-case lower bound is for complete frames with one clean ancilla, for sufficiently large n.
-3. [Exact Boolean lookup](https://raw.githubusercontent.com/GoGoKo699/Hopf-Frame-Compilation/main/manuscript/PUBLICATION_SCOPE.md#theorem-3). Zero initialized ancillas, O(sqrt(N)) borrowed qubits and T gates, same depth order, exact return. [Bilinear word allocation](https://raw.githubusercontent.com/GoGoKo699/Hopf-Frame-Compilation/main/research/depth/PARALLEL_BILINEAR_WORD_QUERY.md#4-an-allocation-at-every-sufficient-dirty-width) covers all output lengths and sufficient widths.
+- Theorem 2. [Complete Hopf frames](https://raw.githubusercontent.com/GoGoKo699/Hopf-Frame-Compilation/main/manuscript/PUBLICATION_SCOPE.md#theorem-2). Full operator guarantee for real and phase-dressed complex magnitude frames. [Query transfer](https://raw.githubusercontent.com/GoGoKo699/Hopf-Frame-Compilation/main/research/depth/QUERY_DEPTH_FRAME_TRANSFER.md) uses the full word lookup below. The seven-layer worst-case lower bound is for complete frames with one clean ancilla, for sufficiently large n.
+- Theorem 1. [Arbitrary quantum state preparation](https://raw.githubusercontent.com/GoGoKo699/Hopf-Frame-Compilation/main/manuscript/PUBLICATION_SCOPE.md#theorem-1). Joint vector error includes an arbitrary borrowed register and any reference. [First-column reduction](https://raw.githubusercontent.com/GoGoKo699/Hopf-Frame-Compilation/main/REVIEW.md#3-from-state-preparation-to-hopf-frames).
+- Theorem 3. [Exact Boolean lookup](https://raw.githubusercontent.com/GoGoKo699/Hopf-Frame-Compilation/main/manuscript/PUBLICATION_SCOPE.md#theorem-3). Zero initialized ancillas, O(sqrt(N)) borrowed qubits and T gates, same depth order, exact return. [Bilinear word allocation](https://raw.githubusercontent.com/GoGoKo699/Hopf-Frame-Compilation/main/research/depth/PARALLEL_BILINEAR_WORD_QUERY.md#4-an-allocation-at-every-sufficient-dirty-width) covers all output lengths and sufficient widths.
+
+- [Zero-clean complete frames](https://raw.githubusercontent.com/GoGoKo699/Hopf-Frame-Compilation/main/docs/ZERO_CLEAN_FRAMES.md). At 1/64 for n >= 8, exact borrowed return at every budget B. With W = min(n+B,sqrt(N)), optimal T-count Theta(N/W) and size Theta(N/log(W+2)). Separate layerwise depth.
+- [The Cost of Initialization in Quantum State Preparation](https://github.com/GoGoKo699/Borrowed-Qubit-State-Preparation). Direct state preparation, exact borrowed return, variable precision and the initialization depth separation. Both papers use signed clocks.
 
 ## Hopf-independent Clifford+T results
 

@@ -1,4 +1,6 @@
-# Sublogarithmic T-Depth for Quantum State Preparation and Hopf Frames
+# Sublogarithmic T-Depth for Complete Hopf Frames
+
+<a id="sublogarithmic-t-depth-for-quantum-state-preparation-and-hopf-frames"></a>
 
 <a id="proof-roadmap-exact-and-fault-tolerant-hopf-frame-compilation"></a>
 
@@ -6,18 +8,16 @@
 
 ## 1. Introduction
 
-How many rounds of T gates does it take to prepare an arbitrary state if
-both the T-count and total elementary gate count must be asymptotically
-optimal? At fixed accuracy, **fewer than any positive power of
-$`\log n`$ rounds suffice**. The circuit also implements every prescribed
-column of a Hopf frame containing the target state.
+A prescribed Hopf frame fixes the state column and every marker column.
+The inverse frame reads gradient coordinates in those directions.
+Changing a marker can change the decoded gradient while leaving the
+prepared state intact.
 
-The proof below starts with the short reduction from state preparation
-to frame compilation. The main construction then runs in the opposite
-direction. Sections 5–6 build exact table queries on arbitrary borrowed
-qubits. Section 7 uses those queries to compile the frame. Section 8
-shows why the circuit can retain its T-depth while reaching both optimal
-gate counts.
+Can the compiler preserve the whole operator at the optimal gate counts
+for preparing one state? At error $`1/64`$, Theorem 2 does so with
+**fewer than any positive power of $`\log n`$ T rounds**. Section 3
+derives the state corollary. Sections 5–6 construct exact lookup,
+Section 7 compiles the frame and Section 8 proves the count bounds.
 
 ## 2. Computational model and main results
 
@@ -34,8 +34,8 @@ for the specified target.
 
 | Theorem | Task | Clean ancillas | Borrowed qubits | T gates | T-depth |
 |---|---|---:|---:|---:|---:|
-| 1 | Prepare an arbitrary complex pure state | 1 | $`O(\sqrt N)`$ | $`O(\sqrt N)`$ | $`O(d(n))`$ |
 | 2 | Implement a complete real or phase-dressed complex magnitude frame | 1 | $`O(\sqrt N)`$ | $`O(\sqrt N)`$ | $`O(d(n))`$ |
+| 1 | Prepare an arbitrary complex pure state | 1 | $`O(\sqrt N)`$ | $`O(\sqrt N)`$ | $`O(d(n))`$ |
 | 3 | XOR one prescribed Boolean table entry into an arbitrary target | 0 | $`O(\sqrt N)`$ | $`O(\sqrt N)`$ | $`O(d(n))`$ |
 
 Theorems 1 and 2 use $`O(N/n)`$ elementary gates in total. Their error
@@ -45,6 +45,9 @@ qubits. Theorem 3 is exact, including workspace return and literal phase.
 <a id="1-why-the-complete-operator-is-the-target"></a>
 
 ## 3. From state preparation to Hopf frames
+
+For state preparation with exact borrowed return and no initialized
+helpers, see [the companion manuscript](https://github.com/GoGoKo699/Borrowed-Qubit-State-Preparation).
 
 **Theorem 2 implies Theorem 1.** For target amplitudes $`\psi_x`$, let
 $`r_p`$ be the Euclidean norm of all amplitudes whose labels start with
@@ -308,6 +311,11 @@ and returns $`O(\sqrt N)`$ initialized ancillas exactly to zero. Its
 proof gives no sublogarithmic T-depth guarantee.
 
 ## 9. Discussion
+
+The [zero-clean frame construction](docs/ZERO_CLEAN_FRAMES.md) returns
+every borrowed wire exactly and attains both optimal counts at every
+budget for $`n\ge8`$. It pays for a separate rotation table at each
+level. Theorem 2 uses one initialized helper to avoid this sequential cost.
 
 Can the T-depth be bounded by a constant with these simultaneous
 resources? The question remains open for state preparation and for

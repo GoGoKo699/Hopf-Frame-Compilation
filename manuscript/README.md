@@ -1,4 +1,6 @@
-# Sublogarithmic T-Depth for Quantum State Preparation and Hopf Frames
+# Sublogarithmic T-Depth for Complete Hopf Frames
+
+<a id="sublogarithmic-t-depth-for-quantum-state-preparation-and-hopf-frames"></a>
 
 <a id="manuscript-guide"></a>
 
@@ -8,39 +10,39 @@
 
 ## Abstract
 
-How many sequential rounds of non-Clifford gates suffice to prepare an
-arbitrary quantum state while keeping both the T-count and the total gate
-count optimal? We give a measurement-free Clifford+T construction that
-prepares any complex $`n`$-qubit pure state to fixed error $`1/64`$ in
-$`2^{O(\sqrt{\log\log(n+4)})}`$ T layers. For $`N=2^n`$, the same
-circuit uses $`O(\sqrt N)`$ T gates and $`O(N/n)`$ elementary gates in
-total, both optimal in the worst case. One initialized ancilla suffices
-alongside $`O(\sqrt N)`$ borrowed qubits. The error includes the joint
-return of all workspace. These guarantees extend to every column of a
-prescribed real or phase-dressed complex Hopf frame in operator norm.
-The construction uses an exact coherent table lookup that compares
-relative clock readings and requires no initialized workspace.
+A Hopf frame specifies all columns of a unitary, including the directions
+used for gradient readout. We compile every prescribed real or phase-dressed
+complex magnitude frame to operator error $`1/64`$ in
+$`2^{O(\sqrt{\log\log(n+4)})}`$ native T layers. With $`N=2^n`$ the
+same measurement-free circuit uses $`O(\sqrt N)`$ T gates and $`O(N/n)`$
+elementary gates, both worst-case optimal. It uses one initialized helper
+and $`O(\sqrt N)`$ borrowed qubits. The error includes all workspace.
+Exact lookup by relative clock readings supplies the depth improvement.
+Arbitrary state preparation follows by selecting the first column.
+
+A separate construction for $`n\ge8`$ achieves both optimal count orders
+at every borrowed budget with exact work return and no initialized helpers.
+It implements the levels sequentially.
 
 ## Paper order
 
-The [three theorems](PUBLICATION_SCOPE.md#model-and-main-results) appear
-in order of application. The proof first constructs the general word
-query behind Theorem 3. That query supplies Theorem 2, which immediately
-yields Theorem 1. Each section below links to the corresponding part of
-the argument.
+The [three theorem numbers](PUBLICATION_SCOPE.md#model-and-main-results)
+are stable. Begin with the frame, then derive the state corollary.
+The proof uses the word queries behind Theorem 3 to establish Theorem 2.
 
 ### 1. [Introduction](../REVIEW.md#1-introduction)
 
-Begin with arbitrary state preparation. Explain why a bound on the number
-of T gates leaves open how many rounds they require. Present the joint
-depth and count result before introducing Hopf coordinates.
+Explain why the prescribed marker columns matter even when a state is
+easy to prepare. Introduce the frame depth problem and the two optimal
+gate counts. Refer readers interested in the cost of initialization for
+one state to the [companion paper](https://github.com/GoGoKo699/Borrowed-Qubit-State-Preparation).
 
 ### 2. [Computational model and main results](../REVIEW.md#2-computational-model-and-main-results)
 
 Define native T-depth, total gate count, certified classical inputs,
 clean and borrowed registers, and the three error guarantees. State
-[Theorem 1 for states](PUBLICATION_SCOPE.md#theorem-1),
-[Theorem 2 for frames](PUBLICATION_SCOPE.md#theorem-2) and
+[Theorem 2 for frames](PUBLICATION_SCOPE.md#theorem-2), its
+[state corollary](PUBLICATION_SCOPE.md#theorem-1) and
 [Theorem 3 for exact lookup](PUBLICATION_SCOPE.md#theorem-3).
 Only lookup promises exact work return in these three statements.
 
@@ -104,6 +106,7 @@ between T-depth and total circuit depth.
 
 | Placement | Content |
 |---|---|
+| Fixed-accuracy corollary | [Complete frames with exact borrowed return](../docs/ZERO_CLEAN_FRAMES.md) at every budget, including the determinant obstruction and both count lower bounds |
 | Technical appendices | Detailed clock arithmetic, routing identities, induction constants, precision budgets and [finite verification](../docs/VERIFICATION.md) |
 | Supporting Results A–D | [Exact synthesis](../docs/COMPILER_THEOREM.md) for every clean budget $`m\ge0`$ using the Yuan–Zhang toolkit, and [variable-precision count and depth tradeoffs](PUBLICATION_SCOPE.md#supporting-results) at their own workspace thresholds |
 | Additional applications | [Multiplexors and literal diagonals](PUBLICATION_SCOPE.md#a-compiler-capability-beyond-hopf-frames), [fixed-decoder QBP](../docs/QBP_CONSEQUENCE.md) and [approximation bounds](../docs/QBP_APPROXIMATION.md) |

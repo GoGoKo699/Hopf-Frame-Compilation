@@ -1,9 +1,7 @@
 cff-version: 1.2.0
-message: "Cite this repository when using its prescribed-frame or Hopf-independent compiler results or validation code."
-title: "Sublogarithmic T-Depth for Quantum State Preparation and Hopf Frames"
+message: "Cite the revision used for the complete-frame compiler, its lookup results or the verification code."
+title: "Sublogarithmic T-Depth for Complete Hopf Frames"
 type: software
-version: 1.0.2
-date-released: 2026-09-22
 authors:
   - family-names: Lin
     given-names: Ruge

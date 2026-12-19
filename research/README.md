@@ -6,7 +6,9 @@
 
 ## Main proof in dependency order
 
-The [paper](../manuscript/README.md) presents state preparation first.
+The [paper](../manuscript/README.md) centers on complete frames. The
+[zero-clean corollary](../docs/ZERO_CLEAN_FRAMES.md) uses a separate
+level-by-level schedule for the optimal counts at every budget.
 To verify the sublogarithmic T-depth bound, follow the construction in reverse theorem order.
 
 | Result | Proofs to read together |

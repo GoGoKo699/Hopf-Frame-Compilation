@@ -16,6 +16,7 @@ PRIMARY_PAGES = (
     "README.md",
     "REVIEW.md",
     "docs/README.md",
+    "docs/ZERO_CLEAN_FRAMES.md",
     "docs/HOPF_INTERFACE.md",
     "docs/COMPILER_THEOREM.md",
     "docs/FAULT_TOLERANT_COMPILER.md",
@@ -215,8 +216,8 @@ class ReviewerNarrativeTests(unittest.TestCase):
         )
         self.assertIn(r"\|\widehat{\nabla E_O}-\nabla E_O\|_{\infty}", accounting)
 
-    def test_paper_title_and_state_first_opening(self) -> None:
-        title = "Sublogarithmic T-Depth for Quantum State Preparation and Hopf Frames"
+    def test_paper_title_and_complete_frame_opening(self) -> None:
+        title = "Sublogarithmic T-Depth for Complete Hopf Frames"
         for page in ("README.md", "REVIEW.md", "manuscript/README.md",
                      "manuscript/PUBLICATION_SCOPE.md", "llms.txt"):
             self.assertEqual((ROOT / page).read_text().splitlines()[0], "# " + title, page)
@@ -224,7 +225,8 @@ class ReviewerNarrativeTests(unittest.TestCase):
         readme = (ROOT / "README.md").read_text(encoding="utf-8")
         opening = compact(readme[:1500]).lower()
         self.assertLess(len(readme), 15_000)
-        for term in ("arbitrary quantum state", "worst-case t-count",
+        for term in ("every column of a prescribed hopf frame",
+                     "arbitrary quantum state", "worst-case t-count",
                      "total elementary gate count", "1/64", "borrowed qubits",
                      "optimal t-depth remains open"):
             self.assertIn(term, opening)
@@ -238,9 +240,12 @@ class ReviewerNarrativeTests(unittest.TestCase):
         readme = (ROOT / "README.md").read_text()
         for page in (scope, readme):
             headings = re.findall(r"^### Theorem (\d+)\. (.+)$", page, re.MULTILINE)
-            self.assertEqual([number for number, _ in headings], ["1", "2", "3"])
-            for (_, heading), topic in zip(headings, ("state preparation", "Hopf frames", "lookup")):
+            self.assertEqual([number for number, _ in headings], ["2", "1", "3"])
+            for (_, heading), topic in zip(headings, ("Hopf frames", "state preparation", "lookup")):
                 self.assertIn(topic, heading)
+            self.assertIn("First-column corollary of Theorem 2", page)
+            self.assertIn("ZERO_CLEAN_FRAMES.md", page)
+            self.assertIn("GoGoKo699/Borrowed-Qubit-State-Preparation", page)
             self.assertLess(page.index("### Theorem 3."), page.index("## Supporting results"))
         for number in (1, 2, 3):
             self.assertIn(f'<a id="theorem-{number}">', scope)
