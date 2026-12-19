@@ -13,9 +13,10 @@ a premise of the current compiler.
 ## Complete frames at every borrowed budget
 
 Ruge Lin, [The Cost of Initialization in Quantum State Preparation](https://github.com/GoGoKo699/Borrowed-Qubit-State-Preparation/tree/2ce466285f4e5f46c69b4c006c77a3fa5997fba4),
-§§8.5–8.7, 8.9, 10.4 and 11.1–11.2. The [fixed-accuracy corollary](../ZERO_CLEAN_FRAMES.md)
-uses scalar queries with one spare or an arbitrary bank, the Pauli
-counting records, the last-control split and the fixed rotation alphabet.
+§§8.5–8.7, 8.9–8.10, 10.4 and 11–12. The [zero-clean theorem](../ZERO_CLEAN_FRAMES.md)
+uses scalar and word queries, Pauli records, the last-control split,
+rotation synthesis and scheduling. The determinant criterion, recursive
+phase restoration and precision-dependent frame packing are proved here.
 The [source comparison](../RELATED_WORK.md#shared-lookup-and-state-preparation)
 identifies the earlier Hopf ingredients.
 

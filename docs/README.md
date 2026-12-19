@@ -26,7 +26,7 @@ indexes individual constructions and their limits.
 
 ### Shared target and error contract
 
-The [zero-clean frame corollary](ZERO_CLEAN_FRAMES.md) gives optimal counts and exact borrowed return at every budget at fixed error, with a different depth bound. In Theorem 1 work return is part of the joint error. The separate
+The [zero-clean frame theorem](ZERO_CLEAN_FRAMES.md) gives the literal phase threshold, optimal counts and exact borrowed return with a different depth bound. In Theorem 1 work return is part of the joint error. The separate
 [state preparation result with exact work return](../research/depth/CLIFFORD_COUNT_AT_SQUARE_ROOT_WIDTH.md#arbitrary-pure-state-preparation-at-fixed-accuracy)
 uses initialized ancillas and gives no new depth bound.
 

@@ -40,9 +40,9 @@ constant-depth question open.
 The two proofs share signed-clock extraction, alignment and recursive
 routing. The [companion provenance map](https://github.com/GoGoKo699/Borrowed-Qubit-State-Preparation/blob/2ce466285f4e5f46c69b4c006c77a3fa5997fba4/PROVENANCE.md)
 traces them to [Hopf v1.1.0](https://github.com/GoGoKo699/Hopf-Frame-Compilation/tree/v1.1.0).
-In the other direction, the [zero-clean frame corollary](ZERO_CLEAN_FRAMES.md)
-uses the companion paper's scalar lookup costs, rotation words and
-counting records. The suffix controls and phase correction enforce the
+In the other direction, the [zero-clean frame theorem](ZERO_CLEAN_FRAMES.md)
+uses the companion paper's scalar and word queries, rotation synthesis,
+classical scheduling and counting records. The suffix controls and phase correction enforce the
 prescribed action on all columns. The original proof of Theorem 2 is
 independent of the companion paper.
 

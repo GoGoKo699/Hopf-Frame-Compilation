@@ -14,8 +14,8 @@ optimal in the worst case. Its proof uses the word lookup behind
 Theorem 3. Theorem 1 follows by restricting the input to one column.
 The numbering is stable across editions.
 
-The [separate zero-clean corollary](#complete-frames-without-initialized-helpers)
-trades the shallow schedule for exact borrowed return at every budget.
+The [separate zero-clean theorem](#complete-frames-without-initialized-helpers)
+determines when exact borrowed return is possible at each precision.
 The [supporting results](#supporting-results) retain the separate exact and
 variable-precision guarantees under their original labels A–D.
 
@@ -162,24 +162,28 @@ for the two counts. These lower bounds leave the optimal depth order open.
 
 ## Complete frames without initialized helpers
 
-**Separate fixed-accuracy corollary.** For either family, $`n\ge8`$ and
-any integer borrowed budget $`B\ge0`$, set $`W=\min\{n+B,\sqrt N\}`$.
-There is a circuit $`U\otimes I_b`$ with $`b\le B`$, no clean input and
-$`\|U-F\|_{\rm op}\lt 1/64`$ for the complete prescribed operator $`F`$.
-With the same depth function as above it achieves
+For integer precision $`L\ge6`$, budget $`B\ge0`$ and no initialized
+helpers, every phase-dressed frame $`F`$ admits a circuit
+$`U\otimes I_b`$ with $`b\le B`$ and $`\|U-F\|_{\rm op}\lt 2^{-L}`$
+exactly when $`n+\min\{B,3\}\ge L+2`$. The [determinant
+argument](../docs/ZERO_CLEAN_FRAMES.md#4-why-three-borrowed-wires-are-enough-for-the-phase)
+also gives the error infimum for each frame on at least four qubits.
+
+In that range both families have the following simultaneous bounds with
+$`q=n+B`$ and $`W=\min\{q,\sqrt{NL}\}`$.
 
 ```math
 \begin{aligned}
-T&=O(N/W),\qquad G+T=O(N/\log_2(W+2)),\\
-D_T&=O(N/W^2+n\log_2(n+2)d(n)).
+T&=O(NL/W),\qquad G+T=O(NL/\log_2(W+2)),\\
+D_T&=O(NL/q^2+n(L+\log_2(n+2)+d(n))).
 \end{aligned}
 ```
 
-The [proof and sharp seven-qubit obstruction](../docs/ZERO_CLEAN_FRAMES.md)
-use scalar queries and rotation words from the [state manuscript](https://github.com/GoGoKo699/Borrowed-Qubit-State-Preparation/blob/2ce466285f4e5f46c69b4c006c77a3fa5997fba4/paper/08-counts.md#85-selecting-a-block-of-a-truth-table).
-Both counts are worst-case optimal. At $`B=0`$ the worst-case depth is
-$`\Theta(N/n^2)`$. Theorem 2 supplies the stronger square-root-width
-depth bound under its own workspace contract.
+The [layerwise construction](../docs/ZERO_CLEAN_FRAMES.md) has optimal
+worst-case counts at every feasible budget, and optimal depth whenever
+$`NL/q^2=\Omega(n(L+\log(n+2)+d(n)))`$. Its finite input and
+classical time bounds apply only to that construction. For sublogarithmic
+T-depth at fixed accuracy use Theorem 2 under its own workspace contract.
 
 <a id="four-principal-results"></a>
 
