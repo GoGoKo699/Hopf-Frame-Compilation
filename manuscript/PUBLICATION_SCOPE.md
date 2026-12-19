@@ -1,26 +1,158 @@
-# Publication scope
+# Sublogarithmic T-Depth for Quantum State Preparation and Hopf Frames
+
+<a id="publication-scope"></a>
 
 [Paper architecture](README.md) · [Read the argument](../REVIEW.md) · [Verification](../docs/VERIFICATION.md)
 
-The selected publication is **one full-length theoretical compiler paper**
-on prescribed Hopf differential frames. This is its canonical claim ledger:
-Results A–D and retained corollaries, with their resource and error contracts.
-Result C includes the precision-uniform one-clean count theorem and optimal
-banked count. The sharper two-clean complex endpoint has its own allocation.
-
-Working title: **Exact and Fault-Tolerant Compilation of Hopf Differential Frames**.
-
 ## The central claim
 
-Preparing a state fixes one column of a unitary. The fixed inverse-frame QBP
-decoder uses a prescribed completion containing the state and its coordinate
-directions. The paper compiles that stronger operator interface with optimal
-exact size/depth and explicit fault-tolerant precision/workspace tradeoffs.
-The exact and fault-tolerant theorems price the same prescribed operator under
-different gate models; they do not assert that one circuit jointly minimizes
-CNOT count, T-count, depth, and workspace.
+At fixed accuracy, one can prepare any pure state in sublogarithmic T-depth
+while achieving optimal worst-case T-count and total elementary gate count.
+The same circuit implements a full prescribed Hopf frame. It uses one
+initialized ancilla and borrows the remaining workspace.
 
-## Four principal results
+This page specifies the three main theorems and their proof dependencies.
+The [supporting results](#supporting-results) retain the separate exact and
+variable-precision guarantees under their original labels A–D.
+
+## Model and main results
+
+Write $`N=2^n`$ for $`n\ge1`$. Count T and T-dagger gates together as
+$`T`$, and elementary H, S and CNOT gates as $`G`$. Native T-depth
+$`D_T`$ counts sequential layers of T or T-dagger gates on distinct
+wires, allowing arbitrary Clifford circuits between layers. Total circuit
+depth is a separate resource. The circuits are measurement-free and
+charge sources, table queries and their actual inverses. They require
+no resets, postselection or QRAM. Certified classical preprocessing
+is outside the quantum gate counts and can be expensive.
+
+Use a common nondecreasing depth bound
+$`d(n)=2^{C\sqrt{\log_2\log_2(n+4)}}`$ for a sufficiently large absolute
+constant $`C`$. Thus $`d(n)=(\log n)^{o(1)}=o(\log n)`$.
+
+<a id="theorem-1"></a>
+
+### Theorem 1. Arbitrary quantum state preparation
+
+For every complex $`n`$-qubit pure state $`|\psi\rangle`$, one circuit
+$`V`$ uses one clean ancilla and $`b=O(\sqrt N)`$ borrowed qubits with
+
+```math
+T=O(\sqrt N),\qquad G+T=O(N/n),\qquad D_T=O(d(n)).
+```
+
+Let $`J_1`$ insert the clean zero. For every unit vector
+$`|\chi\rangle`$ on the borrowed register and any external reference,
+with the identity on the reference implicit,
+
+```math
+\left\|VJ_1(|0^n\rangle\otimes|\chi\rangle)
+      -J_1(|\psi\rangle\otimes|\chi\rangle)\right\|_2\le 1/64.
+```
+
+The error includes the return of **all** work. Both gate counts are
+worst-case optimal. A [separate construction](../research/depth/CLIFFORD_COUNT_AT_SQUARE_ROOT_WIDTH.md#arbitrary-pure-state-preparation-at-fixed-accuracy)
+resynthesizes the Clifford layers of Gosset, Kothari and Wu (GKW).
+It attains the same count orders with $`O(\sqrt N)`$ initialized
+ancillas returned **exactly** to zero. That result alone gives no
+sublogarithmic depth guarantee.
+
+<a id="theorem-2"></a>
+
+### Theorem 2. Complete Hopf frames
+
+Let $`W`$ be any prescribed real frame $`W_{\mathbb R}`$ or phase-dressed
+complex magnitude frame $`D_\phi W_{\mathbb R}`$. One circuit meets the
+same simultaneous bounds and workspace allocation as Theorem 1 with
+
+```math
+\|VJ_1-J_1(W\otimes I_b)\|_{\rm op}\le 1/64.
+```
+
+The guarantee covers all input superpositions, literal phases, arbitrary
+entangled borrowed inputs, clean leakage and joint work return. The
+[specified parameters](../docs/HOPF_INTERFACE.md)
+fix all marker columns even at singular coordinates. Both gate counts
+are worst-case optimal for each family.
+
+**Deriving Theorem 1.** At each binary split of the amplitudes, choose
+the cosine and sine in proportion to the norms of the left and right
+amplitude subvectors. A zero parent allows any continuation. Leaf phases
+supply the complex arguments, with any phase at zero leaves. This gives
+$`W|0^n\rangle=|\psi\rangle`$. Restrict the operator estimate to that
+input and tensor with the identity on the reference.
+
+Given certified amplitudes, one can avoid deciding exact zeros.
+Enumerate a dense set of rational angle and phase tuples. At step $`k`$,
+refine the first $`k`$ vector error estimates to accuracy $`2^{-k}`$.
+Stop when a first column is certified within $`1/128`$ of the target. Continuity and density guarantee
+termination. The [fixed-precision transfer](../research/depth/QUERY_DEPTH_FRAME_TRANSFER.md#1-a-precise-query-hypothesis-and-conditional-theorem)
+at $`L=7`$ spends at most another $`1/128`$, with the same asymptotic
+bounds. This choice of completion applies only when preparing a state.
+
+<a id="theorem-3"></a>
+
+### Theorem 3. Exact coherent Boolean lookup
+
+Every Boolean function $`f`$ on $`n`$ bits has a circuit with no initialized ancillas,
+$`T=O(\sqrt N)`$, $`O(\sqrt N)`$ borrowed qubits and $`D_T=O(d(n))`$.
+For an arbitrary target bit $`y`$ and work register $`w`$ its action is
+
+```math
+|x,y,w\rangle\longmapsto |x,y\oplus f(x),w\rangle.
+```
+
+This identity is exact on the full space, including literal phase and
+all reference extensions.
+
+**Word lookup used in the proof.** The construction handles every table
+of $`M=2^p`$ rows of $`s\ge1`$ bits, with the same exact XOR action on an
+arbitrary $`s`$-bit target. For every $`B\ge C_Q(p+2)`$ it uses at most
+$`B`$ borrowed helpers, no initialized work and
+
+```math
+T=O(\sqrt{Ms}+Ms/B),\qquad G=O(Ms),\qquad
+D_T=O(d(p)+Ms/B^2).
+```
+
+Here $`C_Q`$ is an absolute constant and a zero-bit address needs only
+a constant row of bit flips. Take $`p=n`$, $`s=1`$ and a sufficiently
+large $`B=\Theta(\sqrt N)`$ for the Boolean statement. Theorem 2
+uses the full word bound at several widths.
+
+## Proof of the main results
+
+| Paper sections | Argument and primary sources |
+|---|---|
+| 1–3 | State the three contracts. Use the [binary splits and marker convention](../docs/HOPF_INTERFACE.md) to deduce Theorem 1 from Theorem 2. |
+| 4 | The [query-to-frame reduction](../research/depth/QUERY_DEPTH_FRAME_TRANSFER.md) isolates exact word lookup and removes the logarithmic routing cost through [paired permutations](../research/depth/PAIRED_PERMUTATION_ROUTING.md). |
+| 5 | [Relative extraction](../research/depth/RELATIVE_CLOCK_EXTRACTION.md), [window correction](../research/depth/RELATIVE_CLOCK_WINDOWS.md) and [signed-clock alignment](../research/depth/SIGNED_CLOCK_ALIGNMENT.md) let rows compare counters without knowing their origins. [Ternary routing](../research/depth/TERNARY_KEY_ROUTING.md) already gives sublogarithmic depth. |
+| 6 | [Recursive key shifts](../research/depth/SHIFTED_KEY_ROUTING.md) sharpen the depth to $`O(d(p))`$. [Shared-layer fusion](../research/depth/POLYNOMIAL_OVERHEAD_INDICATOR_FUSION.md#fixed-singly-exponential-source-costs-suffice) and the [bilinear allocation](../research/depth/PARALLEL_BILINEAR_WORD_QUERY.md#4-an-allocation-at-every-sufficient-dirty-width) give the word bound and Theorem 3. |
+| 7 | Apply [R98](../research/depth/QUERY_DEPTH_FRAME_TRANSFER.md#1-a-precise-query-hypothesis-and-conditional-theorem) with $`L=6`$ and sufficiently large $`b=\Theta(\sqrt N)`$ for both families. The exact queries introduce no error. The depth is $`O(N/b^2+d(2n+10)+\log_2\log_2(n+4))=O(d(n))`$. |
+| 8 | [Exact Clifford resynthesis](../research/depth/CLIFFORD_COUNT_AT_SQUARE_ROOT_WIDTH.md#claim) at physical width $`q=\Theta(\sqrt N)`$ gives $`G=O((q^2+qT)/\log_2(q+2))=O(N/n)`$. It preserves the unitary and T-count and cannot increase T-depth. This completes Theorem 2. |
+| 9 | [Depth bounds](../docs/OPEN_PROBLEM.md) leave constant T-depth open for state preparation and for frame compilation. The seven-layer worst-case lower bound concerns the complete frames with one clean ancilla. |
+
+**Optimality of the two counts.** For Theorem 1, specialize the borrowed
+input to zero. [GKW, Theorem 4.1](https://arxiv.org/pdf/2411.04790v3)
+gives $`T=\Omega(\sqrt N)`$ because joint vector error bounds trace
+distance on the system. The [counting argument for total gates](../research/depth/CLIFFORD_COUNT_AT_SQUARE_ROOT_WIDTH.md#arbitrary-pure-state-preparation-at-fixed-accuracy)
+still applies with approximate work return. Project a candidate output
+onto zero work and normalize its system vector. This can only increase
+its absolute overlap with the target, so each successful circuit still
+covers at most $`(1/64)^{2(N-1)}`$ of Haar measure. Covering the sphere forces
+$`G+T=\Omega(N/n)`$. For Theorem 2,
+use the [diagonal reduction](../docs/FAULT_TOLERANT_COMPILER.md#101-the-real-frame-contains-arbitrary-diagonals)
+and [sign-frame packing](../research/depth/CLIFFORD_COUNT_AT_SQUARE_ROOT_WIDTH.md#matching-lower-bound-and-implications)
+for the two counts. These lower bounds leave the optimal depth order open.
+
+<a id="four-principal-results"></a>
+
+## Supporting results
+
+Results A–D give exact-model and variable-precision comparisons for the
+appendices. They use different circuits. In particular, D records the
+all-precision R79 schedule. The fixed-accuracy depth in Theorem 2
+comes from the exact queries and R98 above.
 
 Write $`N=2^n`$, $`n\ge1`$. The exact model uses arbitrary one-qubit gates
 and CNOTs with all-to-all connectivity. Its workspace budget is $`m`$ clean
@@ -43,7 +175,7 @@ the real and complex magnitude families. A displayed $`T^\star`$ applies to
 each explicitly named family. Supplied angles/phases admit certified evaluation;
 classical coefficient generation and preprocessing are excluded from gate counts.
 
-| Result | Statement selected for the paper | Required scope |
+| Result | Supporting statement | Required scope |
 |---|---|---|
 | **A. Exact complete-frame compilation** | Total elementary size $`\Theta(N)`$, CNOT count $`\Theta(N)`$ for $`n\ge2`$, and depth $`\Theta(n+N/(n+m))`$ | Every integer $`m\ge0`$; real and phase-dressed complex magnitude frames; workspace returned exactly; CNOT count is zero for $`n=1`$ |
 | **B. Matching fault-tolerant frontier** | $`T^\star=\Theta(\sqrt{NL}+L+NL/q)`$, with $`O(NL)`$ Clifford cost for the upper construction | Real frame and, by Corollary 7, the phase-dressed complex magnitude frame; sufficient clean reservation $`a\ge C(n+h)`$ for a sufficiently large fixed $`C`$; literal-phase, complete-input error |
@@ -104,7 +236,9 @@ reusing the sole clean flag and dirty pool. This compiles
 $`D_\phi W_{\mathbb R}`$; it is not arbitrary complex-unitary synthesis.
 The theorem supplies no new T-depth guarantee.
 
-### Result D: the current count–depth tradeoff
+<a id="result-d-the-current-countdepth-tradeoff"></a>
+
+### Result D. All-precision count and depth
 
 The [uniform subtree-depth theorem](../research/depth/UNIFORM_SUBTREE_DEPTH.md), R79,
 applies to both families for every $`n\ge1`$, integer $`L\ge6`$,
@@ -198,7 +332,9 @@ circuit when $`k\ge1`$, $`a=2`$, and $`b\ge17(L+k+7)`$. This
 additional depth guarantee has its own sufficient width; it does not change
 the smaller count-only reservations above.
 
-## Corollaries that stay in the paper
+<a id="corollaries-that-stay-in-the-paper"></a>
+
+## Additional applications and appendix comparisons
 
 | Corollary | Statement and placement |
 |---|---|
@@ -343,15 +479,15 @@ width splice, and literal phase composition charged. Constants may depend
 on the fixed accuracy in R78; R79 now recovers this corollary from its
 absolute all-precision bound.
 At sufficient square-root width, this R78 corollary has depth
-$`O_\eta(\log^2(n+2))`$; the current [R96 upper bound](../research/depth/ALL_PRECISION_LINEAR_DEPTH.md)
+$`O_\eta(\log^2(n+2))`$; the [R96 upper bound](../research/depth/ALL_PRECISION_LINEAR_DEPTH.md)
 is $`O_\eta(\log(n+2))`$. At error $`1/64`$ with one clean input,
 the [paired real-block proof](../research/depth/REAL_PAIRED_LIFT_REJECTION.md)
 gives a seven-layer worst-case floor for both real and phase-dressed frames,
 at arbitrary finite width and counts for sufficiently large n. The same
 square-root T and dirty allocation attains the sharp worst-case elementary
 Clifford count $`\Theta(N/n)`$ by [exact resynthesis](../research/depth/CLIFFORD_COUNT_AT_SQUARE_ROOT_WIDTH.md).
-Optimal asymptotic T-depth remains an open problem. These frontier results are outside
-selected Results A–D.
+Theorem 2 improves the R96 depth at fixed accuracy while preserving these
+counts. Optimal asymptotic T-depth remains an open problem.
 
 The separate
 [entry-indexed normalization bound](../research/depth/ENTRY_INDEXED_ENCODING_LIMIT.md)
@@ -373,7 +509,8 @@ claim here does not apply to every gradient algorithm.
 
 ## Contribution and evidence boundaries
 
-The local claims concern complete-operator factorizations and charged workspace,
+The main proof combines exact signed-clock queries, complete-frame transfer and
+Clifford resynthesis. Supporting proofs cover complete-operator factorizations and charged workspace,
 residual, one-clean, conditional-suffix, and query/source schedules. Earlier
 two-clean results retain their stated scope. Hopf geometry and QBP records are
 inherited from the earlier Hopf work. UCG synthesis, dirty lookup, Clifford-algebra
@@ -387,7 +524,9 @@ a general elementary Clifford+T emitter. Hardware connectivity, physical
 noise thresholds, the unrestricted T-depth frontier, optimizer convergence, and practical
 end-to-end speedups are outside the selected claims.
 
-## Proof chain and manuscript placement
+<a id="proof-chain-and-manuscript-placement"></a>
+
+## Supporting proofs and manuscript placement
 
 | Ingredient | Primary proof home and role |
 |---|---|
@@ -402,8 +541,7 @@ end-to-end speedups are outside the selected claims.
 | QBP consequence | [Exact record and costs](../docs/QBP_CONSEQUENCE.md), [approximation budgets](../docs/QBP_APPROXIMATION.md) |
 | Attribution and evidence | [Related work](../docs/RELATED_WORK.md), [source map](../docs/SOURCE_MAP.md), [verification](../docs/VERIFICATION.md), and [internal audit](../docs/CORE_CLAIM_AUDIT.md) |
 
-The claim architecture follows the target, shared contract, Results A–D,
-compiler corollaries, and operational consequence. Technical appendices contain exact echo/decoder/router schedules, source preparation,
+Technical appendices contain exact echo/decoder/router schedules, source preparation,
 dirty queries, residual composition, amplification, error and resource sums,
 Euler/diagonal details, lower-bound reductions, and classical preprocessing.
 

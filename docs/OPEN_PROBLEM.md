@@ -3,40 +3,44 @@
 <a id="two-clean-count-theorems-and-remaining-depth-question"></a>
 <a id="one-clean-count-frontier-and-remaining-depth-question"></a>
 <a id="one-clean-count-frontier-and-sublinear-large-width-depth"></a>
+<a id="resource-frontiers-and-the-remaining-depth-question"></a>
 
-# Resource frontiers and the remaining depth question
+# T-depth for state preparation and complete Hopf frames
 
-[Selected claims](../manuscript/PUBLICATION_SCOPE.md) · [Proof map](README.md) ·
-[Research catalogue](../research/README.md) · [Continuing workspace](../WORKSPACE.md)
+[Theorems and supporting results](../manuscript/PUBLICATION_SCOPE.md) · [Proof map](README.md#proof-chapters) · [Research catalogue](../research/README.md) · [Continuing workspace](../WORKSPACE.md)
 
-Write $`N=2^n`$, with integer $`n\ge1`$, and
-$`L=\max\{6,\lceil\log_2(1/\eta)\rceil\}`$. The coherent Clifford+T
-model permits arbitrary Clifford interlayers, a clean bank of size a and
-arbitrary dirty work of size b. If $`J_a`$ appends clean zero inputs,
-the complete-frame contract is
+**Can constant T-depth suffice for arbitrary state preparation? Can it suffice for every prescribed Hopf frame?**
+Both questions remain open at error $`1/64`$ with one clean ancilla, $`O(\sqrt N)`$ borrowed qubits, $`O(\sqrt N)`$ T gates and $`O(N/n)`$ total elementary gates, where $`N=2^n`$.
+
+## Current status
+
+| Target | Established native T-depth and scope |
+|---|---|
+| Theorem 1 · Arbitrary pure states | $`2^{O(\sqrt{\log\log(n+4)})}=o(\log n)`$. Restrict a [phase-dressed frame](HOPF_INTERFACE.md#6-phase-dressed-complex-magnitude-frame) to the zero system input. The error includes joint work return. A state preparer may choose any completion, so the frame lower bound does not transfer. |
+| Theorem 2 · Complete frames | The [recursive signed-clock construction](../research/depth/SHIFTED_KEY_ROUTING.md) gives the same depth for both families. The [seven-layer worst-case lower bound](#constant-depth-frontier) holds for sufficiently large $`n`$ with one clean ancilla, even at arbitrary finite dirty width and gate counts. The bound is independent of system size. |
+| Theorem 3 · Exact Boolean lookup | [Relative clock readout](../research/depth/RELATIVE_CLOCK_WINDOWS.md) and [alignment](../research/depth/SIGNED_CLOCK_ALIGNMENT.md) enable a [general word query](#exact-word-queries-and-frame-depth) with zero clean ancillas and exact return. For one output bit, $`O(\sqrt N)`$ borrowed qubits and T gates suffice at the same depth bound. The frame construction uses multiple output lengths and widths. |
+| Gate counts | [Clifford resynthesis](../research/depth/CLIFFORD_COUNT_AT_SQUARE_ROOT_WIDTH.md) gives the sharp worst-case gate counts for Theorems 1 and 2 without increasing T-depth. The optimal depth order remains open for both. |
+
+### Complete-frame contract and precision tradeoffs
+
+For integer $`n\ge1`$ write $`L=\max\{6,\lceil\log_2(1/\eta)\rceil\}`$. The coherent Clifford+T
+model permits arbitrary Clifford interlayers, $`a`$ clean qubits and $`b`$ arbitrary dirty qubits.
+If $`J_a`$ appends clean zero inputs, the complete-frame contract is
 
 ```math
 \|VJ_a-J_a(W\otimes I_b)\|_{\rm op}\le\eta.
 ```
 
-It includes all logical columns, dirty inputs entangled with any reference,
-literal signs and phases, singular continuations, leakage and return.
-T-depth is distinct from total depth; elementary Clifford count G is charged
-separately. Supplied angles and leaf phases admit terminating certified
-evaluation, without an efficient-preprocessing claim.
+The error includes all logical columns, dirty inputs entangled with any reference, literal signs and phases, singular continuations, leakage and return.
+T-depth counts sequential T rounds. We count elementary Clifford gates $`G`$ separately.
+Angles and leaf phases admit terminating certified evaluation without an efficiency guarantee.
 
-## Current status
-
-| Question | Strongest established statement or remaining obligation |
+| Supporting results | Scope beyond fixed accuracy |
 |---|---|
-| **Can every complete frame achieve $`o(\log n)`$ native T-depth?** | **Yes.** [Recursive signed-clock construction](../research/depth/SHIFTED_KEY_ROUTING.md) gives $`2^{O(\sqrt{\log\log(n+4)})}`$ for both families at full error $`1/64`$, one clean input, $`O(\sqrt N)`$ dirty qubits and T gates and $`O(N/n)`$ elementary Cliffords on the same circuit. |
-| Selected count frontier | Results B–C are settled at their stated clean/dirty allocations; the exact-base and banked ranges below remain distinct |
+| Count frontier | Results B–C hold at their stated clean and dirty allocations. The exact-base and banked ranges below remain distinct. |
 | General depth upper | R96 at all precisions. R99–R102 and [R104](../research/depth/EXACT_KEY_COVER_PRECISION.md) improve the precision term at the same budgets. R104 gives sublinear additive depth through $`L=o(N)`$ in its high-precision range. |
 | Precision-dominated depth | [R103](../research/depth/PRECISION_COUNT_DEPTH_TRADEOFF.md) matches R96 at $`L\ge N`$ with one clean input and $`T=O(L)`$. [R105](../research/depth/CLEAN_SPACE_PRECISION_DEPTH.md#structured-coarse-prefix) reaches polylogarithmic depth using nearly linear clean space, with the same count and dirty width. It comes within a logarithmic factor of R103 up to $`t=L/P(n)`$ for a fixed polynomial. |
-| Selected Result D | R79 remains the selected all-precision count/depth theorem |
-| General depth at fixed accuracy | At error $`1/64`$ and one clean input, [paired real-block rejection](../research/depth/REAL_PAIRED_LIFT_REJECTION.md) gives a seven-layer worst-case floor for both families at arbitrary finite width and counts. The sublogarithmic upper holds at sufficient square-root dirty width with square-root T-count and sharp $`\Theta(N/n)`$ worst-case [Clifford count](../research/depth/CLIFFORD_COUNT_AT_SQUARE_ROOT_WIDTH.md). |
-| Construction | [Relative clock readout](../research/depth/RELATIVE_CLOCK_WINDOWS.md) and [alignment](../research/depth/SIGNED_CLOCK_ALIGNMENT.md) give exact zero-clean indicators. Shared-layer fusion, the R91 allocation, R98 and exact Clifford resynthesis transfer the bound. See the [audit order](../WORKSPACE.md#main-unfinished-route-and-exact-missing-operation). |
-| Optimality | A constant depth bound and the optimal asymptotic order remain open. The construction gives no growing lower bound. |
+| Result D | [R79](../research/depth/UNIFORM_SUBTREE_DEPTH.md) gives simultaneous all-precision count and depth bounds. |
 
 <a id="precision-uniform-two-clean-count"></a>
 <a id="precision-uniform-one-clean-count"></a>
@@ -61,8 +65,7 @@ actual inverses and work return. At base width with $`L\lt n`$, or
 in the transition $`B\lt b\lt2B`$, retain the upper bound without
 a general matching claim. These count results add no depth guarantee.
 [Publication scope](../manuscript/PUBLICATION_SCOPE.md#result-c-the-one-clean-count-theorem)
-is the selected claim ledger, including the distinct sufficient-clean
-Result B and diagonal/multiplexor corollaries.
+also records Result B with sufficient clean work and the diagonal and multiplexor corollaries.
 
 ## Constant-clean high-precision count
 
@@ -120,7 +123,7 @@ When $`L\ge N`$, [R105](../research/depth/CLEAN_SPACE_PRECISION_DEPTH.md)
 uses $`O(L/\log^u(L+2))`$ clean inputs to reach $`O(\log^{u+1}(L+2))`$ depth
 for any sufficiently large fixed u. Both retain the R96 T-count, Clifford count and dirty thresholds.
 
-**Selected Result D: [R79](../research/depth/UNIFORM_SUBTREE_DEPTH.md).**
+**Supporting Result D uses [R79](../research/depth/UNIFORM_SUBTREE_DEPTH.md).**
 Use the same simultaneous guarantees and write the width threshold as $`17B_D`$. Define
 
 ```math
@@ -207,6 +210,8 @@ for known self-inverse binary shears sufficient, with actual inverses,
 fixed phases, borrowed address bits and error paid. A cheap physical shear
 does not provide its coherent binary-index entry readout.
 
+### Exact word queries and frame depth
+
 [R98](../research/depth/QUERY_DEPTH_FRAME_TRANSFER.md)
 accepts a zero-clean arbitrary-table XOR query whose completed address
 and helpers return. Intermediate address motion is allowed. For every
@@ -251,8 +256,7 @@ tolerances. One fixed source error below $`1/\sqrt2`$ suffices under exact compl
 
 ## Paid source interfaces and their limits
 
-The following alternative reductions predate signed-clock alignment.
-Each retains its own mechanism, accuracy and return hypotheses.
+These earlier reductions each retain their own accuracy and return hypotheses.
 
 | Interface | Authoritative contract and recovery |
 |---|---|
@@ -264,15 +268,13 @@ Each retains its own mechanism, accuracy and return hypotheses.
 | Moving complete indicator | [Normalization](../research/depth/NORMALIZED_INDICATOR_TRANSFER.md) and [parallel block fusion](../research/depth/POLYNOMIAL_OVERHEAD_INDICATOR_FUSION.md#parallel-block-fusion) allow a fixed clean count, address motion, error $`1/64`$ and intermediate costs $`2^{p^{1+o(1)}}`$. The aligned source meets the exact special case. |
 | Clean-source promotion | [Serial promotion](../research/depth/DIRTY_PROMOTION_OF_CLEAN_QUERIES.md) and [spectral promotion](../research/depth/MSS_SPECTRAL_PROMOTION.md) retain their own clean-count, native-sharing, precision and leakage hypotheses. A completed source boundary alone does not establish native address sharing. |
 
-The [route decisions](../research/ROUTE_DECISIONS.md) own the assessment of
-each mechanism, its stopping reason and the condition for reopening it.
+The [route decisions](../research/ROUTE_DECISIONS.md) explain why each method stopped and when to revisit it.
 Quantitative exclusions and component ledgers remain in their proof homes.
 The [component catalogue](../research/README.md#constructive-components-and-source-candidates)
 and [scoped-limit catalogue](../research/README.md#source-specific-limits-and-failed-compositions)
 locate the detailed constructions and failed words. A source-class obstruction,
 logical-query count or component improvement does not establish unrestricted
-native-depth optimality. The [working checkpoint](../WORKSPACE.md) selects the
-next complete-operator question.
+native-depth optimality. See the [audit order](../WORKSPACE.md#main-unfinished-route-and-exact-missing-operation).
 
 For the zero-clean Pauli-source interface, the
 [three-band source theorem](../research/depth/THREE_BAND_LOOKUP_SOURCE_OBSTRUCTION.md)
@@ -292,7 +294,7 @@ frame-depth lower bound or a theorem about initialized-clean sources.
 
 The [paired real-block proof](../research/depth/REAL_PAIRED_LIFT_REJECTION.md)
 uses the [signed two-bank law](../research/depth/TWO_BANK_SIGNED_LAW.md) to exclude
-six layers for some real and phase-dressed frames for all sufficiently large n.
+six layers at error $`1/64`$ for some real and phase-dressed frames for all sufficiently large $`n`$.
 [Dense signed Choi packing](../research/depth/FULL_SIGN_CHOI_PACKING.md) sets the growing-depth record target.
 
 ### Zero-clean error floors and fixed-clean thresholds

@@ -1,19 +1,27 @@
-# Research results for complete-frame compilation
+<a id="research-results-for-complete-frame-compilation"></a>
 
-[Selected claims](../manuscript/PUBLICATION_SCOPE.md) · [Resource frontier](../docs/OPEN_PROBLEM.md) · [Core proof map](../docs/README.md) · [Working checkpoint](../WORKSPACE.md)
+# Research catalogue for state preparation and Hopf frames
 
-Use this catalogue to locate a proof or recover a dependency without replaying
-sessions. Entries give the mathematical role and limiting scope; the linked
-proof owns the hypotheses, formulas, resource/error ledger, phases, inverses
-and return contract. Keep route assessments and reopening conditions in
-[route decisions](ROUTE_DECISIONS.md), and the active task in WORKSPACE.
-A method-specific obstruction is not a lower bound for every compiler.
+[Theorems and supporting results](../manuscript/PUBLICATION_SCOPE.md) · [Resource frontier](../docs/OPEN_PROBLEM.md) · [Proof map](../docs/README.md#proof-chapters) · [Working checkpoint](../WORKSPACE.md)
 
-Use the [minimal count-proof chain](../docs/README.md#c-one-clean-compilation-and-its-corollaries)
-for selected dependencies. Use the [working checkpoint](../WORKSPACE.md)
-for the current result, audit order and continuation contract.
-The [changed-decoder supplement](../supplements/state_based_qbp/README.md)
-has a separate task-level guarantee.
+## Main proof in dependency order
+
+The [paper](../manuscript/README.md) presents state preparation first.
+To verify the sublogarithmic T-depth bound, follow the construction in reverse theorem order.
+
+| Result | Proofs to read together |
+|---|---|
+| Theorem 3 · Exact Boolean lookup | [Clock alignment](depth/SIGNED_CLOCK_ALIGNMENT.md) and [recursive key routing](depth/SHIFTED_KEY_ROUTING.md) supply exact indicators without initialized work. In the [word query](depth/SIGNED_CLOCK_ALIGNMENT.md#5-normalization-and-fixed-accuracy-frames), take one output bit and square-root borrowed width. |
+| Theorem 2 · Complete frames | [Query transfer](depth/QUERY_DEPTH_FRAME_TRANSFER.md) uses the full range of output lengths and width allocations. [Clifford resynthesis](depth/CLIFFORD_COUNT_AT_SQUARE_ROOT_WIDTH.md#claim) retains the depth bound and gives optimal gate counts at fixed accuracy. |
+| Theorem 1 · Arbitrary pure states | Choose the [phase-dressed frame](../docs/HOPF_INTERFACE.md#6-phase-dressed-complex-magnitude-frame) with the desired first column. This restriction retains the joint approximation guarantee. The [construction with exact work return](depth/CLIFFORD_COUNT_AT_SQUARE_ROOT_WIDTH.md#arbitrary-pure-state-preparation-at-fixed-accuracy) uses initialized ancillas and gives no new depth bound. |
+
+## Supporting results and research history
+
+The [count-proof chain](../docs/README.md#c-one-clean-compilation-and-its-corollaries)
+covers the one-clean precision tradeoff. The [changed-decoder supplement](../supplements/state_based_qbp/README.md)
+has a separate task-level guarantee. Each proof states its own hypotheses
+and costs. The [route decisions](ROUTE_DECISIONS.md) record why earlier
+methods stopped and when their limitations apply.
 
 | Need | Catalogue section |
 |---|---|
@@ -35,7 +43,7 @@ has a separate task-level guarantee.
 [Growing-source compilation](endpoint/GROWING_SOURCE_COMPILER.md) is the
 proof home. Read the [one-clean theorem](endpoint/GROWING_SOURCE_COMPILER.md#11-precision-uniform-one-clean-count)
 with its [two-clean predecessor](endpoint/GROWING_SOURCE_COMPILER.md#10-precision-uniform-two-clean-count).
-The selected claim ledger retains the exact base-width matching qualification.
+The [supporting results](../manuscript/PUBLICATION_SCOPE.md#result-c-the-one-clean-count-theorem) retain the exact base-width matching qualification.
 
 ### Optimal banked count frontier
 
@@ -117,7 +125,7 @@ Additional endpoint derivations and their assumptions remain in
 ## Large-workspace T-depth
 
 R96 covers all precisions. R99–R102 and R104 improve its precision term in
-overlapping ranges. R79 remains selected Result D. The [frontier statement](../docs/OPEN_PROBLEM.md#large-width-t-depth)
+overlapping ranges. R79 supplies supporting Result D. The [frontier statement](../docs/OPEN_PROBLEM.md#large-width-t-depth)
 owns the formulas, literal allocations and remaining optimal-depth question.
 The table identifies dependencies rather than repeating their proofs.
 
@@ -128,7 +136,7 @@ The table identifies dependencies rather than repeating their proofs.
 | [Relative extraction](depth/RELATIVE_CLOCK_EXTRACTION.md) | Symmetrization and one exact amplification step recover a relative Fourier label on a small clean workspace. |
 | [Relative windows](depth/RELATIVE_CLOCK_WINDOWS.md) | Reuse scratch across windows of digits and remove it once to read out a pair of arbitrary clocks. |
 | [Ternary key routing](depth/TERNARY_KEY_ROUTING.md) | Remove K clean inputs from an exact returned XOR at additive $`O(K\log(K+2)+1)`$ T-depth and singly exponential volume factor. |
-| [Precision-uniform subtree depth](depth/UNIFORM_SUBTREE_DEPTH.md) | R79 selected Result D: R78 decoder plus R72 interfaces, uniformly priced at every precision. |
+| [Precision-uniform subtree depth](depth/UNIFORM_SUBTREE_DEPTH.md) | Supporting Result D combines the R78 decoder and R72 interfaces with uniform costs at every precision. |
 | [Dirty catalogue terminal](depth/DIRTY_CATALOGUE_TERMINAL.md) | R90 fixed-accuracy catalogue construction; no uniform-in-precision or depth-optimality claim. |
 | [Parallel bilinear word query](depth/PARALLEL_BILINEAR_WORD_QUERY.md) | R91 exact parallel word-query component; removes additive output-length depth. |
 | [Uniform catalogue precision](depth/UNIFORM_CATALOGUE_PRECISION.md) | R92 absolute catalogue envelope; retains the other precision regimes. |

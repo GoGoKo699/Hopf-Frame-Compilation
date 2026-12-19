@@ -2,14 +2,25 @@
 
 [← Source map](SOURCE_MAP.md) · [Complete narrative](../REVIEW.md) · [Landing page →](../README.md)
 
-The selected paper studies one prescribed Hopf differential-frame operator
-in exact arbitrary-one-qubit+CNOT and coherent Clifford+T models. Its
-contribution is the complete-operator construction and the resulting
-precision/workspace guarantees. The ingredients retain their established
-attribution; no priority claim follows from a bounded literature search.
+The paper asks how few sequential T layers suffice for universal pure-state
+preparation at optimal gate counts. [Theorem 1](../manuscript/PUBLICATION_SCOPE.md#theorem-1)
+uses the first column of the complete operator in Theorem 2. Theorem 3
+gives exact Boolean lookup. Its general word version powers the compiler.
 
-This page summarizes the lineage of Results A–D, including C's
-precision-uniform one-clean banked frontier. The
+[Gosset, Kothari and Wu](https://arxiv.org/pdf/2411.04790v3) give the
+optimal T-count for arbitrary states. Their Theorem 4.1 supplies the
+T-count lower bound used here. Our depth construction combines
+[signed-clock queries](../research/depth/SIGNED_CLOCK_ALIGNMENT.md),
+[recursive routing](../research/depth/SHIFTED_KEY_ROUTING.md) and
+[frame synthesis](../research/depth/QUERY_DEPTH_FRAME_TRANSFER.md).
+[Clifford resynthesis](../research/depth/CLIFFORD_COUNT_AT_SQUARE_ROOT_WIDTH.md)
+preserves the depth bound and brings the total count to optimal order.
+Applying the same rewrite to the earlier state-preparation circuit
+separately answers its authors' simultaneous-count question with exact
+ancilla reset. The two constructions have different workspace guarantees.
+
+The sections below trace the ingredients and supporting Results A–D.
+No priority claim follows from a bounded literature search. The
 [source catalogue](reference/SOURCE_CATALOGUE.md#extended-lineage-for-the-core-and-its-supporting-constructions)
 retains the detailed comparisons, precise locators, and bibliography.
 [Research comparisons](../research/RELATED_WORK.md) and the
@@ -114,7 +125,7 @@ separate leaf-phase gradient stream.
 
 ## 8. Contribution at theorem level
 
-The [publication scope](../manuscript/PUBLICATION_SCOPE.md) gives Results
+The [supporting statements](../manuscript/PUBLICATION_SCOPE.md#supporting-results) give Results
 A–D with their full reservations. A matches exact size and depth at every
 clean budget. B matches the precision-uniform T-count frontier with
 sufficient clean work, including small dirty budgets. D gives simultaneous

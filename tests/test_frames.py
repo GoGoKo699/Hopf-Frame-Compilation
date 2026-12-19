@@ -97,6 +97,20 @@ class FrameTests(unittest.TestCase):
         continuation = real_frame_matrix(theta)[:, marker_label(3, 2)]
         self.assertAlmostEqual(float(np.linalg.norm(continuation)), 1.0)
 
+    def test_zero_root_preserves_the_state_but_exposes_the_right_subtree(self) -> None:
+        # Section 3. With the root angle zero, column 0 never visits the
+        # right subtree. The root marker visits it with unit amplitude.
+        target = np.array([1, 2j, -3, -4j]) / np.sqrt(30)
+        theta = np.zeros(7)
+        # Breadth-first nodes 3, 6 and 7 determine the four right leaves.
+        theta[2] = np.arctan2(np.linalg.norm(target[2:]), np.linalg.norm(target[:2]))
+        theta[5:] = np.arctan2(abs(target[1::2]), abs(target[::2]))
+        frame = complex_magnitude_frame_matrix(theta, np.r_[np.zeros(4), np.angle(target)])
+        np.testing.assert_allclose(frame[:, 0], np.eye(8)[0], atol=1e-12, rtol=0)
+        np.testing.assert_allclose(
+            frame[:, marker_label(1, 3)], np.r_[np.zeros(4), target], atol=1e-12, rtol=0
+        )
+
     def test_regular_mask_is_tolerance_aware_at_chart_boundaries(self) -> None:
         # cos(pi/2) is not represented as exact zero in floating point. The
         # default mask should nevertheless classify the left subtree as
