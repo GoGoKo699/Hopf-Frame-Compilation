@@ -148,17 +148,22 @@ and may be expensive. The bounds concern quantum circuits.
 
 ## What if no helpers start at zero?
 
-A [separate complete-frame corollary](docs/ZERO_CLEAN_FRAMES.md) handles
-both families at $`1/64`$ for $`n\ge8`$, with exact borrowed return.
-For any borrowed budget $`B\ge0`$ put $`W=\min\{n+B,\sqrt N\}`$.
-The optimal worst-case counts are $`\Theta(N/W)`$ T gates and
-$`\Theta(N/\log_2(W+2))`$ total gates. With only the logical wires
-the optimal worst-case T-depth is $`\Theta(N/n^2)`$.
+With exact borrowed return and no initialized helpers, the determinant
+limits the phase we can implement. At error $`1/64`$ the
+[sharp minimum](docs/ZERO_CLEAN_FRAMES.md) for the phase-dressed family is
 
-This circuit processes the levels in order. The sublogarithmic-depth
-compiler above uses one clean qubit. At seven qubits with no extra
-wires, a [determinant obstruction](docs/ZERO_CLEAN_FRAMES.md#4-why-seven-qubits-do-not-suffice-uniformly)
-rules out the literal-phase guarantee for some phase-dressed frames.
+| Logical qubits | 8 or more | 7 | 6 | 5 | 4 or fewer |
+|---|---|---|---|---|---|
+| Borrowed wires needed | 0 | 1 | 2 | 3 | Impossible |
+
+At error $`2^{-L}`$ for integer $`L\ge6`$, the condition is
+$`n+\min\{B,3\}\ge L+2`$ for a borrowed budget $`B`$. In this range
+both families attain optimal worst-case counts of $`\Theta(NL/W)`$ T
+gates and $`\Theta(NL/\log_2(W+2))`$ total gates with
+$`W=\min\{n+B,\sqrt{NL}\}`$. The [layerwise compiler](docs/ZERO_CLEAN_FRAMES.md#deterministic-compilation)
+takes $`O(NL)`$ input bits and $`N\,\mathrm{poly}(n)`$ classical bit
+operations. It processes levels sequentially. Theorem 2 uses one clean
+qubit for its sublogarithmic T-depth.
 
 ## Can the T-depth be constant?
 

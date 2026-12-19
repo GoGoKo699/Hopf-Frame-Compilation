@@ -22,11 +22,11 @@ output lengths and widths. After Clifford resynthesis, restrict the
 complete operator to its state column. Only the query promises exact
 workspace return among the three theorems.
 
-The [exact-return corollary](docs/ZERO_CLEAN_FRAMES.md) uses no clean
-qubit at any borrowed budget for $`n\ge8`$ and error $`1/64`$. It has
-both optimal counts, with a different depth bound. Check the root spare,
-the literal phase lift, the obstruction at seven qubits and the arity sum
-against the [finite tests](tests/test_zero_clean_frames.py). The
+For the [separate exact-return result](docs/ZERO_CLEAN_FRAMES.md),
+check the determinant restriction, recursive leaf phase and variable
+table widths against the [finite tests](tests/test_zero_clean_frames.py).
+At error $`2^{-L}`$, $`L\ge6`$, the sharp phase-dressed condition with
+no clean qubit is $`n+\min\{B,3\}\ge L+2`$. The
 [companion paper](https://github.com/GoGoKo699/Borrowed-Qubit-State-Preparation) treats state preparation and initialization.
 The [source map](docs/SOURCE_MAP.md) distinguishes the shared clocks
 from the later rotation and lookup arguments.

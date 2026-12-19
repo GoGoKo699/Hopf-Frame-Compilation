@@ -20,9 +20,9 @@ and $`O(\sqrt N)`$ borrowed qubits. The error includes all workspace.
 Exact lookup by relative clock readings supplies the depth improvement.
 Arbitrary state preparation follows by selecting the first column.
 
-A separate construction for $`n\ge8`$ achieves both optimal count orders
-at every borrowed budget with exact work return and no initialized helpers.
-It implements the levels sequentially.
+With no initialized helpers and exact borrowed return, the determinant
+sets a sharp precision threshold. A separate construction attains both
+optimal counts throughout the feasible range by processing levels in order.
 
 ## Paper order
 
@@ -32,73 +32,39 @@ The proof uses the word queries behind Theorem 3 to establish Theorem 2.
 
 ### 1. [Introduction](../REVIEW.md#1-introduction)
 
-Explain why the prescribed marker columns matter even when a state is
-easy to prepare. Introduce the frame depth problem and the two optimal
-gate counts. Refer readers interested in the cost of initialization for
-one state to the [companion paper](https://github.com/GoGoKo699/Borrowed-Qubit-State-Preparation).
+The first column can be trivial while a marker column encodes an arbitrary state.
 
 ### 2. [Computational model and main results](../REVIEW.md#2-computational-model-and-main-results)
 
-Define native T-depth, total gate count, certified classical inputs,
-clean and borrowed registers, and the three error guarantees. State
-[Theorem 2 for frames](PUBLICATION_SCOPE.md#theorem-2), its
-[state corollary](PUBLICATION_SCOPE.md#theorem-1) and
-[Theorem 3 for exact lookup](PUBLICATION_SCOPE.md#theorem-3).
-Only lookup promises exact work return in these three statements.
+[Three guarantees](PUBLICATION_SCOPE.md#model-and-main-results) specify the required output, accuracy and workspace return.
 
 ### 3. [From state preparation to Hopf frames](../REVIEW.md#3-from-state-preparation-to-hopf-frames)
 
-Derive the first column by splitting amplitude norms and applying leaf
-phases. Deduce Theorem 1 from Theorem 2, including the external reference.
-Use the zero root angle example to show how a trivial first column can
-coexist with an arbitrary state in another column. Explain briefly why
-the [fixed gradient decoder](../docs/FRAME_SAFE_COMPILATION.md) uses those columns.
+Restrict the frame to its first column to prepare a state. The [gradient decoder](../docs/FRAME_SAFE_COMPILATION.md) also uses the other columns.
 
 ### 4. [Overview of the construction](../REVIEW.md#4-overview-of-the-construction)
 
-Identify the two depth costs. One must test long addresses in parallel
-and avoid executing all the rotation layers in sequence. State the
-[word-query interface](../research/depth/QUERY_DEPTH_FRAME_TRANSFER.md#1-a-precise-query-hypothesis-and-conditional-theorem)
-that separates the two problems.
+The [word-query interface](../research/depth/QUERY_DEPTH_FRAME_TRANSFER.md#1-a-precise-query-hypothesis-and-conditional-theorem) separates reading the tables from compiling the frame.
 
 ### 5. [Exact coherent lookup with borrowed workspace](../REVIEW.md#5-exact-coherent-lookup-with-borrowed-workspace)
 
-Explain how odd clock labels give an invertible unit for counting
-mismatches and how comparing displacements removes an unknown origin.
-Establish the [direct sublogarithmic bound](../research/depth/SIGNED_CLOCK_ALIGNMENT.md)
-before introducing recursion.
+[Signed clocks](../research/depth/SIGNED_CLOCK_ALIGNMENT.md) count mismatches in common units despite unknown initial labels.
 
 ### 6. [Recursive depth reduction](../REVIEW.md#6-recursive-depth-reduction)
 
-Prove that [routing by reversible shifts](../research/depth/SHIFTED_KEY_ROUTING.md)
-uses strictly smaller recursive queries. Bound depth and volume separately.
-Combine indicators in blocks and use bilinear cancellation to prove
-Theorem 3 and the full word-query estimate needed in Section 7.
+[Smaller indicators](../research/depth/SHIFTED_KEY_ROUTING.md) reduce depth. The [word allocation](../research/depth/PARALLEL_BILINEAR_WORD_QUERY.md) gives Theorem 3 and the queries used next.
 
 ### 7. [From coherent lookup to complete frames](../REVIEW.md#7-from-coherent-lookup-to-complete-frames)
 
-Apply the [frame transfer](../research/depth/QUERY_DEPTH_FRAME_TRANSFER.md).
-Account for address routing, the final table, actual inverses and reuse
-of the clean flag across the real frame and literal phase diagonal.
-This yields the target T-depth and T-count with a preliminary linear
-Clifford count.
+The [frame transfer](../research/depth/QUERY_DEPTH_FRAME_TRANSFER.md) accounts for selectors, the terminal table and reuse of the clean flag.
 
 ### 8. [Simultaneously optimal gate counts](../REVIEW.md#8-simultaneously-optimal-gate-counts)
 
-[Resynthesize the Clifford layers](../research/depth/CLIFFORD_COUNT_AT_SQUARE_ROOT_WIDTH.md)
-on the same wires to reach the total gate bound. Prove the state and
-frame lower bounds under their respective guarantees. This completes
-Theorems 2 and 1. The separate exact-reset state construction uses
-more initialized ancillas and carries only the count guarantees.
+[Clifford resynthesis](../research/depth/CLIFFORD_COUNT_AT_SQUARE_ROOT_WIDTH.md#claim) completes Theorem 2 without adding T layers. Theorem 1 follows.
 
 ### 9. [Discussion](../REVIEW.md#9-discussion)
 
-Ask whether the number of T rounds can be constant under the same
-resource bounds. Separate the state and frame questions. The
-[seven-layer lower bound](../research/depth/REAL_PAIRED_LIFT_REJECTION.md)
-applies to complete frames with one clean qubit. Discuss the cost of
-classical preprocessing, the role of fixed accuracy and the distinction
-between T-depth and total circuit depth.
+The [seven-layer lower bound](../research/depth/REAL_PAIRED_LIFT_REJECTION.md) concerns complete frames. Constant T-depth remains open for both tasks.
 
 <a id="boundaries-and-stopping-point"></a>
 
@@ -106,7 +72,7 @@ between T-depth and total circuit depth.
 
 | Placement | Content |
 |---|---|
-| Fixed-accuracy corollary | [Complete frames with exact borrowed return](../docs/ZERO_CLEAN_FRAMES.md) at every budget, including the determinant obstruction and both count lower bounds |
+| Separate theorem | [Complete frames with exact borrowed return](../docs/ZERO_CLEAN_FRAMES.md) and the sharp precision threshold |
 | Technical appendices | Detailed clock arithmetic, routing identities, induction constants, precision budgets and [finite verification](../docs/VERIFICATION.md) |
 | Supporting Results A–D | [Exact synthesis](../docs/COMPILER_THEOREM.md) for every clean budget $`m\ge0`$ using the Yuan–Zhang toolkit, and [variable-precision count and depth tradeoffs](PUBLICATION_SCOPE.md#supporting-results) at their own workspace thresholds |
 | Additional applications | [Multiplexors and literal diagonals](PUBLICATION_SCOPE.md#a-compiler-capability-beyond-hopf-frames), [fixed-decoder QBP](../docs/QBP_CONSEQUENCE.md) and [approximation bounds](../docs/QBP_APPROXIMATION.md) |
