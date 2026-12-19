@@ -84,7 +84,7 @@ W|10^{n-1}\rangle=|1\rangle|\varphi\rangle
 for any $`(n-1)`$-qubit state $`|\varphi\rangle`$. An easy first
 column thus coexists with a full state-preparation problem in another
 column. The [three-qubit test](tests/test_frames.py) uses right-subtree
-amplitudes proportional to $§(1,2i,-3,-4i)§$. The comparison of optimal
+amplitudes proportional to $`(1,2i,-3,-4i)`$. The comparison of optimal
 counts is a worst-case statement.
 
 More generally, each [real frame](docs/HOPF_INTERFACE.md) maps marker
