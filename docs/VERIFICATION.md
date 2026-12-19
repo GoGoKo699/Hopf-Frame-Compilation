@@ -21,13 +21,21 @@ bound, and an asymptotic bound does not certify an implementation's bit order.
 
 ## Claim-to-evidence index
 
-The selected [Results A–D](../manuscript/PUBLICATION_SCOPE.md) are analytic
-theorems. Their finite fixtures check conventions, literal phases, work
-return, and resource accounting under the individual recorded contracts.
+The [three theorems](../manuscript/PUBLICATION_SCOPE.md#model-and-main-results)
+are analytic. The following checks cover parts of their proofs. The
+[full validation procedure](../scripts/README.md#research-validation)
+also covers the supporting results A–D and their separate contracts.
+
+| Theorem | Argument | What can be replayed |
+|---|---|---|
+| 1. State preparation | [Restrict the complete frame to its first column](../REVIEW.md#3-from-state-preparation-to-hopf-frames). The joint vector error includes return of all work. | The [frame tests](../tests/test_frames.py) include the three-qubit example with a trivial state column and a complex right subtree. The [walkthrough](../scripts/reviewer_walkthrough.py) checks the marker convention. The general restriction and count lower bounds are analytic. |
+| 2. Complete frames | [Transfer word queries](../research/depth/QUERY_DEPTH_FRAME_TRANSFER.md) and [resynthesize Clifford layers](../research/depth/CLIFFORD_COUNT_AT_SQUARE_ROOT_WIDTH.md). | The [Clifford check](../scripts/certificates/native_depth_frontier/verify_clifford_frames.py) tests small words, inverses and phases. The full asymptotic circuit has no general native emitter. |
+| 3. Exact lookup | [Align signed clocks](../research/depth/SIGNED_CLOCK_ALIGNMENT.md), [recurse on shorter keys](../research/depth/SHIFTED_KEY_ROUTING.md) and use the [word allocation](../research/depth/PARALLEL_BILINEAR_WORD_QUERY.md). | [Indicator replays](../scripts/certificates/indicator_transfer/README.md) check extraction, phase correction, key selection and alignment. The all-size recurrence and volume bounds are analytic. |
+
+### Lower bounds, supporting theorems and earlier constructions
 
 | Claim | Analytic proof | Principal executable evidence | Boundary |
 |---|---|---|---|
-| Sublogarithmic depth for both complete frames | [Clock alignment](../research/depth/SIGNED_CLOCK_ALIGNMENT.md) and [recursive improvement](../research/depth/SHIFTED_KEY_ROUTING.md) | [Indicator replays](../scripts/certificates/indicator_transfer/README.md) | Small cases check extraction, phase correction, key selection and alignment. The complete-space identities, depth recurrence and frame transfer are analytic. |
 | Complex six-layer lower bound R106 | [Choi-measurement proof](../research/depth/CHOI_SIX_LAYER_LOWER_BOUND.md#six-layer-lower-bound) | [Exact certificate replay](../scripts/verify_choi_six_layer_certificate.py), with [sources and provenance](../scripts/certificates/choi_six_layer/README.md) | Exhaustive four-bit finite certificate supplies the local envelope in the analytic packing argument. Five-layer moment compression, concentration and the sufficiently-large-n one-clean theorem remain analytic; real-only and growing-depth claims are separate. |
 | Signed two-bank depth floors | [Two-bank law and depth application](../research/depth/TWO_BANK_SIGNED_LAW.md#depth-floors) | [Real contrast and signed Gaussian replays](../research/depth/TWO_BANK_SIGNED_LAW.md#6-reproduction), plus the R106 complex certificate | The bounded cases give local inequalities and test chronological phases. Signed record compression and the width-independent packing are analytic. |
 | Real seven-layer floor | [Paired real-block proof](../research/depth/REAL_PAIRED_LIFT_REJECTION.md) | [Paired-lift replay](../scripts/certificates/native_depth_frontier/verify_real_paired_lift.py) | Exact local binomial certificates and bounded coherent rectangles supplement the all-size incidence and signed-record arguments. |

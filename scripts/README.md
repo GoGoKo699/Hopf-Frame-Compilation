@@ -69,7 +69,11 @@ underlying evidence is intentionally regenerated and reviewed.
 python scripts/reviewer_walkthrough.py
 ```
 
-This runs ten representative checks in the same order as the narrative:
+This walkthrough covers the Hopf conventions and supporting Result A.
+For the main paper, [the evidence index](../docs/VERIFICATION.md#claim-to-evidence-index)
+connects the three theorems to their checks. The lookup, routing and
+Clifford examples in the [quick start](../README.md#evidence-and-reproduction)
+are independent of the following ten checks.
 
 1. recursive and addressed two-qubit frames agree;
 2. canonical domains and singular coordinates are interpreted consistently;

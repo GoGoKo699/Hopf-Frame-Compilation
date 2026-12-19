@@ -2,18 +2,18 @@
 
 [← Verification](VERIFICATION.md) · [Complete narrative](../REVIEW.md) · [Related work →](RELATED_WORK.md)
 
-This is the claim-to-source map for Results A–D, including C's
-one-clean banked frontier and precision-uniform subtree depth bounds. It separates
-imported synthesis tools, inherited Hopf/QBP interfaces, and the operator
-constructions established here. The [source catalogue](reference/SOURCE_CATALOGUE.md)
-preserves the complete stable C/H/Q/F/R register and detailed contribution
-boundaries. Placement in that register does not select a research study as
-a premise of the core theorem.
+The [paper](../manuscript/README.md) uses three main results. The
+[scope](../manuscript/PUBLICATION_SCOPE.md) gives their precise hypotheses.
 
-The [publication scope](../manuscript/PUBLICATION_SCOPE.md) fixes the exact
-parameter ranges and corollaries. The exact and Clifford+T theorems price
-the same prescribed completion in different gate models; they do not
-assert simultaneous optimality of one circuit in both models.
+| Theorem | Local argument | Earlier results and scope |
+|---|---|---|
+| 1. Arbitrary states | [First-column reduction](../REVIEW.md#3-from-state-preparation-to-hopf-frames) and [count lower bounds](../manuscript/PUBLICATION_SCOPE.md#proof-of-the-main-results) | The Hopf chart supplies the amplitudes. [Gosset, Kothari and Wu, Theorem 4.1](https://arxiv.org/pdf/2411.04790v3) bounds the T-count even after discarding work. |
+| 2. Complete frames | [Query transfer](../research/depth/QUERY_DEPTH_FRAME_TRANSFER.md), [paired routing](../research/depth/PAIRED_PERMUTATION_ROUTING.md) and [Clifford resynthesis](../research/depth/CLIFFORD_COUNT_AT_SQUARE_ROOT_WIDTH.md) | The prescribed Hopf interface below fixes the target. The resynthesis proof identifies the linear reversible and Clifford synthesis results it uses. |
+| 3. Exact lookup | [Relative labels](../research/depth/RELATIVE_CLOCK_EXTRACTION.md), [signed clocks](../research/depth/SIGNED_CLOCK_ALIGNMENT.md) and [recursive shifts](../research/depth/SHIFTED_KEY_ROUTING.md) | The [bilinear allocation](../research/depth/PARALLEL_BILINEAR_WORD_QUERY.md) converts indicators into word queries. The Boolean theorem takes one output bit. |
+
+The remaining sections detail the supporting results A–D and their
+inputs. The [source catalogue](reference/SOURCE_CATALOGUE.md) preserves
+the stable C/H/Q/F/R register and contribution boundaries.
 
 ## 1. Imported state-preparation toolkit
 
@@ -83,10 +83,9 @@ and [matched-program consequence](QBP_CONSEQUENCE.md).
 ## 4. Results established in this repository
 
 The [publication scope](../manuscript/PUBLICATION_SCOPE.md) owns the
-selected formulas, precision ranges and literal reservations. The
-[resource frontier](OPEN_PROBLEM.md) gives the research upper bounds
-R96 and R99–R102, and the remaining depth question. R79 remains selected
-Result D.
+formulas, precision ranges and literal reservations. The
+[resource frontier](OPEN_PROBLEM.md) distinguishes the fixed-accuracy
+result from R79 (supporting Result D), R96 and later precision bounds.
 
 | Claim | Local construction | Imported premises and boundary |
 |---|---|---|
@@ -230,7 +229,7 @@ at their point of use and verified against H. Usefi,
 p. 2 and Corollary 3.4; Lemma 5.1 also verifies the subgroup-adapted basis
 construction. The filtration-extension bound, native nilpotence and Boolean
 degree argument are proved locally. These algebraic premises add no circuit
-oracle or resource assumption and are not premises of selected Results A–D.
+oracle or resource assumption and are not premises of supporting Results A–D.
 
 ## 6. Evidence classification
 

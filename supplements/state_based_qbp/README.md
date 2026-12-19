@@ -6,8 +6,8 @@ This completed supplementary package estimates the original raw Hopf gradients
 using fine state preparation, an actual coarse reference and inverse, and a
 changed classical decoder. It includes real and phase-dressed complex charts,
 both complex-gradient streams, charged quantum and classical costs, and bounded
-native integrations. These are separate task-level results outside the selected
-Results A–D manuscript scope.
+native integrations. These are separate task-level results outside the
+[three main theorems](../../manuscript/PUBLICATION_SCOPE.md#model-and-main-results).
 
 The package does not prescribe the fine circuit's other logical columns.
 Accordingly, it neither closes the complete-frame endpoint nor changes the
@@ -42,7 +42,7 @@ The proofs reuse the main [borrowed-workspace interpreter](../../docs/BORROWED_W
 and [parallel lookup](../../docs/PARALLEL_DIRTY_LOOKUP.md).
 The [original QBP approximation proof](../../docs/QBP_APPROXIMATION.md#10-reflection-sums-and-finite-classical-weights)
 supplies the shared observable-access and reused-dirty-work concentration
-premises. Results A–D do not rely on this supplementary decoder.
+premises. The main theorems and supporting Results A–D are independent of this decoder.
 
 ## Bounded native evidence
 

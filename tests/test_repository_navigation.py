@@ -14,6 +14,8 @@ ROOT = Path(__file__).resolve().parents[1]
 # mathematical slug conventions of individual proof chapters.
 COMPATIBILITY_ANCHORS = {
     "README.md": [
+        "sublogarithmic-t-depth-for-quantum-state-preparation-and-hopf-frames",
+        "hopf-independent-cliffordt-results",
         "additional-resource-points-and-remaining-depth-gap",
         "endpoint-count-claim-and-remaining-depth-gap",
         "evidence-and-reproduction",
@@ -25,6 +27,16 @@ COMPATIBILITY_ANCHORS = {
         "target-and-resource-contract",
         "two-clean-count-theorem-and-remaining-depth-gap",
         "two-open-resource-gaps"
+    ],
+    "manuscript/README.md": [
+        "manuscript-guide", "the-argument-to-assemble", "paper-order",
+        "boundaries-and-stopping-point",
+    ],
+    "manuscript/PUBLICATION_SCOPE.md": [
+        "publication-scope", "the-central-claim", "four-principal-results",
+        "theorem-1", "theorem-2", "theorem-3", "proof-of-the-main-results",
+        "supporting-results", "result-d-the-current-countdepth-tradeoff",
+        "corollaries-that-stay-in-the-paper", "proof-chain-and-manuscript-placement",
     ],
     "REVIEW.md": [
         "1-why-the-complete-operator-is-the-target",

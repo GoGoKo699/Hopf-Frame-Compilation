@@ -215,31 +215,72 @@ class ReviewerNarrativeTests(unittest.TestCase):
         )
         self.assertIn(r"\|\widehat{\nabla E_O}-\nabla E_O\|_{\infty}", accounting)
 
-    def test_landing_page_starts_from_the_prescribed_completion(self) -> None:
+    def test_paper_title_and_state_first_opening(self) -> None:
+        title = "Sublogarithmic T-Depth for Quantum State Preparation and Hopf Frames"
+        for page in ("README.md", "REVIEW.md", "manuscript/README.md",
+                     "manuscript/PUBLICATION_SCOPE.md", "llms.txt"):
+            self.assertEqual((ROOT / page).read_text().splitlines()[0], "# " + title, page)
+        self.assertIn(f'title: "{title}"', (ROOT / "CITATION.cff").read_text())
         readme = (ROOT / "README.md").read_text(encoding="utf-8")
-        opening = compact(readme[:2500]).lower()
+        opening = compact(readme[:1500]).lower()
         self.assertLess(len(readme), 15_000)
-        self.assertIn("# exact and fault-tolerant compilation of hopf differential frames", opening)
-        self.assertIn("state preparation fixes one column", opening)
-        self.assertIn("complete operator", opening)
-        self.assertIn("coordinate-frame columns", opening)
+        for term in ("arbitrary quantum state", "worst-case t-count",
+                     "total elementary gate count", "1/64", "borrowed qubits",
+                     "optimal t-depth remains open"):
+            self.assertIn(term, opening)
+        for term in ("State preparation fixes one column", "complete operator",
+                     "coordinate-frame columns"):
+            self.assertIn(term, compact(readme))
         self.assertNotIn("yuan and zhang determine", opening)
 
-    def test_complete_narrative_follows_the_compiler_first_chain(self) -> None:
+    def test_main_theorems_precede_supporting_material(self) -> None:
+        scope = (ROOT / "manuscript/PUBLICATION_SCOPE.md").read_text()
+        readme = (ROOT / "README.md").read_text()
+        for page in (scope, readme):
+            headings = re.findall(r"^### Theorem (\d+)\. (.+)$", page, re.MULTILINE)
+            self.assertEqual([number for number, _ in headings], ["1", "2", "3"])
+            for (_, heading), topic in zip(headings, ("state preparation", "Hopf frames", "lookup")):
+                self.assertIn(topic, heading)
+            self.assertLess(page.index("### Theorem 3."), page.index("## Supporting results"))
+        for number in (1, 2, 3):
+            self.assertIn(f'<a id="theorem-{number}">', scope)
+            self.assertIn(f"manuscript/PUBLICATION_SCOPE.md#theorem-{number}", readme)
+        for dependency in ("SHIFTED_KEY_ROUTING.md", "QUERY_DEPTH_FRAME_TRANSFER.md",
+                           "PARALLEL_BILINEAR_WORD_QUERY.md", "CLIFFORD_COUNT_AT_SQUARE_ROOT_WIDTH.md"):
+            self.assertIn(dependency, scope)
+        self.assertIn(r"\|VJ_1-J_1(W\otimes I_b)\|_{\rm op}\le 1/64", scope)
+        self.assertIn(r"|x,y\oplus f(x),w\rangle", scope)
+        self.assertIn(r"D_T=O(d(p)+Ms/B^2)", scope)
+
+    def test_complete_narrative_follows_the_paper_sections(self) -> None:
         review = (ROOT / "REVIEW.md").read_text(encoding="utf-8")
-        # The roadmap points to authoritative proofs rather than duplicating them.
+        guide = (ROOT / "manuscript/README.md").read_text(encoding="utf-8")
         self.assertLess(len(review), 20_000)
         headings = (
-            "## 1. Why the complete operator is the target",
-            "## 2. Result A: exact schedules cover every clean budget",
-            "## 3. Result B: pay fine precision once with sufficient clean work",
-            "## 4. Result C: the optimal one-clean count frontier",
-            "## 5. Result D: count and depth on the same circuit",
-            "## 6. Operational consequence, endpoint status, and evidence",
+            "Introduction",
+            "Computational model and main results",
+            "From state preparation to Hopf frames",
+            "Overview of the construction",
+            "Exact coherent lookup with borrowed workspace",
+            "Recursive depth reduction",
+            "From coherent lookup to complete frames",
+            "Simultaneously optimal gate counts",
+            "Discussion",
         )
-        positions = [review.index(heading) for heading in headings]
-        self.assertEqual(positions, sorted(positions))
+        self.assertEqual(re.findall(r"^## (\d+\. .+)$", review, re.MULTILINE),
+                         [f"{i}. {h}" for i, h in enumerate(headings, start=1)])
+        guide_sections = re.findall(r"^### (\d+)\. \[([^]]+)\]\(\.\./REVIEW\.md#([^)]+)\)",
+                                    guide, re.MULTILINE)
+        self.assertEqual([f"{n}. {h}" for n, h, _ in guide_sections],
+                         [f"{i}. {h}" for i, h in enumerate(headings, start=1)])
+        for number, heading, anchor in guide_sections:
+            self.assertEqual(anchor, number + "-" + heading.lower().replace(" ", "-"))
         for proof in (
+            "research/depth/SIGNED_CLOCK_ALIGNMENT.md",
+            "research/depth/SHIFTED_KEY_ROUTING.md",
+            "research/depth/PARALLEL_BILINEAR_WORD_QUERY.md",
+            "research/depth/QUERY_DEPTH_FRAME_TRANSFER.md",
+            "research/depth/CLIFFORD_COUNT_AT_SQUARE_ROOT_WIDTH.md",
             "docs/FRAME_SAFE_COMPILATION.md",
             "docs/COMPILER_THEOREM.md",
             "docs/FAULT_TOLERANT_COMPILER.md",

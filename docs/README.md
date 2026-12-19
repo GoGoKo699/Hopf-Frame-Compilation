@@ -2,27 +2,45 @@
 
 [Landing page](../README.md) · [Read the argument](../REVIEW.md) · [Publication scope](../manuscript/PUBLICATION_SCOPE.md)
 
-This is the **proof-dependency map**, not another theorem ledger.
-The [publication scope](../manuscript/PUBLICATION_SCOPE.md) owns the selected
-A–D statements and literal reservations; the [resource frontier](OPEN_PROBLEM.md)
-owns the strongest research bounds and remaining general question.
-For active work, start with [WORKSPACE](../WORKSPACE.md). The
-[research catalogue](../research/README.md) preserves individual constructions,
-restricted results, failed mechanisms and their proof homes.
+The [paper](../manuscript/README.md) opens with state preparation.
+For the proof, start with the general word query behind Theorem 3,
+apply it to the complete frame in Theorem 2 and then take its first
+column for Theorem 1. The [resource frontier](OPEN_PROBLEM.md) separates
+proved bounds from open questions. [WORKSPACE](../WORKSPACE.md) records
+the audit order and the [research catalogue](../research/README.md)
+indexes individual constructions and their limits.
 
 ## Proof chapters
 
+| Paper section | Where to check the argument |
+| --- | --- |
+| 1. Introduction | [State preparation and native T-depth](../README.md) |
+| 2. Model and results | Compare the input and work guarantees for [states](../manuscript/PUBLICATION_SCOPE.md#theorem-1), [frames](../manuscript/PUBLICATION_SCOPE.md#theorem-2) and [lookup](../manuscript/PUBLICATION_SCOPE.md#theorem-3). |
+| 3. From states to frames | For Theorem 1, choose [magnitudes and leaf phases](HOPF_INTERFACE.md#6-phase-dressed-complex-magnitude-frame) and restrict Theorem 2 to the [state column](HOPF_INTERFACE.md#state-column). The same error covers borrowed work and any reference. |
+| 4. Construction overview | [Proof roadmap](../REVIEW.md) and the [query requirement](../research/depth/QUERY_DEPTH_FRAME_TRANSFER.md#1-a-precise-query-hypothesis-and-conditional-theorem) |
+| 5. Exact lookup | [Relative extraction](../research/depth/RELATIVE_CLOCK_EXTRACTION.md), [windows](../research/depth/RELATIVE_CLOCK_WINDOWS.md) and [key routing](../research/depth/TERNARY_KEY_ROUTING.md) let [signed clocks](../research/depth/SIGNED_CLOCK_ALIGNMENT.md) test equality without initialized helpers. |
+| 6. Recursive improvement | [Shifted keys](../research/depth/SHIFTED_KEY_ROUTING.md#4-the-decreasing-recursion) reduce the address size at each call. [Normalization](../research/depth/SHIFTED_KEY_ROUTING.md#5-final-normalization) and the [word allocation](../research/depth/PARALLEL_BILINEAR_WORD_QUERY.md#4-an-allocation-at-every-sufficient-dirty-width) give Theorem 3 for one output bit. |
+| 7. Complete frames | Theorem 2 uses the [full word query at every sufficient width](../research/depth/SIGNED_CLOCK_ALIGNMENT.md#5-normalization-and-fixed-accuracy-frames). [R98](../research/depth/QUERY_DEPTH_FRAME_TRANSFER.md) pays for routing, the terminal circuit and literal phases. |
+| 8. Gate counts | [Clifford resynthesis](../research/depth/CLIFFORD_COUNT_AT_SQUARE_ROOT_WIDTH.md#claim) preserves the unitary and T-count without increasing T-depth. Check the [frame](FAULT_TOLERANT_COMPILER.md#10-matching-lower-bounds-and-their-lineage) and [state](../manuscript/PUBLICATION_SCOPE.md#proof-of-the-main-results) lower bounds separately. |
+| 9. Discussion | [Constant T-depth](OPEN_PROBLEM.md#constant-depth-frontier) remains open for each task. The seven-layer lower bound applies to complete frames. |
+
 ### Shared target and error contract
 
-The prescribed operator includes state and differential-frame columns,
-literal phases, every logical input, arbitrary dirty/reference inputs,
-and clean leakage. Every actual inverse and return error is charged.
+In Theorem 1, work return is part of the joint error. The separate
+[state preparation result with exact work return](../research/depth/CLIFFORD_COUNT_AT_SQUARE_ROOT_WIDTH.md#arbitrary-pure-state-preparation-at-fixed-accuracy)
+uses initialized ancillas and gives no new depth bound.
+
+[Theorem 2](OPEN_PROBLEM.md#complete-frame-contract-and-precision-tradeoffs) specifies all columns and literal phases.
+The error bound covers every logical input, entangled borrowed work and clean
+leakage. All inverse gates and work return count toward the resource bounds.
 
 | Proof home | Role |
 | --- | --- |
 | [Hopf interface](HOPF_INTERFACE.md) | Coordinates, marker columns, singular charts, addressed layers, tangent metric and operator stability |
 | [Frame-safe compilation](FRAME_SAFE_COMPILATION.md) | Complete-input error, actual adjoints, fixed-decoder necessity and singular exceptions |
 | [Compiler boundaries](COMPILER_BOUNDARIES.md) | State preparation, weaker checkpoints and prescribed complete frames are different targets |
+
+## Supporting results A–D and applications
 
 ### A. Exact compilation at every clean-workspace budget
 
@@ -82,12 +100,12 @@ qualification from the claim ledger. C adds no T-depth theorem.
 
 ### D. Simultaneous frame T-count and T-depth
 
-**Selected Result D remains R79.** It combines the native R78 decoder
+**Supporting Result D uses R79.** It combines the native R78 decoder
 with the R72 terminal and fallback schedules, at the respective real/complex
 one-clean dirty reservations. Counts and depth belong to the same circuit;
 the full-isometry composition includes earlier leakage and literal phases.
 
-| Selected dependency | Role |
+| Dependency | Role |
 | --- | --- |
 | [Uniform subtree depth, R79](../research/depth/UNIFORM_SUBTREE_DEPTH.md) | Absolute all-precision source/predicate costs, protected suffix allocation and all-width composition |
 | [Subtree-projector decoder, R78](../research/depth/SUBTREE_PROJECTOR_DECODER.md) | Native transported reflections and coherent spectral-label erasure |
@@ -98,7 +116,7 @@ the full-isometry composition includes earlier leakage and literal phases.
 
 **R96 covers all precisions. R99–R102 and R104 reduce depth in overlapping
 precision ranges.** Their statements and open optimality gap are in the
-[resource frontier](OPEN_PROBLEM.md). R79 remains selected Result D.
+[resource frontier](OPEN_PROBLEM.md).
 
 | Research depth proof | Role |
 | --- | --- |
@@ -165,7 +183,7 @@ The [claim ledger](../manuscript/PUBLICATION_SCOPE.md) retains its exact conditi
 The [state-based QBP supplement](../supplements/state_based_qbp/README.md)
 has its own initialized state-preparation interface, real/complex theorem,
 task costs and native checks. It does not replace the complete-frame
-contract or add a prerequisite to A–D.
+contract. Theorems 1–3 and supporting Results A–D are independent of it.
 
 ## Evidence and sources
 
@@ -175,7 +193,7 @@ contract or add a prerequisite to A–D.
 | [Verification](VERIFICATION.md) and [fault-tolerant receipts](../verification/fault_tolerant/README.md) | Proof-to-code coverage, exact certificates, native finite checks and reproduction |
 | [Source map](SOURCE_MAP.md), [related work](RELATED_WORK.md) and [provenance](../provenance/README.md) | Imported premises, local contributions and source versions |
 | [Implementation](../compiler_robust_hopf/README.md), [tests](../tests/README.md), [scripts](../scripts/README.md) and [diagrams](../assets/README.md) | Executable and rendering maps |
-| [Manuscript guide](../manuscript/README.md) | Selected argument's section order |
+| [Manuscript guide](../manuscript/README.md) | Paper structure and supporting material |
 
 Finite checks do not prove asymptotic theorems, establish priority or supply
 external peer review. No general elementary emitter for the asymptotic

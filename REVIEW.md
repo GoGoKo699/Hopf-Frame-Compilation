@@ -1,357 +1,375 @@
-# Proof roadmap: exact and fault-tolerant Hopf-frame compilation
+# Sublogarithmic T-Depth for Quantum State Preparation and Hopf Frames
 
-[Claims at a glance](README.md) · [Full statements](manuscript/PUBLICATION_SCOPE.md) · [Proof index](docs/README.md) · [Evidence](docs/VERIFICATION.md)
+<a id="proof-roadmap-exact-and-fault-tolerant-hopf-frame-compilation"></a>
 
-The four principal results price the same prescribed operator in two gate
-models. Result A reaches the exact all-workspace size/depth frontier.
-Result B shares precision with sufficient clean work. Result C attains the
-count frontier with one clean qubit and explicit dirty reservations. Result D
-schedules count and T-depth with one clean qubit for real and phase-dressed
-complex magnitude frames. A sharper
-two-clean complex endpoint retains its distinct allocation. This roadmap
-explains how the proofs connect; the linked chapters contain the constructions
-and estimates.
+[Overview](README.md) · [Paper structure](manuscript/README.md) · [Full statements](manuscript/PUBLICATION_SCOPE.md) · [Proof index](docs/README.md) · [Evidence](docs/VERIFICATION.md)
 
-## 1. Why the complete operator is the target
+## 1. Introduction
 
-For $`N=2^n`$, the real Hopf frame specifies
+How many rounds of T gates does it take to prepare an arbitrary state if
+both the T-count and total elementary gate count must be asymptotically
+optimal? At fixed accuracy, **fewer than any positive power of
+$`\log n`$ rounds suffice**. The circuit also implements every prescribed
+column of a Hopf frame containing the target state.
+
+The proof below starts with the short reduction from state preparation
+to frame compilation. The main construction then runs in the opposite
+direction. Sections 5–6 build exact table queries on arbitrary borrowed
+qubits. Section 7 uses those queries to compile the frame. Section 8
+shows why the circuit can retain its T-depth while reaching both optimal
+gate counts.
+
+## 2. Computational model and main results
+
+Let $`N=2^n`$, $`n\ge1`$. Count physical layers of T or T-dagger gates
+on disjoint wires, allowing arbitrary Clifford circuits between layers.
+Every elementary H, S and CNOT contributes to the gate count. The circuit
+uses no measurements, resets, postselection, free table oracle or supplied
+precision state. The bounds concern quantum resources. The classical
+searches terminate for certified input data and can be very expensive.
+
+Write $`d(n)=2^{C\sqrt{\log_2\log_2(n+4)}}`$ for a sufficiently large
+absolute constant $`C`$. Each row gives simultaneous bounds on one circuit
+for the specified target.
+
+| Theorem | Task | Clean ancillas | Borrowed qubits | T gates | T-depth |
+|---|---|---:|---:|---:|---:|
+| 1 | Prepare an arbitrary complex pure state | 1 | $`O(\sqrt N)`$ | $`O(\sqrt N)`$ | $`O(d(n))`$ |
+| 2 | Implement a complete real or phase-dressed complex magnitude frame | 1 | $`O(\sqrt N)`$ | $`O(\sqrt N)`$ | $`O(d(n))`$ |
+| 3 | XOR one prescribed Boolean table entry into an arbitrary target | 0 | $`O(\sqrt N)`$ | $`O(\sqrt N)`$ | $`O(d(n))`$ |
+
+Theorems 1 and 2 use $`O(N/n)`$ elementary gates in total. Their error
+limit of $`1/64`$ includes the joint return of the clean and borrowed
+qubits. Theorem 3 is exact, including workspace return and literal phase.
+
+<a id="1-why-the-complete-operator-is-the-target"></a>
+
+## 3. From state preparation to Hopf frames
+
+**Theorem 2 implies Theorem 1.** For target amplitudes $`\psi_x`$, let
+$`r_p`$ be the Euclidean norm of all amplitudes whose labels start with
+prefix $`p`$. At each node with $`r_p>0`$ choose a rotation with
+cosine $`r_{p0}/r_p`$ and sine $`r_{p1}/r_p`$. Starting from unit
+amplitude at the root produces $`|\psi_x|`$ on each leaf. A diagonal
+$`D_\phi`$ supplies the leaf phases. One may choose any continuation
+below a zero-weight node and any phase at a zero leaf for this reduction.
+For a prescribed frame those choices are part of the input.
+
+Let $`W=D_\phi W_{\mathbb R}`$ be this frame, $`b`$ the number of
+borrowed qubits and $`J_1`$ the insertion of one clean zero. Theorem 2
+bounds the compiled unitary $`V`$ by
 
 ```math
-W|0^n\rangle=|\psi\rangle,\qquad
-W|\lambda(j)\rangle=|e_j\rangle,\qquad
-\partial_{\theta_j}|\psi\rangle=a_j|e_j\rangle.
+\|VJ_1-J_1(W\otimes I_b)\|_{\rm op}\le 1/64.
 ```
 
-The last identity uses the oriented amplitude entering a tree node. On the
-canonical chart it is the nonnegative metric square root. At zero weight the
-derivative vanishes, while the supplied parameter tuple still specifies the
-marker column. The [Hopf interface](docs/HOPF_INTERFACE.md) fixes the angle,
-marker, orientation, and singular-chart conventions consumed by every proof.
+Tensor with the identity on any reference and evaluate on
+$`|0^n\rangle|\omega\rangle`$, where $`|\omega\rangle`$ is an arbitrary
+joint state of the borrowed qubits and reference. The output is within
+$`1/64`$ in vector norm of $`J_1(|\psi\rangle|\omega\rangle)`$.
+This restriction adds no gates or wires. For certified amplitudes the
+[finite-precision reduction](manuscript/PUBLICATION_SCOPE.md#theorem-2)
+splits the error budget between choosing the angles and compiling the
+frame, avoiding an exact zero test.
 
-With $`R_y(\theta)=e^{-i\theta Y}`$, the compiler sees addressed layers
+**What the other columns can encode.** Set the root rotation and all
+left-subtree rotations to zero. Keep the left leaf phases zero. The
+right subtree can still prescribe
 
 ```math
-W=L_{n-1}\cdots L_0,\qquad
+W|0^n\rangle=|0^n\rangle,\qquad
+W|10^{n-1}\rangle=|1\rangle|\varphi\rangle
+```
+
+for any $`(n-1)`$-qubit state $`|\varphi\rangle`$. An easy first
+column thus coexists with a full state-preparation problem in another
+column. The [three-qubit test](tests/test_frames.py) uses right-subtree
+amplitudes proportional to $§(1,2i,-3,-4i)§$. The comparison of optimal
+counts is a worst-case statement.
+
+More generally, each [real frame](docs/HOPF_INTERFACE.md) maps marker
+$`|\lambda(j)\rangle`$ to $`|e_j\rangle`$ with
+$`\partial_{\theta_j}|\psi\rangle=a_j|e_j\rangle`$. The oriented incoming
+amplitude $`a_j`$ may vanish. The marker still has the chart-selected
+orthogonal continuation. Multiplication by $`D_\phi`$ dresses the magnitude
+columns with phases. Phase derivatives use a separate measurement record.
+
+## 4. Overview of the construction
+
+The real frame is a product $`W_{\mathbb R}=L_{n-1}\cdots L_0`$.
+Each layer rotates the next qubit by $`R_y(\theta)=e^{-i\theta Y}`$
+using a prefix-selected angle, only when the remaining suffix is zero.
+
+```math
 L_d=I+\sum_{p=0}^{2^d-1}|p\rangle\langle p|
 \otimes(R_y(\theta_{d,p})-I)
 \otimes|0^{n-d-1}\rangle\langle0^{n-d-1}|.
 ```
 
-These are identities on the full system space. In the inverse-frame gradient
-protocol, a different completion can preserve the state and change the
-answer: the [two-qubit counterexample](docs/COMPILER_BOUNDARIES.md#2-two-qubit-global-state-column-counterexample)
-changes the decoded gradient from $`(2,0,0)`$ to $`(0,\sqrt2,0)`$.
-The [necessity theorem](docs/FRAME_SAFE_COMPILATION.md#necessity-for-all-observable-dependent-gradient-means)
-assumes exact preparation of the same state. At regular points, preserving
-all observable-dependent means with the same compiler and its adjoint then
-forces the full frame up to common phase. This does not assert necessity
-for every gradient algorithm or for singular directions.
+Two parts of this product need special care to achieve sublogarithmic depth.
 
-The exact compiler therefore satisfies $`VJ_m=J_mW`$, where $`J_m`$
-appends clean zeros. Its actual inverse has the same clean-input guarantee.
-In the approximate model, with $`a`$ clean and $`b`$ dirty qubits,
+1. **Testing a long address.** An indicator toggles bit $`x`$ in an
+   arbitrary bank $`Y`$ by $`Y\mapsto Y\oplus e_x`$, where $`e_x`$
+   is a binary unit vector. The signed clocks below compare the address
+   with every row in parallel. A bilinear construction then needs indicators
+   on only about half the address bits for a single Boolean output.
+2. **Applying many selected rotations.** Compiling the layers consecutively
+   would lose the query's depth advantage. The compiler groups large
+   parts of the tree into a bounded number of stages and pays for the
+   permutations needed to address their tables coherently.
 
-```math
-\|VJ_a-J_a(W\otimes I_b)\|_{\rm op}\le\eta.
-```
+## 5. Exact coherent lookup with borrowed workspace
 
-The norm covers all logical inputs, arbitrary dirty states and external
-references, literal phases, and leakage outside the clean subspace.
-The [actual-adjoint and composition proofs](docs/QBP_APPROXIMATION.md#2-the-actual-adjoint-has-the-same-error)
-carry earlier leakage through later unitaries; they never assume that
-approximate work has become exactly clean between factors.
+For a $`p`$-bit address $`x`$ and a candidate row $`v`$, set
+$`m=|x\oplus v|`$, $`k=\lceil\log_2(p+1)\rceil`$ and $`Q=2^k`$.
+The test is $`m=0`$. A counter can start at any unknown value if its
+initial and final values can be compared in the same units.
 
-The phase-dressed complex magnitude target is $`D_{\rm ph}W`$, with
-separately supplied certified phases. Its phase derivatives use a separate
-record. The weaker checkpoint active-interface contract and its distinct
-mean-preservation guarantee are proved in [compiler boundaries](docs/COMPILER_BOUNDARIES.md).
+**Obtaining a common unit.** A signed cycle on $`Q/2`$ labels changes
+sign on wraparound. Its Fourier eigenvalues are indexed by odd residues
+$`\beta_i`$ modulo $`Q`$, all invertible. These eigenvectors form a
+basis for analyzing the borrowed registers. The circuit requires no
+prepared eigenvector.
 
-## 2. Result A: exact schedules cover every clean budget
+[Relative extraction](research/depth/RELATIVE_CLOCK_EXTRACTION.md)
+computes a ratio of labels coherently. It calibrates the probability
+of obtaining the correct ratio to exactly $`1/4`$, so one amplification
+step suffices. [Windowed readout](research/depth/RELATIVE_CLOCK_WINDOWS.md)
+extracts several digits at once and corrects the phase over the entire
+remaining numerator. The extracted digits occupy the retired wires.
+This permits reuse of a small clean register, whose initialization
+requirement [routing](research/depth/TERNARY_KEY_ROUTING.md) removes
+once around the complete operation and its reversal.
 
-The upper bounds hold for every parameter tuple. The lower bounds hold in the
-worst case over the Hopf-frame family, uniformly in the clean-workspace budget.
-
-The exact model has arbitrary one-qubit gates, CNOTs, and all-to-all
-connectivity. For every integer $`m\ge0`$, the target size and total depth are
-
-```math
-S=\Theta(N),\qquad D=\Theta\!\left(n+\frac{N}{n+m}\right).
-```
-
-The [exact theorem](docs/COMPILER_THEOREM.md) proves three schedules and
-splices them without a workspace gap. Their common task is to implement
-a prefix-selected rotation only when the complete lower suffix is zero.
-
-| Clean budget | Mechanism | Authoritative argument |
-|---|---|---|
-| $`m=0`$ | Borrow one original suffix data qubit; a toggle-and-rotation echo removes dependence on its unknown input and restores it | [Strict-zero echo](docs/COMPILER_THEOREM.md#4-strict-zero-workspace) |
-| $`1\le m\lt4n`$ | Compute the suffix predicate into one reusable clean flag, apply a uniformly controlled gate, then uncompute | [Direct flagged schedule](docs/COMPILER_THEOREM.md#5-small-positive-workspace) |
-| $`m\ge4n`$ | Cut the tree, compile its conditioned prefix, route the remaining data coherently, and run subframes in parallel | [Tree cut](docs/COMPILER_THEOREM.md#6-exact-tree-cut) and [routed tail](docs/COMPILER_THEOREM.md#8-routed-parallel-tail) |
-
-The zero-work proof checks all borrowed-bit and suffix-predicate sectors,
-not only the preparation input. For small positive work, a direct schedule
-has an additive $`n^2`$ depth term, which is absorbed in the claimed
-bound throughout that budget range.
-
-For larger work, the tree cut is a full-operator factorization into a
-suffix-conditioned prefix and a direct sum of tail frames. The prefix uses
-an explicit [binary–one-hot decoder](docs/COMPILER_THEOREM.md#7-conditioned-prefix-construction).
-The intervening Givens word preserves the entire one-hot code space, so
-its actual decoder inverse returns the work for arbitrary logical inputs.
-
-The router preserves the prefix while moving the suffix to its selected
-branch. It erases coherent control copies before reusing their wires as
-flags, then reconstructs them for the actual reverse routing. Inactive
-branches are identity. A cut with $`B=2^t`$ branches and suffix size
-$`s=n-t`$ fits the conservative work envelope $`2B(s+1)`$.
-The maximal feasible cut, including the saturated $`s=1`$ case, yields
-the depth bound even when much supplied workspace is unused.
-
-The [lower bounds](docs/COMPILER_THEOREM.md#9-matching-lower-bounds)
-use family dimension for size and width-dependent depth, and backward
-light cones for the additive $`\Omega(n)`$. CNOT count needs a separate
-argument when arbitrary one-qubit gates are free. With $`K`$ CNOTs,
-at most $`2K`$ ancillary wires participate; inactive clean wires supply
-only a removable common phase. Fusing local gates leaves at most
-$`n+4K`$ relevant one-qubit slots. This gives worst-case CNOT count
-$`\Theta(N)`$ for $`n\ge2`$; the one-qubit case has no CNOTs.
-
-A [literal phase diagonal](docs/COMPILER_THEOREM.md#10-phase-dressed-complex-magnitude-frame)
-extends the result to the complex magnitude frame using the same pool
-sequentially. Yuan–Zhang's UCG, multi-controlled-X, and coherent copy tools
-are imported; the operator factorization and workspace schedules adapt them
-to the prescribed completion. The [source map](docs/SOURCE_MAP.md) separates
-these dependencies from local contributions.
-
-## 3. Result B: pay fine precision once with sufficient clean work
-
-For $`0\lt\eta\le1/64`$, define
-$`L=\max\{6,\lceil\log_2(1/\eta)\rceil\}`$,
-$`h=1+\lceil\log_2(L+n+2)\rceil`$, and $`q=n+a+b`$.
-The [fault-tolerant theorem](docs/FAULT_TOLERANT_COMPILER.md#1-target-resources-and-theorem)
-proves, for sufficiently large absolute $`C`$ and $`a\ge C(n+h)`$,
+**Eliminating the unknown origin.** Place the clocks on a binary
+tree and read parent-to-child ratios in three disjoint edge matchings.
+The product along the path to clock $`i`$ is
+$`\beta_1\beta_i^{-1}\bmod Q`$. The
+[alignment circuit](research/depth/SIGNED_CLOCK_ALIGNMENT.md) evaluates
+these products from changes to arbitrary registers. It uses four visits
+to the joint shift and its inverse for all products together. The
+resulting powers make each mismatch contribute the same root label.
+In units of that label the old and new counter readings differ by $`m`$.
+For the unknown initial reading $`u`$ the comparison is
 
 ```math
-T^\star=\Theta(\sqrt{NL}+L+NL/q),\qquad G=O(NL).
+u\oplus ((u-m)\bmod Q)=0
+\quad\Longleftrightarrow\quad x=v,
 ```
 
-The clean reservation holds the source, labels, arithmetic, and failure
-record while leaving a constant fraction of available width for lookup.
-An exact dirty-bank query cancels the borrowed input on every basis sector;
-linearity gives joint return with arbitrary references. Dirty wires are
-never treated as initialized program storage.
+since $`0\le m\le p\lt Q`$. The displaced word can depend on the
+clock labels. Its zero test is independent of every label. Reversing
+the comparison restores the clocks and all other work, including
+on superpositions. The rows have disjoint private registers and share
+only address bits used as CNOT controls. Aligning their T layers gives
+depth $`O(\sqrt{k}\log^4(k+2))=o(\log p)`$ even before recursion.
 
-At low precision a direct addressed construction fits this bound. At high
-precision, [grouped residual dictionaries](docs/FAULT_TOLERANT_COMPILER.md#6-grouped-dictionaries-and-an-exactly-clean-coarse-frame)
-separate short coarse circuits from fine corrections. Their sizes $`Q_i`$
-satisfy $`\sum_iQ_i=O(N)`$ and $`\sum_i\sqrt{Q_i}=O(\sqrt N)`$.
-Coarse programs have length $`O(n+h)`$; fine coefficients are queried
-one bit at a time using a separate digit address.
+## 6. Recursive depth reduction
 
-One [geometric source and local kernel](docs/FAULT_TOLERANT_COMPILER.md#7-a-reusable-source-and-the-local-correction-kernel)
-supply the weighted digits throughout the correction stream. A retained
-failure counter prevents rejected branches from re-entering the final
-accepted block. This uses the inherited block-product compression gadget,
-with every history wire and update charged. Accepted blocks are a proof
-device: the physical circuit performs no measurement or postselection.
+[Reversible shifts](research/depth/SHIFTED_KEY_ROUTING.md) replace
+the routing step for a shorter depth bound. For $`K`$ clean inputs
+the construction uses slots of $`K`$-bit keys and data. In one sector
+of a borrowed control bit a reversible permutation guarantees a slot
+with an all-zero key. For each fixed choice of the remaining
+key coordinates, a shift pairs every bad label with a good one.
+Routing to a zero key, copying the result selectively and reversing the
+routing implements the required XOR on that sector. Conjugating by X
+handles the other sector.
 
-The [full-output argument](docs/FAULT_TOLERANT_COMPILER.md#8-shared-private-work-history-and-the-final-normalization)
-controls accumulated source error, reverses the actual preparation once,
-and performs final normalization-two amplification. Its reflection includes
-all potentially disturbed initialized work. The source costs $`O(L)`$
-once; summed lookup costs supply the other T terms. The construction returns
-dirty banks exactly, while clean approximation work obeys the global norm.
+Only the routing tables call smaller indicators recursively. Set
+$`u(k)=\sqrt{\log_2(k+2)}`$ and choose a readout window of order
+$`k2^{-u(k)}`$. The largest child address length is $`p^{o(1)}`$.
+The construction counts every physical slot before recursing and uses
+an earlier exact circuit whenever a child would exceed $`p/4`$. Along
+each sufficiently large step, $`u`$ decreases by at least $`1/4`$.
+Each step makes a constant number of sequential child calls and
+adds local depth at most $`2^{O(u(k))}`$. This gives
+$`D_T=2^{O(u(k))}=O(d(p))`$.
 
-The [matching lower bounds](docs/FAULT_TOLERANT_COMPILER.md#10-matching-lower-bounds-and-their-lineage)
-reduce a real-frame subfamily to diagonal synthesis and use fixed-width
-coherent counting, retaining the published synthesis/counting premises.
-The [complex extension](docs/FAULT_TOLERANT_COMPILER.md#92-literal-diagonals-and-the-complex-magnitude-frame)
-has its own literal-diagonal proof. Neither this clean reservation nor
-optimal T-depth follows as a necessity from Result B.
+The raw indicator uses at most $`O(2^{2p})`$ gates and wires.
+[Three-block fusion](research/depth/POLYNOMIAL_OVERHEAD_INDICATOR_FUSION.md#fixed-singly-exponential-source-costs-suffice)
+splits the address into three balanced parts and shares each part's
+indicator across an entire layer. The three smaller indicators cost
+$`O(2^{2\lceil p/3\rceil})`$ in total. Including the combining
+operations gives $`O(2^p)`$ gates and borrowed wires with the same
+depth order.
+
+**From indicators to Theorem 3.** For a single output, divide the
+address into two almost equal fields $`i,j`$ and view the table as a
+binary matrix $`M`$. On two arbitrary banks evaluate the bilinear
+form $`F(Y,X)=Y^{\mathsf T}MX`$ at four points. Over the binary field,
+
+```math
+\begin{aligned}
+&F(Y,X)+F(Y+e_i,X)\\
+&\quad +F(Y+e_i,X+e_j)+F(Y,X+e_j)=M_{ij}.
+\end{aligned}
+```
+
+The unknown bank contents cancel. The
+[bilinear circuit](research/depth/PARALLEL_BILINEAR_WORD_QUERY.md#2-parallel-bilinear-outputs-and-their-controlled-version)
+uses one private dirty T target per matrix row for this single output.
+Each evaluation costs constant T-depth and has $`O(\sqrt N)`$ T gates.
+Each bank has length $`O(\sqrt N)`$ and its indicator is visited twice.
+This proves the exact Boolean claim.
+
+**The stronger query used by Theorem 2.** The frame compiler needs a
+whole word and a choice of widths. For $`M_0=2^a`$ rows of $`s\ge1`$
+bits and a budget of $`B\ge C_Q(a+2)`$ additional borrowed qubits,
+the [word allocation](research/depth/PARALLEL_BILINEAR_WORD_QUERY.md#4-an-allocation-at-every-sufficient-dirty-width)
+and [recursive indicators](research/depth/SHIFTED_KEY_ROUTING.md#5-final-normalization)
+give the exact operation $`|x,Z,w\rangle\mapsto|x,Z\oplus f(x),w\rangle`$
+with
+
+```math
+\begin{aligned}
+T&=O(\sqrt{M_0s}+M_0s/B),\qquad G=O(M_0s),\\
+D_T&=O(d(a)+M_0s/B^2).
+\end{aligned}
+```
+
+Here $`G`$ counts elementary Cliffords. The indicator visits surround
+all output batches, so their depth is paid a constant number of times.
+Theorem 3 is the case $`a=n`$, $`s=1`$, $`B=\Theta(\sqrt N)`$.
+Section 7 uses the full word bound.
+
+## 7. From coherent lookup to complete frames
+
+[The transfer theorem](research/depth/QUERY_DEPTH_FRAME_TRANSFER.md)
+turns the word bound into a complete operator. Three details matter
+for the simultaneous estimates.
+
+**Group the upper tree.** Within each preserved prefix an
+[early stage](research/depth/GLOBAL_BORROWED_PRECISION_STAGE.md)
+applies a shorter frame conditioned on a zero suffix. Its action on
+the other suffix sectors must be identity to the stated accuracy.
+Only the active sector supplies the suffix zeros used internally.
+At fixed precision the remaining height after a running stage falls
+from $`m`$ to $`O(\log^3(m+2))`$. At most four stages reduce the
+final subtree enough to use a [finite catalogue](research/depth/QUERY_DEPTH_FRAME_TRANSFER.md#4-the-paid-whole-terminal)
+whose table contains $`O(N)`$ bits. The proof charges the catalogue
+queries, native words, arrays and their actual inverses.
+
+**Pay for the address layout.** Even a circuit that returns an address
+exactly can move it temporarily. Interleaving such queries on a shared
+address can give the wrong word. The compiler combines outputs into
+one query or [packs the selected address](research/depth/PAIRED_PERMUTATION_ROUTING.md#5-selected-address-packing-for-completed-xor-queries)
+before the call. The paired arrays reproduce the full permutation
+on every selector value, including malformed metadata. This avoids
+another logarithmic routing cost.
+
+**Compose with the same clean flag.** For real frames the wide,
+large-dimension construction spends at most $`\eta/512`$ on the
+sign reduction, $`\eta/256`$ on the early stages and $`9\eta/256`$
+on the terminal at target error $`\eta`$. The
+[complex extension and small cases](research/depth/QUERY_DEPTH_FRAME_TRANSFER.md#5-complete-contract-all-widths-and-complex-phases)
+include the literal phase diagonal. In the wide complex construction
+the real frame and diagonal each receive half the error budget.
+An [isometry comparison](docs/QBP_APPROXIMATION.md#2-the-actual-adjoint-has-the-same-error)
+propagates earlier leakage through the later unitary. No reset is used.
+
+With $`\eta=1/64`$ and sufficiently large $`b=\Theta(\sqrt N)`$
+the resulting circuit has $`T=O(\sqrt N)`$, $`G=O(N)`$ and
+
+```math
+D_T=O(N/b^2+d(2n+10)+\log\log(n+4))=O(d(n)).
+```
+
+## 8. Simultaneously optimal gate counts
+
+[Clifford resynthesis](research/depth/CLIFFORD_COUNT_AT_SQUARE_ROOT_WIDTH.md)
+preserves the literal unitary, physical wires and T-count, with no
+increase in T-depth. It gathers consecutive small T layers into a
+common change of Pauli coordinates and handles large layers separately.
+For $`q`$ physical wires and $`t`$ T gates the new Clifford count is
+
+```math
+G=O\!\left(\frac{q^2+qt}{\log_2(q+2)}\right).
+```
+
+Here $`q=\Theta(\sqrt N)`$ and $`t=O(\sqrt N)`$, so $`G+t=O(N/n)`$.
+This finishes Theorem 2 and hence Theorem 1.
+
+**Why both counts are sharp.** Fix borrowed inputs to zero. The
+[Gosset–Kothari–Wu state lower bound](https://arxiv.org/abs/2411.04790)
+applies after tracing out work, giving $`\Omega(\sqrt N)`$ T gates.
+For total gates, project the joint circuit output onto zero work.
+If the joint vector error is at most $`\eta`$, the squared overlap
+of the normalized projection with the target is at least $`1-\eta^2`$.
+Thus the [Haar covering argument](research/depth/CLIFFORD_COUNT_AT_SQUARE_ROOT_WIDTH.md#arbitrary-pure-state-preparation-at-fixed-accuracy)
+still gives $`\Omega(N/n)`$ elementary gates with approximate return.
+For real frames the [diagonal reduction](docs/FAULT_TOLERANT_COMPILER.md#101-the-real-frame-contains-arbitrary-diagonals)
+and [independent signs](research/depth/CLIFFORD_COUNT_AT_SQUARE_ROOT_WIDTH.md#matching-lower-bound-and-implications)
+give the respective bounds directly.
+
+There is also a separate state-preparation circuit obtained by
+resynthesizing the Gosset–Kothari–Wu circuit. It achieves both counts
+and returns $`O(\sqrt N)`$ initialized ancillas exactly to zero. Its
+proof gives no sublogarithmic T-depth guarantee.
+
+## 9. Discussion
+
+Can the T-depth be bounded by a constant with these simultaneous
+resources? The question remains open for state preparation and for
+complete frames. The [seven-layer lower bound](research/depth/REAL_PAIRED_LIFT_REJECTION.md)
+concerns worst-case complete frames at error $`1/64`$, one initialized
+ancilla, sufficiently large $`n`$ and arbitrary finite borrowed width.
+It gives neither a growing bound nor a state-preparation lower bound.
+The [resource frontier](docs/OPEN_PROBLEM.md) covers growing precision
+and other workspace allocations.
+
+## Supporting results and evidence
+
+The [research catalogue](research/README.md) keeps the full technical
+arguments for the additional resource regimes.
+
+<a id="2-result-a-exact-schedules-cover-every-clean-budget"></a>
+
+**A. Exact synthesis.** For every clean budget $`m\ge0`$,
+the [exact compiler](docs/COMPILER_THEOREM.md) adapts Yuan–Zhang's
+tools using a borrowed suffix bit, a clean flag or a routed tree cut.
+With arbitrary single-qubit gates and CNOTs the size is $`\Theta(N)`$
+and total depth is $`\Theta(n+N/(n+m))`$. The upper bounds hold for
+every parameter tuple. The lower bounds hold in the worst case over
+the Hopf-frame family, uniformly in the clean-workspace budget.
+
+<a id="3-result-b-pay-fine-precision-once-with-sufficient-clean-work"></a>
+
+**B. Sufficient clean work.** The [shared precision source](docs/FAULT_TOLERANT_COMPILER.md)
+pays for fine precision once across all residual corrections. Its
+construction returns dirty banks exactly.
 
 <a id="4-result-c-operator-precision-and-conditional-suffix-work"></a>
+<a id="4-result-c-the-optimal-one-clean-count-frontier"></a>
 
-## 4. Result C: the optimal one-clean count frontier
+**C. One clean qubit.** The [growing sources](research/endpoint/GROWING_SOURCE_COMPILER.md#11-precision-uniform-one-clean-count)
+and [conjugate-signal recovery](research/endpoint/CONJUGATE_SIGNAL_RECOVERY.md)
+attain the optimal T-count at the specified banked widths. The
+[conditional-suffix construction](docs/CONDITIONAL_SUFFIX_COMPILER.md)
+and [multiplexor synthesis](docs/ONE_CLEAN_COMPILER.md#7-literal-diagonals-and-complete-one-target-multiplexors)
+have separate workspace guarantees.
 
-The [one-clean theorem](research/endpoint/GROWING_SOURCE_COMPILER.md#11-precision-uniform-one-clean-count)
-uses $`a=1`$, for all $`n\ge1`$ and integer $`L\ge6`$.
-Set $`B=L+n+7`$ for real frames and $`B=L+n+8`$ for complex
-magnitude frames. At $`b\ge B`$ it gives $`T=O(N+L)`$; at
-$`b\ge2B`$ it gives
+<a id="5-result-d-count-and-depth-on-the-same-circuit"></a>
 
-```math
-T^\star=\Theta\!\left(\sqrt{NL}+L+\frac{NL}{b}\right),
-\qquad G=O(NL).
-```
-
-At exactly $`b=B`$ and $`L\ge\max\{6,n\}`$, the base-width
-bound is also matching: $`T^\star=\Theta(N+L)`$. All constants are
-independent of n and L. The proof has three parts.
-
-**The source and recovery.** The [native one-clean primitive](docs/ONE_CLEAN_COMPILER.md)
-encodes binary weights in a Pauli operator on arbitrary dirty work. Paired
-Majorana sources and exact sign queries produce scalar overlaps, and a
-literal five-call word amplifies their fixed normalization. Growing sources
-then separate the precision scale from logical mode allocation. Private
-failure fields remain logical coordinates; sealed rejection modes, frozen
-source tags, and replay of the actual row word give the required overlap.
-
-The [conjugate-signal lift](research/endpoint/CONJUGATE_SIGNAL_RECOVERY.md#2-lift-the-whole-high-level-word)
-borrows the phase signal outside every dirty core. It lifts all native
-interlayers and fine slots consistently. The two sectors recover the same
-real frame, so the signal need not be initialized. The genuine initialized
-anchor and logical recovery coordinates remain. Full-operator slot errors
-control leakage and arbitrary dirty/reference inputs, and actual inverses
-carry that error through recovery. One external clean predicate remains.
-
-**The resource sums and splice.** The [banked proof](research/endpoint/GROWING_SOURCE_COMPILER.md#12-optimal-banked-count-frontier)
-uses exact dirty word-bank queries, preserving the complete source masks
-and their rejection operators. Weighted square-root query charges sum to
-$`O(\sqrt{NL})`$, table volumes to $`O(NL)`$, and source precision
-to $`O(L)`$. Coarse interlayers and all Clifford gates are charged.
-For sufficiently large n and $`L>N/n^2`$, these estimates fit the
-literal reservation. For $`L\le N/n^2`$, the layerwise banked
-baseline's $`nL`$ term satisfies $`nL\le\sqrt{NL}`$; its unbanked
-baseline gives $`O(N+L)`$. Bounded n, including one and two qubits,
-uses the same baseline with $`nL=O(L)`$. This closes the theorem with
-universal constants without an iterated grouping premise.
-
-**Literal phases and lower bounds.** A one-clean literal diagonal composes
-after the real frame, using error $`2^{-L-1}`$ per factor and the same
-flag and dirty pool. The full-isometry hybrid includes the first factor's
-leakage. This accounts for the complex reservation's additional dirty qubit.
-At banked widths $`q=n+1+b=\Theta(b)`$, the retained family lower
-bound matches. At the exact base width and $`L\ge n`$, it instead
-has $`q=\Theta(L)`$, giving the stated $`\Theta(N+L)`$ corollary.
-
-The [conditional-suffix compiler](docs/CONDITIONAL_SUFFIX_COMPILER.md)
-retains its standalone grouped construction and the conditional-work
-interfaces used by other schedules. The
-[diagonal and U(2) multiplexor corollaries](docs/ONE_CLEAN_COMPILER.md#7-literal-diagonals-and-complete-one-target-multiplexors),
-[packed two-clean diagonal](docs/OPERATOR_SOURCE_COMPILER.md#8-literal-diagonal-unitaries-and-phase-dressed-frames),
-and [zero-clean real baseline](docs/ONE_CLEAN_COMPILER.md#9-a-borrowed-signal-suffices-for-real-rotations)
-have distinct literal reservations. Result C preserves those separate
-operator guarantees and establishes no new depth bound.
-
-## 5. Result D: count and depth on the same circuit
-
-The [uniform subtree-depth theorem](research/depth/UNIFORM_SUBTREE_DEPTH.md), R79,
-uses one external clean flag and $`b\ge17(L+n+7)`$ dirty qubits for
-real frames, for every $`n\ge1`$ and integer $`L\ge6`$.
-
-With $`\ell=\log_2(n+2)`$ and $`\lambda=\log_2(n+L+2)`$, put
-
-```math
-F(n,L)=\min\{nL,(L+\ell)\lambda\}.
-```
-
-One complete real-frame circuit has full initialized-isometry error at
-most $`2^{-L}`$ and simultaneous bounds with absolute constants:
-
-```math
-T=O(\sqrt{NL}+L+NL/b),\qquad G=O(NL),\qquad
-D_T=O(NL/b^2+F(n,L)).
-```
-
-Count is worst-case optimal at every eligible width. Dividing the inherited
-count lower bound by physical width also matches depth throughout every
-nonempty interval ending at $`b=\sqrt{NL/F(n,L)}`$.
-
-The [subtree-projector decoder](research/depth/SUBTREE_PROJECTOR_DECODER.md), R78,
-provides the early full-operator construction. Native reflections about
-nested subtree spaces compute and erase the source's spectral label,
-replacing amplitude amplification. R79 tracks the precision of every source
-call and sizes the protected logical suffix to absorb the resulting table
-volumes, with absolute constants. The source's actual inverse, the all-work
-anchor predicate, and inactive sectors remain part of the same circuit.
-
-The [one-clean baseline](research/depth/ONE_CLEAN_DEPTH.md), R72, supplies
-the terminal stream, width and precision fallbacks, and literal phase
-composition. Its terminal rejection bit lies inside the protected logical
-bank, where the full recovery reflection includes it. The high-precision
-branch retains $`D_T=O(NL/b^2+L)`$ whenever $`L>N/n^2`$,
-with the same count and Clifford budgets. The earlier
-[real](research/depth/ALL_PRECISION_DEPTH.md),
-[complex](research/depth/COMPLEX_FRAME_DEPTH.md), and
-[uniform](docs/UNIFORM_PRECISION_DEPTH.md) two-clean proofs retain their
-original statements and supporting roles.
-
-R79 also covers the prescribed phase-dressed magnitude frame
-$`D_\phi W_{\mathbb R}`$, with one clean flag and
-$`b\ge17(L+n+8)`$. The retained one-clean literal-diagonal schedule
-charges complete mask queries and native sources before composing
-half-error factors on the same flag and dirty pool. The full-isometry
-hybrid carries earlier leakage through the second actual circuit. Common
-phase and actual inverses are retained, including the stronger
-high-precision additive L bound.
-
-At fixed accuracy, R79 recovers R78's
-$`D_T=O_\eta(N/b^2+\log^2(n+2))`$, optimal
-$`T=O_\eta(\sqrt N+N/b)`$, and $`G=O_\eta(N)`$ at the same
-literal thresholds. Count and depth match through
-$`b\le\sqrt N/\log_2(n+2)`$ whenever the eligible interval is nonempty.
-At $`L=\Theta(\log n)`$ and sufficient $`b=\Theta(\sqrt{NL})`$,
-R79 still gives $`O(\log^2 n)`$ depth while the error decreases as an
-inverse polynomial in n. It supersedes the resource bound of the earlier
-[compressed-column special case](research/depth/SUBLINEAR_T_DEPTH.md#10-a-precision-uniform-extension-through-linear-precision),
-whose separately charged early and terminal source proofs remain available.
-
-The strongest research upper bound is now
-[R96](research/depth/ALL_PRECISION_LINEAR_DEPTH.md): all-precision depth
-$`O(NL/b^2+L+\log_2(n+2))`$ at the same one-clean real/complex
-reservations and optimal count budgets. Its full-operator proof prices
-borrowed precision, fast references and direct-prefix programming.
-R79 remains selected Result D; the [current frontier](docs/OPEN_PROBLEM.md)
-separates this stronger bound from open optimality.
-
-The complex theorem concerns the prescribed magnitude frame, with supplied
-leaf phases; it is not arbitrary complex-unitary synthesis. T-depth permits
-arbitrary Clifford interlayers; their gate count remains
-charged, but this is not total circuit depth. Optimal depth beyond the
-stated matching intervals remains open.
+**D. Variable precision.** The [uniform subtree bound](research/depth/UNIFORM_SUBTREE_DEPTH.md)
+and [linear precision bound](research/depth/ALL_PRECISION_LINEAR_DEPTH.md)
+track count and depth together with one clean flag. The
+[two-clean baseline](docs/UNIFORM_PRECISION_DEPTH.md) retains its own
+width thresholds.
 
 <a id="6-operational-consequence-open-gaps-and-evidence"></a>
+<a id="6-operational-consequence-endpoint-status-and-evidence"></a>
 
-## 6. Operational consequence, endpoint status, and evidence
+**Application.** In the [two-qubit example](docs/COMPILER_BOUNDARIES.md#2-two-qubit-global-state-column-counterexample)
+two completions of the same state give different decoded gradients.
+[Frame necessity](docs/FRAME_SAFE_COMPILATION.md) concerns the fixed
+inverse-frame decoder at regular points. The
+[gradient cost analysis](docs/QBP_CONSEQUENCE.md) and the
+[changed-decoder supplement](supplements/state_based_qbp/README.md)
+address distinct operational questions.
 
-[Exact substitution](docs/QBP_CONSEQUENCE.md#4-frame-safe-substitution)
-preserves the global inverse-frame measurement record. For simultaneous
-absolute accuracy of raw Hopf-coordinate gradients, the magnitude stream
-uses $`O(\log n)`$ executions at fixed accuracy and confidence. The
-comparison assumes phase-calibrated controlled access to the same specified
-Hermitian-unitary observable in scalar and gradient programs.
-
-The [approximation bridge](docs/QBP_APPROXIMATION.md) bounds fixed-parameter
-bias using the actual compiled circuit and its actual adjoint. It also
-covers the separate phase stream, reflection sums, rounded classical
-weights, and correlated dirty-bank reuse with fresh declared clean inputs.
-Quantum executions, per-execution resources, and classical output remain
-separate costs. No derivative of discontinuously synthesized words or
-optimality among all gradient algorithms is inferred.
-
-The completed [state-based QBP supplement](supplements/state_based_qbp/README.md)
-changes the decoder and avoids the fine complete frame. It is a distinct
-task-level result. Two additional resource points remain separate from C:
-
-| Resource point | Current guarantee |
-|---|---|
-| $`\eta=2^{-N},a=2,b=N+n+7,n\ge3`$ | $`2N-1\le T^\star\le O(N)`$ for complete real and phase-dressed complex magnitude frames |
-| Fixed accuracy, one clean | [Seven-layer floor for both families](research/depth/REAL_PAIRED_LIFT_REJECTION.md) at error $`1/64`$, arbitrary finite width and gate counts. |
-
-The [two-clean endpoint](research/endpoint/GROWING_SOURCE_COMPILER.md#9-complex-magnitude-endpoint)
-saves one dirty qubit for the complex frame at $`L=N`$. The
-[literal-phase root witness](docs/FAULT_TOLERANT_COMPILER.md#103-an-explicit-width-independent-precision-witness)
-gives its lower bound, also present in the complex magnitude family when
-all leaf phases are zero. The [resource statement](docs/OPEN_PROBLEM.md)
-and [research index](research/README.md) distinguish the resolved sublinear-depth
-existence question from open optimality, and retain the hypotheses of
-earlier source and factorization restrictions.
-
-Use the [verification map](docs/VERIFICATION.md) for proof-to-code coverage,
-exact receipts, and reproduction commands. Finite checks test indexing,
-phases, inverses, work return, and ledgers; they do not prove asymptotic
-claims. Native finite components are distinguished from analytic
-constructions, and a general elementary shared-source emitter remains
-absent. The [source map](docs/SOURCE_MAP.md) records inherited primitives
-and reductions. These boundaries are part of the claims, not additional
-research requirements before final writing.
+**Verification.** The [evidence map](docs/VERIFICATION.md) distinguishes
+bounded circuit checks from the analytic arguments. The
+[finite clock and routing replays](scripts/certificates/indicator_transfer/README.md)
+test sensitive identities at small sizes. They do not prove universal
+bounds or supply a scalable end-to-end circuit generator.

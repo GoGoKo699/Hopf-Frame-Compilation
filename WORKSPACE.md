@@ -3,16 +3,24 @@
 <a id="mandate"></a>
 
 Work only in **GoGoKo699/Hopf-Frame-Compilation**. Modification and merge
-are authorized. The sole task was to decide whether every complete real
-and phase-dressed complex magnitude frame admits $`o(\log n)`$ native
-T-depth with the simultaneous resources below. The
-[signed-clock construction](research/depth/SIGNED_CLOCK_ALIGNMENT.md)
-gives an affirmative answer. Manuscript drafting and the changed-decoder
-supplement are separate tasks.
+are authorized. The paper is **Sublogarithmic T-Depth for Quantum State Preparation and Hopf Frames**.
+Start from the [nine-section plan](manuscript/README.md), the
+[proof walkthrough](REVIEW.md) and the [three theorem statements](manuscript/PUBLICATION_SCOPE.md).
+The signed-clock proof settles the sublogarithmic question. The remaining
+constant-depth questions for states and frames are distinct. The
+changed-decoder supplement remains separate.
 
 <a id="current-checkpoint-native-source-scope-and-complete-readout"></a>
 
 ## Current checkpoint
+
+The paper leads with arbitrary pure states (Theorem 1), then complete
+frames (Theorem 2) and exact coherent lookup (Theorem 3). To check the
+proof, start with the full word queries underlying Theorem 3. The
+[transfer](research/depth/QUERY_DEPTH_FRAME_TRANSFER.md) needs several
+output lengths and widths. After Clifford resynthesis, restrict the
+complete operator to its state column. Only the query promises exact
+workspace return among the three theorems.
 
 The construction compares **ratios** of unknown Fourier labels. Within
 each row, a tree of pairwise ratios lets all distributed clocks contribute
@@ -47,8 +55,10 @@ $`O(\sqrt{\log(n+2)}\,(\log\log(n+4))^4)`$. The stronger bound uses
 
 The [resource frontier](docs/OPEN_PROBLEM.md#current-status) distinguishes
 this result from [R96](research/depth/ALL_PRECISION_LINEAR_DEPTH.md) at
-growing precision. R79 remains selected Result D. The exact worst-case
-depth order and the possibility of a constant bound remain undecided.
+growing precision. R79 is supporting Result D. In older records,
+“selected Result D” and “Results A–D” refer to the
+[supporting results](manuscript/PUBLICATION_SCOPE.md#supporting-results).
+The seven-layer lower bound is specific to the complete-frame problem.
 
 <a id="main-unfinished-route-and-exact-missing-operation"></a>
 <a id="research-plan-prove-a-complete-decision-mechanism-before-extending-a-word"></a>
@@ -63,6 +73,7 @@ depth order and the possibility of a constant bound remain undecided.
 4. [Alignment](research/depth/SIGNED_CLOCK_ALIGNMENT.md) uses three edge matchings, four visits to the joint ratio shift and exact displaced indicators. Check the arithmetic sign, all actual adjoints and disjoint T targets across rows.
 5. [Normalization and frame transfer](research/depth/SIGNED_CLOCK_ALIGNMENT.md#5-normalization-and-fixed-accuracy-frames) use three balanced blocks, the R91 allocation, R98 and exact Clifford resynthesis. The source is exact, so the frame approximation budget is unchanged.
 6. [Recursive improvement](research/depth/SHIFTED_KEY_ROUTING.md) replaces the ternary step with reversible binary shifts. Check the collision count, the strictly smaller input arities, the constant number of recursive table layers and the final volume induction.
+7. [State preparation and counts](manuscript/PUBLICATION_SCOPE.md#proof-of-the-main-results) follow from the phase-dressed frame and the separate state lower bounds. Distinguish the joint vector error from the independent exact-reset construction using initialized ancillas.
 
 ### Internal audit of [3e1dde48](https://github.com/GoGoKo699/Hopf-Frame-Compilation/commit/3e1dde48c768f49893c5a673bf825fba2048fee3)
 
@@ -124,7 +135,7 @@ analytic proof or external technical review.
 | Construction or proof | Existing proof home; [research catalogue](research/README.md) locates it. Change the index only for a new home or changed role. |
 | Mechanism assessment or reopening condition | [Route decisions](research/ROUTE_DECISIONS.md), linked to the proof. |
 | Bottleneck or next action | Replace this checkpoint; keep detailed outcomes in existing proof/route homes. |
-| General theorem or global gap | [Resource frontier](docs/OPEN_PROBLEM.md). Selected A–D statements belong in [publication scope](manuscript/PUBLICATION_SCOPE.md); [proof map](docs/README.md) owns dependencies. |
+| General theorem or global gap | [Resource frontier](docs/OPEN_PROBLEM.md). Theorems 1–3 and supporting A–D statements belong in [publication scope](manuscript/PUBLICATION_SCOPE.md); [proof map](docs/README.md) owns dependencies. |
 | Evidence or attribution | Relevant tests and [verification catalogue](docs/reference/VERIFICATION_CATALOGUE.md); [source catalogue](docs/reference/SOURCE_CATALOGUE.md) owns attribution and stable IDs. |
 | Validation procedure or upstream baseline | [Research validation](scripts/README.md#research-validation) or [SYNC](SYNC.md), respectively. |
 

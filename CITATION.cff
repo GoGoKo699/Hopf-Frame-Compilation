@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "Cite this repository when using its prescribed-frame or Hopf-independent compiler results or validation code."
-title: "Exact and Fault-Tolerant Compilation of Hopf Differential Frames"
+title: "Sublogarithmic T-Depth for Quantum State Preparation and Hopf Frames"
 type: software
 version: 1.0.2
 date-released: 2026-09-22
@@ -11,11 +11,13 @@ authors:
 repository-code: "https://github.com/GoGoKo699/Hopf-Frame-Compilation"
 license: MIT
 keywords:
-  - quantum backpropagation
+  - sublogarithmic T-depth
+  - quantum state preparation
+  - coherent lookup
   - Hopf coordinates
   - differential frames
   - prescribed unitary completion
-  - quantum state preparation
+  - quantum backpropagation
   - quantum multiplexors
   - diagonal unitary synthesis
   - Clifford interlayer resynthesis
