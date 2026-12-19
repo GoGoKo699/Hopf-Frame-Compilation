@@ -2,7 +2,7 @@
 
 [Landing page](../README.md) · [Read the argument](../REVIEW.md) · [Publication scope](../manuscript/PUBLICATION_SCOPE.md)
 
-The [paper](../manuscript/README.md) opens with state preparation.
+The [paper](../manuscript/README.md) centers on prescribed Hopf frames.
 For the proof, start with the general word query behind Theorem 3,
 apply it to the complete frame in Theorem 2 and then take its first
 column for Theorem 1. The [resource frontier](OPEN_PROBLEM.md) separates
@@ -14,7 +14,7 @@ indexes individual constructions and their limits.
 
 | Paper section | Where to check the argument |
 | --- | --- |
-| 1. Introduction | [State preparation and native T-depth](../README.md) |
+| 1. Introduction | [Complete frames and native T-depth](../README.md) |
 | 2. Model and results | Compare the input and work guarantees for [states](../manuscript/PUBLICATION_SCOPE.md#theorem-1), [frames](../manuscript/PUBLICATION_SCOPE.md#theorem-2) and [lookup](../manuscript/PUBLICATION_SCOPE.md#theorem-3). |
 | 3. From states to frames | For Theorem 1, choose [magnitudes and leaf phases](HOPF_INTERFACE.md#6-phase-dressed-complex-magnitude-frame) and restrict Theorem 2 to the [state column](HOPF_INTERFACE.md#state-column). The same error covers borrowed work and any reference. |
 | 4. Construction overview | [Proof roadmap](../REVIEW.md) and the [query requirement](../research/depth/QUERY_DEPTH_FRAME_TRANSFER.md#1-a-precise-query-hypothesis-and-conditional-theorem) |
@@ -26,7 +26,7 @@ indexes individual constructions and their limits.
 
 ### Shared target and error contract
 
-In Theorem 1, work return is part of the joint error. The separate
+The [zero-clean frame corollary](ZERO_CLEAN_FRAMES.md) gives optimal counts and exact borrowed return at every budget at fixed error, with a different depth bound. In Theorem 1 work return is part of the joint error. The separate
 [state preparation result with exact work return](../research/depth/CLIFFORD_COUNT_AT_SQUARE_ROOT_WIDTH.md#arbitrary-pure-state-preparation-at-fixed-accuracy)
 uses initialized ancillas and gives no new depth bound.
 

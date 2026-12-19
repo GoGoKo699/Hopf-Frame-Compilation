@@ -1,4 +1,6 @@
-# Sublogarithmic T-Depth for Quantum State Preparation and Hopf Frames
+# Sublogarithmic T-Depth for Complete Hopf Frames
+
+<a id="sublogarithmic-t-depth-for-quantum-state-preparation-and-hopf-frames"></a>
 
 <a id="publication-scope"></a>
 
@@ -6,12 +8,14 @@
 
 ## The central claim
 
-At fixed accuracy, one can prepare any pure state in sublogarithmic T-depth
-while achieving optimal worst-case T-count and total elementary gate count.
-The same circuit implements a full prescribed Hopf frame. It uses one
-initialized ancilla and borrows the remaining workspace.
+Theorem 2 gives sublogarithmic native T-depth for every prescribed
+real or phase-dressed complex magnitude frame, with both gate counts
+optimal in the worst case. Its proof uses the word lookup behind
+Theorem 3. Theorem 1 follows by restricting the input to one column.
+The numbering is stable across editions.
 
-This page specifies the three main theorems and their proof dependencies.
+The [separate zero-clean corollary](#complete-frames-without-initialized-helpers)
+trades the shallow schedule for exact borrowed return at every budget.
 The [supporting results](#supporting-results) retain the separate exact and
 variable-precision guarantees under their original labels A–D.
 
@@ -30,9 +34,34 @@ Use a common nondecreasing depth bound
 $`d(n)=2^{C\sqrt{\log_2\log_2(n+4)}}`$ for a sufficiently large absolute
 constant $`C`$. Thus $`d(n)=(\log n)^{o(1)}=o(\log n)`$.
 
+<a id="theorem-2"></a>
+
+### Theorem 2. Complete Hopf frames
+
+Let $`W`$ be any prescribed real frame $`W_{\mathbb R}`$ or phase-dressed
+complex magnitude frame $`D_\phi W_{\mathbb R}`$. Let $`J_1`$ insert a clean zero.
+One circuit $`V`$ uses one clean ancilla and $`b=O(\sqrt N)`$ borrowed
+qubits. It satisfies all of the following bounds together.
+
+```math
+T=O(\sqrt N),\qquad G+T=O(N/n),\qquad D_T=O(d(n)).
+```
+
+```math
+\|VJ_1-J_1(W\otimes I_b)\|_{\rm op}\le 1/64.
+```
+
+The guarantee covers all input superpositions, literal phases, arbitrary
+entangled borrowed inputs, clean leakage and joint work return. The
+[specified parameters](../docs/HOPF_INTERFACE.md)
+fix all marker columns even at singular coordinates. Both gate counts
+are worst-case optimal for each family.
+
 <a id="theorem-1"></a>
 
 ### Theorem 1. Arbitrary quantum state preparation
+
+**First-column corollary of Theorem 2.**
 
 For every complex $`n`$-qubit pure state $`|\psi\rangle`$, one circuit
 $`V`$ uses one clean ancilla and $`b=O(\sqrt N)`$ borrowed qubits with
@@ -41,7 +70,7 @@ $`V`$ uses one clean ancilla and $`b=O(\sqrt N)`$ borrowed qubits with
 T=O(\sqrt N),\qquad G+T=O(N/n),\qquad D_T=O(d(n)).
 ```
 
-Let $`J_1`$ insert the clean zero. For every unit vector
+For every unit vector
 $`|\chi\rangle`$ on the borrowed register and any external reference,
 with the identity on the reference implicit,
 
@@ -57,24 +86,6 @@ It attains the same count orders with $`O(\sqrt N)`$ initialized
 ancillas returned **exactly** to zero. That result alone gives no
 sublogarithmic depth guarantee.
 
-<a id="theorem-2"></a>
-
-### Theorem 2. Complete Hopf frames
-
-Let $`W`$ be any prescribed real frame $`W_{\mathbb R}`$ or phase-dressed
-complex magnitude frame $`D_\phi W_{\mathbb R}`$. One circuit meets the
-same simultaneous bounds and workspace allocation as Theorem 1 with
-
-```math
-\|VJ_1-J_1(W\otimes I_b)\|_{\rm op}\le 1/64.
-```
-
-The guarantee covers all input superpositions, literal phases, arbitrary
-entangled borrowed inputs, clean leakage and joint work return. The
-[specified parameters](../docs/HOPF_INTERFACE.md)
-fix all marker columns even at singular coordinates. Both gate counts
-are worst-case optimal for each family.
-
 **Deriving Theorem 1.** At each binary split of the amplitudes, choose
 the cosine and sine in proportion to the norms of the left and right
 amplitude subvectors. A zero parent allows any continuation. Leaf phases
@@ -89,6 +100,10 @@ Stop when a first column is certified within $`1/128`$ of the target. Continuity
 termination. The [fixed-precision transfer](../research/depth/QUERY_DEPTH_FRAME_TRANSFER.md#1-a-precise-query-hypothesis-and-conditional-theorem)
 at $`L=7`$ spends at most another $`1/128`$, with the same asymptotic
 bounds. This choice of completion applies only when preparing a state.
+
+For a direct preparation using no initialized helpers and exact borrowed
+return, see [The Cost of Initialization in Quantum State Preparation](https://github.com/GoGoKo699/Borrowed-Qubit-State-Preparation).
+Its state guarantee leaves the other columns free.
 
 <a id="theorem-3"></a>
 
@@ -144,6 +159,27 @@ $`G+T=\Omega(N/n)`$. For Theorem 2,
 use the [diagonal reduction](../docs/FAULT_TOLERANT_COMPILER.md#101-the-real-frame-contains-arbitrary-diagonals)
 and [sign-frame packing](../research/depth/CLIFFORD_COUNT_AT_SQUARE_ROOT_WIDTH.md#matching-lower-bound-and-implications)
 for the two counts. These lower bounds leave the optimal depth order open.
+
+## Complete frames without initialized helpers
+
+**Separate fixed-accuracy corollary.** For either family, $`n\ge8`$ and
+any integer borrowed budget $`B\ge0`$, set $`W=\min\{n+B,\sqrt N\}`$.
+There is a circuit $`U\otimes I_b`$ with $`b\le B`$, no clean input and
+$`\|U-F\|_{\rm op}\lt 1/64`$ for the complete prescribed operator $`F`$.
+With the same depth function as above it achieves
+
+```math
+\begin{aligned}
+T&=O(N/W),\qquad G+T=O(N/\log_2(W+2)),\\
+D_T&=O(N/W^2+n\log_2(n+2)d(n)).
+\end{aligned}
+```
+
+The [proof and sharp seven-qubit obstruction](../docs/ZERO_CLEAN_FRAMES.md)
+use scalar queries and rotation words from the [state manuscript](https://github.com/GoGoKo699/Borrowed-Qubit-State-Preparation/blob/2ce466285f4e5f46c69b4c006c77a3fa5997fba4/paper/08-counts.md#85-selecting-a-block-of-a-truth-table).
+Both counts are worst-case optimal. At $`B=0`$ the worst-case depth is
+$`\Theta(N/n^2)`$. Theorem 2 supplies the stronger square-root-width
+depth bound under its own workspace contract.
 
 <a id="four-principal-results"></a>
 

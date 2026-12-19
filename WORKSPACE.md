@@ -3,7 +3,7 @@
 <a id="mandate"></a>
 
 Work only in **GoGoKo699/Hopf-Frame-Compilation**. Modification and merge
-are authorized. The paper is **Sublogarithmic T-Depth for Quantum State Preparation and Hopf Frames**.
+are authorized. The paper is **Sublogarithmic T-Depth for Complete Hopf Frames**.
 Start from the [nine-section plan](manuscript/README.md), the
 [proof walkthrough](REVIEW.md) and the [three theorem statements](manuscript/PUBLICATION_SCOPE.md).
 The signed-clock proof settles the sublogarithmic question. The remaining
@@ -14,15 +14,24 @@ changed-decoder supplement remains separate.
 
 ## Current checkpoint
 
-The paper leads with arbitrary pure states (Theorem 1), then complete
-frames (Theorem 2) and exact coherent lookup (Theorem 3). To check the
-proof, start with the full word queries underlying Theorem 3. The
+Theorem 2 on complete frames is central. Theorem 1 is its state
+corollary. The theorem numbers and original anchors remain stable.
+To check the proof, start with the word queries underlying Theorem 3. The
 [transfer](research/depth/QUERY_DEPTH_FRAME_TRANSFER.md) needs several
 output lengths and widths. After Clifford resynthesis, restrict the
 complete operator to its state column. Only the query promises exact
 workspace return among the three theorems.
 
-The construction compares **ratios** of unknown Fourier labels. Within
+The [exact-return corollary](docs/ZERO_CLEAN_FRAMES.md) uses no clean
+qubit at any borrowed budget for $`n\ge8`$ and error $`1/64`$. It has
+both optimal counts, with a different depth bound. Check the root spare,
+the literal phase lift, the obstruction at seven qubits and the arity sum
+against the [finite tests](tests/test_zero_clean_frames.py). The
+[companion paper](https://github.com/GoGoKo699/Borrowed-Qubit-State-Preparation) treats state preparation and initialization.
+The [source map](docs/SOURCE_MAP.md) distinguishes the shared clocks
+from the later rotation and lookup arguments.
+
+The sublogarithmic construction compares **ratios** of unknown Fourier labels. Within
 each row, a tree of pairwise ratios lets all distributed clocks contribute
 the same odd multiple of the mismatch count. The counter starts at an
 unknown label. Comparing its old and new values in units of the root

@@ -2,10 +2,10 @@
 
 [← Source map](SOURCE_MAP.md) · [Complete narrative](../REVIEW.md) · [Landing page →](../README.md)
 
-The paper asks how few sequential T layers suffice for universal pure-state
-preparation at optimal gate counts. [Theorem 1](../manuscript/PUBLICATION_SCOPE.md#theorem-1)
-uses the first column of the complete operator in Theorem 2. Theorem 3
-gives exact Boolean lookup. Its general word version powers the compiler.
+The paper asks how few sequential T layers suffice for a complete
+prescribed frame at optimal gate counts. [Theorem 2](../manuscript/PUBLICATION_SCOPE.md#theorem-2)
+uses the word version of the exact lookup in Theorem 3. Restricting
+the frame to its first column yields Theorem 1.
 
 [Gosset, Kothari and Wu](https://arxiv.org/pdf/2411.04790v3) give the
 optimal T-count for arbitrary states. Their Theorem 4.1 supplies the
@@ -26,6 +26,25 @@ retains the detailed comparisons, precise locators, and bibliography.
 [Research comparisons](../research/RELATED_WORK.md) and the
 [state-based QBP supplement](../supplements/state_based_qbp/RELATED_WORK.md)
 have separate reading routes and claim boundaries.
+
+## Shared lookup and state preparation
+
+Ruge Lin, [The Cost of Initialization in Quantum State Preparation](https://github.com/GoGoKo699/Borrowed-Qubit-State-Preparation),
+develops a direct construction for a single vector. The output wires
+start at zero, and the circuit can choose the remaining columns.
+The paper obtains exact borrowed return and determines both optimal
+gate counts across workspace and precision. Its depth separation uses
+growing precision. It leaves the fixed-accuracy, borrowed-only
+constant-depth question open.
+
+The two proofs share signed-clock extraction, alignment and recursive
+routing. The [companion provenance map](https://github.com/GoGoKo699/Borrowed-Qubit-State-Preparation/blob/2ce466285f4e5f46c69b4c006c77a3fa5997fba4/PROVENANCE.md)
+traces them to [Hopf v1.1.0](https://github.com/GoGoKo699/Hopf-Frame-Compilation/tree/v1.1.0).
+In the other direction, the [zero-clean frame corollary](ZERO_CLEAN_FRAMES.md)
+uses the companion paper's scalar lookup costs, rotation words and
+counting records. The suffix controls and phase correction enforce the
+prescribed action on all columns. The original proof of Theorem 2 is
+independent of the companion paper.
 
 ## 1. Exact state preparation and the target frontier
 

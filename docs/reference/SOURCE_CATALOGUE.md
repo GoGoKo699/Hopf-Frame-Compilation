@@ -10,6 +10,15 @@ QBP results, and research studies. Inclusion here is
 not selection as a principal result or a claim that every listed source is
 a premise of the current compiler.
 
+## Complete frames at every borrowed budget
+
+Ruge Lin, [The Cost of Initialization in Quantum State Preparation](https://github.com/GoGoKo699/Borrowed-Qubit-State-Preparation/tree/2ce466285f4e5f46c69b4c006c77a3fa5997fba4),
+§§8.5–8.7, 8.9, 10.4 and 11.1–11.2. The [fixed-accuracy corollary](../ZERO_CLEAN_FRAMES.md)
+uses scalar queries with one spare or an arbitrary bank, the Pauli
+counting records, the last-control split and the fixed rotation alphabet.
+The [source comparison](../RELATED_WORK.md#shared-lookup-and-state-preparation)
+identifies the earlier Hopf ingredients.
+
 ## Catalogue index
 
 | Material | Location | Reading status |
