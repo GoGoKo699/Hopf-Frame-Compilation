@@ -6,22 +6,17 @@
 [Native query baseline R91](PARALLEL_BILINEAR_WORD_QUERY.md)
 
 The [signed-clock query](SIGNED_CLOCK_ALIGNMENT.md#5-normalization-and-fixed-accuracy-frames)
-now satisfies (1) at sublogarithmic depth. The
-[recursive version](SHIFTED_KEY_ROUTING.md) shortens the depth further.
-The transfer below applies to both.
-
-The R96 upper bound contains logarithmic depth in the number
-of logical qubits. A faster exact dirty query addresses this cost,
-but substituting it into the old circuit alone leaves logarithmic
-barrel-routing depth. Paired permutation wrappers remove that residual
-cost. Four decreasing early stages then make the finite terminal small
-enough to prove the following conditional reduction.
+and its [recursive refinement](SHIFTED_KEY_ROUTING.md#5-final-normalization)
+both satisfy the hypothesis below. The frame compiler must also avoid
+the logarithmic depth of the original barrel routing. Paired permutations
+remove this cost. At most four early stages then shrink the remaining
+tree enough to apply a finite catalogue of complete frames.
 
 The [approximate extension](APPROXIMATE_QUERY_FRAME_TRANSFER.md)
 keeps the resource construction below and replaces only its constantly
 many completed long queries. It pays their full error and needs only
-constant source accuracy for each fixed frame precision; no approximate
-source compiler is supplied by that transfer.
+constant source accuracy for each fixed frame precision. The extension
+assumes a source compiler with the stated guarantees.
 
 ## 1. A precise query hypothesis and conditional theorem
 
@@ -45,9 +40,9 @@ constants are absolute. For a zero-bit address the constant row is a
 Clifford word.
 No efficiency bound on this classical compilation is required.
 The hypothesis includes no initialized work, supplied state, evaluator,
-measurement or reset. R91 proves this interface with
-$`d(a)=1+\log_2(a+2)`$; a smaller d is an additional mathematical
-premise, not a result of this chapter.
+measurement or reset. The [original word allocation](PARALLEL_BILINEAR_WORD_QUERY.md#4-an-allocation-at-every-sufficient-dirty-width)
+of R91 gives $`d(a)=1+\log_2(a+2)`$. The signed-clock indicators
+reduce the additive depth term while preserving the count bounds.
 
 **Theorem R98 (conditional fixed-precision transfer).** Under (1), for every fixed
 integer $`L\ge6`$, every $`n\ge1`$ and every
@@ -71,10 +66,13 @@ The constants may depend on fixed L and on the absolute constants of
 (1), not on n,b or the target. No uniform growing-L improvement is
 claimed. The T-count remains worst-case optimal on these allocations.
 
-In particular, the [aligned query](SIGNED_CLOCK_ALIGNMENT.md#5-normalization-and-fixed-accuracy-frames)
-supplies $`d(a)=o(\log(a+2))`$, giving sublogarithmic general depth
-at $`b=\Theta(\sqrt N)`$ and fixed L. The transfer is sufficient.
-It gives no necessity theorem. R79 remains selected Result D.
+In particular, the recursive indicators give
+$`d(a)=2^{C\sqrt{\log_2\log_2(a+4)}}`$ for a sufficiently large absolute
+$`C`$. At $`b=\Theta(\sqrt N)`$ and fixed L, the width term is bounded
+and $`d(2n+10)+\log_2\log_2(n+4)=O(d(n))`$. This is the depth bound
+in [Theorem 2](../../manuscript/PUBLICATION_SCOPE.md#theorem-2).
+[Result D](UNIFORM_SUBTREE_DEPTH.md) retains its separate all-precision
+statement.
 
 The error contract includes every logical column, literal signs and
 phases, singular and zero coefficients, all work leakage and return,
@@ -84,7 +82,8 @@ recovery and actual inverse below is charged.
 
 ## 2. Audit of one modified early stage
 
-Use the fast-reference variant of the global stage, with remaining
+Use the [fast-reference variant](GLOBAL_BORROWED_PRECISION_STAGE.md#9-fast-reference-variant)
+of the [global stage](GLOBAL_BORROWED_PRECISION_STAGE.md#1-uniform-stage-contract), with remaining
 height m, preserved original prefix of length $`n-m`$, and stage
 precision l. Keep its notation
 
@@ -99,8 +98,9 @@ and all source/metadata banks are unchanged. Use the paired wrappers
 for selected layouts, and reorganize each complete long-query position
 as follows. All other native components are retained.
 
-The original global stage's Section 5 has constantly many chronological
-query positions, including actual inverses and sparse-correction
+The [original schedule](GLOBAL_BORROWED_PRECISION_STAGE.md#5-global-table-addresses-and-physical-scheduling)
+has a constant number of sequential query positions, including
+actual inverses and sparse-correction
 recovery calls. Its old implementation runs polynomially many instances
 in parallel on shared read-only Clifford controls. Completed address
 return alone does not justify that schedule. For example, the word
@@ -213,11 +213,11 @@ suffix padding or new paired routing arrays. All retained selector
 fields are computationally preserved by their actual bodies. The paired
 arrays are untouched through each corresponding body and canceled by
 its actual inverse layout, including on occupied inactive work.
-The paired routing proof specifies the fine-bin/interval and per-block
-metadata selectors separately. All original parameter loads are retained,
-and each new permutation table reproduces the old router on every
-physical selector value, including malformed active metadata; no
-off-anchor extension has been changed.
+The [paired routing proof](PAIRED_PERMUTATION_ROUTING.md#4-fair-baseline-and-applications)
+specifies the fine-bin and per-block selectors separately. Retain all
+parameter loads. Reproduce the old permutation on every selector value
+and every physical site, including padding moved by malformed active
+metadata.
 
 The original native proof therefore gives, on the same circuit,
 
@@ -240,12 +240,31 @@ commuting ideal projectors.
 
 ## 3. Four stages at one fixed precision
 
-Set $`\eta=2^{-L}`$ and $`l=L+6`$. First make the retained finite
-whole-family magnitude/sign reduction at error at most $`\eta/512`$.
-Its two full-address Boolean sign phases have
-$`T=O(\sqrt N+N/b)`$, $`G=O(N)`$, and depth
-$`O(d(n+2)+N/b^2)`$ by (1) and the exact dirty phase echo. Original
-singular continuations are included in this finite reduction.
+Set $`\eta=2^{-L}`$ and $`l=L+6`$. In the wide branch
+$`b\ge\sqrt N/n`$ at sufficiently large n, first round each supplied
+angle, including every continuation below a zero incoming amplitude.
+Use odd multiples of $`\pi/2^h`$ modulo $`2\pi`$ with $`h\ge2`$ and
+$`\pi/2^h\lt\eta/(512n)`$. The nearest grid point is at distance
+at most $`\pi/2^h`$. Refine all candidate distances until one is certified
+below $`\eta/(512n)`$. This terminates even at a tie. Rotation error is at most angular
+distance. Each layer takes the maximum over its blocks and telescoping
+the n layers costs at most $`\eta/512`$ in operator norm.
+
+The grid fixes both edge signs at every node without testing an input
+for exact zero. The [sign identity](HOMOGENEOUS_MAGNITUDE_DEPTH.md#2-separate-signs-without-a-sign-oracle)
+writes the rounded frame as $`D_{\rm out} W_+ D_{\rm in}`$, where $`W_+`$ uses the
+magnitudes of each local cosine and sine. The identity holds node by
+node for arbitrary pairs. The output diagonal gives each leaf the product
+of the signs along its path. The input diagonal gives the state input
+sign one and each marker the product
+of its ancestor edge signs and both outgoing signs at its own node.
+
+For either sign $`(-1)^{f(x)}`$, use a separate borrowed bit and run
+$`Q_f,Z,Q_f^\dagger,Z`$ in chronological order on it. The old bit
+cancels from the phase and returns unchanged. With an exclusive pool
+of $`\Theta(b)`$ helpers, (1) gives $`T=O(\sqrt N+N/b)`$, $`G=O(N)`$
+and depth $`O(d(n+2)+N/b^2)`$ for both signs. The stages and terminal
+below implement $`W_+`$ between these two exact operations.
 
 Fix the constants in (3)–(6), then choose A so that
 
@@ -303,8 +322,8 @@ through later full unitaries, not removed by assuming fresh flag inputs.
 
 ## 4. The paid whole terminal
 
-Let m be the final height. Use R90's whole rounded real-frame catalogue,
-with the unchanged preserved upper prefix of length $`n-m`$.
+Let m be the final height. Use [R90's rounded real-frame catalogue](DIRTY_CATALOGUE_TERMINAL.md#8-a-finite-full-frame-program-with-linear-in-dimension-length)
+with the preserved upper prefix of length $`n-m`$.
 Its depth-dependent angle code has
 
 ```math
@@ -315,11 +334,11 @@ q\le(L+12)2^m,
 
 and rounding error at most $`\eta/256`$. Each catalogue entry
 has determinant one, including the prescribed singular cases after
-the finite sign reduction. The fixed commutator factors have native
-word length $`S=2^{O_L(m)}`$ at error $`O(\eta)`$. Enumerating
-and certifying actual finite native words uses R90's strict-certificate
-construction; no efficient eigenbasis computation or supplied unitary
-is assumed.
+the finite sign reduction. The [local synthesis bound](DIRTY_CATALOGUE_TERMINAL.md#5-fixed-catalogue-circuits-need-no-initialized-ancilla)
+gives native words of length $`S=2^{O_L(m)}`$ at error $`O(\eta)`$
+for each fixed commutator factor. The [finite search](DIRTY_CATALOGUE_TERMINAL.md#2-explicit-commutator-factors-and-literal-phase)
+certifies the commutator itself without assuming an efficient eigenbasis
+computation or a supplied unitary.
 
 Put $`u=\log_2(\ell+2)`$. Equation (8) gives
 $`m=O_L((\log_2\log_2(u+4))^3)=o_L(\log u)`$. Hence
@@ -377,8 +396,8 @@ auxiliary array E in a [paired wrapper](PAIRED_PERMUTATION_ROUTING.md#4-fair-bas
 returns exactly. The routed array A undergoes the original conjugated
 body on every selector row. Each actual inverse is charged. This proves the complete real operator guarantee in this branch.
 
-For $`b\lt\sqrt N/n`$, use the original-width R96 circuit:
-$`N/b^2\gt n^2`$ absorbs its fixed-L additive
+For $`b\lt\sqrt N/n`$, use the [original-width R96 circuit](ALL_PRECISION_LINEAR_DEPTH.md#1-the-all-precision-statement).
+The term $`N/b^2\gt n^2`$ absorbs its fixed-L additive
 $`L+\log_2(n+2)`$. For n below the common L-dependent cutoff,
 the same original-precision circuit has bounded additive depth at fixed
 L, absorbed in (2) because $`d\ge1`$. These fallbacks never request
@@ -386,8 +405,9 @@ a stronger precision at the literal minimum width. They preserve the
 one-clean count, Clifford and full error statements.
 
 For the wide large-n complex branch, run the real construction at L+1
-and append R72's one-clean literal diagonal at L+1. Its explicit word
-has twenty complete mask queries on the n-bit logical address and
+and append [R72's one-clean literal diagonal](ONE_CLEAN_DEPTH.md#7-a-one-clean-diagonal-and-complex-composition)
+at L+1. Its explicit word has twenty complete mask queries on the
+n-bit logical address and
 forty-five $`O(L)`$ source appearances, with no suffix predicate.
 Replacing those queries by (1) gives depth
 $`O_L(N/b^2+d(n)+1)`$, the same fixed-L counts and full error at
@@ -400,21 +420,15 @@ whole original-precision complex R96. This proves (2) for both families.
 
 ## 6. What this reduction does and does not resolve
 
-The paired routing lemma is unconditional. The general sublogarithmic
-conclusion requires the exact query hypothesis (1) with a genuinely
-smaller d. The present R91 instance recovers the logarithmic fixed-L
-law and does not improve R96. The argument identifies a sufficient
-native mechanism and charges the other costs that would remain after
-it, including four stages and the complete terminal. It neither proves
-that queries are necessary for every frame representation nor turns
-an architecture-specific query obstruction into a general lower bound.
+The original R91 indicators recover the logarithmic fixed-precision
+bound of R96. The signed clocks give sublogarithmic depth at square-root
+width even after routing, the four stages and the terminal. This is a
+sufficient construction. Other frame compilers may avoid these queries,
+so a limitation of this route gives no general lower bound.
 
-The signed-clock construction supplies the arbitrary-table query
-at all eligible allocations. Exact address return suffices because the audited
-joint-query and packing schedule removes the former gate-level read-only
-premise. It does not convert every such query into a native read-only
-query or validate interleaving words that temporarily change a shared
-address.
+Section 2 uses each query's exact address return at its boundary.
+Interleaving native words that temporarily change a shared address
+can still give an incorrect result.
 
 An arbitrary-table inverse-entry representation already exists; the
 [representation-cost audit](GAUSS_SUM_QUERY_ENCODING.md#6-what-the-complete-inverse-word-query-does-and-does-not-transfer)

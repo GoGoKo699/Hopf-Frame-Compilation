@@ -2,93 +2,87 @@
 
 [Frame definition](HOPF_INTERFACE.md#4-complete-addressed-depth-operator) · [Main theorem](../manuscript/PUBLICATION_SCOPE.md#theorem-2) · [Finite checks](../tests/test_zero_clean_frames.py)
 
-## Fixed-accuracy corollary
+<a id="fixed-accuracy-corollary"></a>
 
-How much workspace is needed to attain both optimal gate counts if every
-logical input is arbitrary? A layerwise construction works even on the
-logical wires alone. It gives up the shallow schedule of Theorem 2.
+## How many borrowed qubits can compensate for a missing clean qubit?
 
-Let $`n\ge8`$, $`N=2^n`$ and let $`B\ge0`$ be any integer budget of borrowed
-qubits. Write $`q=n+B`$, $`W=\min\{q,\sqrt N\}`$ and use base-two logarithms.
-Let $`F`$ be any prescribed real frame or phase-dressed complex magnitude
-frame, including the continuations and leaf phases at singular parameters.
-There is a measurement-free Clifford+T circuit with **zero initialized
-ancillas** and $`b\le B`$ such that
+At error $`1/64`$ every phase-dressed frame on eight qubits can be
+compiled on its logical wires alone. At seven qubits one borrowed wire
+suffices, at six it takes two, and at five it takes three. Below five
+even unlimited borrowing cannot guarantee this error. The obstruction
+is the determinant of the logical unitary when all borrowed wires must
+return exactly.
+
+### Theorem
+
+Fix the number of logical qubits $`n\ge1`$, the borrowed budget
+$`B\ge0`$ and the precision $`L\ge6`$, all integers. Put $`N=2^n`$
+and $`\eta=2^{-L}`$. All logarithms are base two.
+With no initialized helpers, every phase-dressed complex magnitude frame
+$`F`$ admits a measurement-free Clifford+T circuit satisfying
 
 ```math
-V=U\otimes I_b,\qquad \|U-F\|_{\rm op}\lt 1/64 .
+V=U\otimes I_b,\quad b\le B,\qquad \|U-F\|_{\rm op}\lt\eta
 ```
 
-This is an exact tensor factorization of the implemented circuit.
-Approximation occurs only in the logical unitary. The estimate includes
-literal phase and holds with any reference. In particular, the adjoint
-has the same guarantee for the inverse. On this same circuit,
+**if and only if**
+
+```math
+ n+\min\{B,3\}\ge L+2 .
+```
+
+The sufficient direction also covers every real frame, including all
+prescribed continuations at singular parameters. The obstruction uses
+a common phase and makes no necessity claim for the real family alone.
+The tensor identity is exact on all inputs, including those entangled
+with references. The error compares literal phases.
+
+Put $`q=n+B`$, $`W=\min\{q,\sqrt{NL}\}`$ and
+$`d(n)=2^{C\sqrt{\log\log(n+4)}}`$ for sufficiently large absolute
+$`C`$. Throughout the feasible range one circuit achieves
 
 ```math
 \begin{aligned}
-T&=O(N/W),\\
-S&=O\bigl(N/\log(W+2)\bigr),\\
-D_T&=O\bigl(N/W^2+n\log(n+2)\,d(n)\bigr),\\
-d(n)&=2^{C\sqrt{\log\log(n+4)}} .
+ T&=O(NL/W),\\
+ S&=O(NL/\log(W+2)),\\
+ D_T&=O\bigl(NL/q^2+n(L+\log(n+2)+d(n))\bigr).
 \end{aligned}
 ```
 
-Here $`C`$ is a sufficiently large absolute constant, $`T`$ counts T and
-inverse T, and $`S`$ adds all elementary H, S and CNOT gates. Native T
-layers act on distinct physical sites with arbitrary Clifford interlayers.
-The two counts are worst-case optimal for each family, uniformly in $`B`$.
+Here $`T`$ counts T and inverse T, $`S`$ also counts H, S and CNOT,
+and $`D_T`$ counts native T layers. Both counts are worst-case optimal
+in each family. Depth is optimal at order $`NL/q^2`$ whenever that term
+dominates the other summand, including $`B=0`$. The construction takes
+$`O(NL)`$ input bits and $`N\,\mathrm{poly}(n)`$ classical bit operations
+under the sampling guarantee in Section 3.
 
-* With $`B=0`$, the optimal worst-case T-depth is $`\Theta(N/n^2)`$.
-* With $`B=\lceil\sqrt N\rceil`$, the same count orders as Theorem 2 hold
-  with exact borrowed return. This proof processes the levels in sequence.
-  The sublogarithmic depth in Theorem 2 still uses one clean qubit and a
-  joint approximation guarantee.
-
-The threshold $`n=8`$ is sharp for a statement covering both families
-and every budget at this literal accuracy. Section 4 gives the obstruction.
+The price is a sequential pass over the levels. At fixed accuracy and
+square-root width [Theorem 2](../manuscript/PUBLICATION_SCOPE.md#theorem-2)
+achieves sublogarithmic depth using one clean qubit and a joint error
+guarantee. Its proof is independent of this result.
 
 ## 1. Two ingredients that act on arbitrary inputs
 
-We use the scalar lookup and word synthesis arguments in Ruge Lin,
-[The Cost of Initialization in Quantum State Preparation](https://github.com/GoGoKo699/Borrowed-Qubit-State-Preparation/tree/2ce466285f4e5f46c69b4c006c77a3fa5997fba4).
-Its [provenance map](https://github.com/GoGoKo699/Borrowed-Qubit-State-Preparation/blob/2ce466285f4e5f46c69b4c006c77a3fa5997fba4/PROVENANCE.md)
-traces the signed clocks to the earlier Hopf construction. Only the
-following components enter here. No state-preparation input promise
-or initialized output register is used.
+We use two operations from [The Cost of Initialization in Quantum State Preparation](https://github.com/GoGoKo699/Borrowed-Qubit-State-Preparation/tree/2ce466285f4e5f46c69b4c006c77a3fa5997fba4).
+Both act on an arbitrary target and restore every borrowed wire.
+Neither uses the initial zeros of a state preparation problem.
 
-**Exact scalar XOR.** On $`r`$ address bits, one target and arbitrary
-work, a query implements
+**Scalar XOR.** An exact query adds a Boolean function of $`r`$ address
+bits to a target bit with phase one. The [one-spare construction](https://github.com/GoGoKo699/Borrowed-Qubit-State-Preparation/blob/2ce466285f4e5f46c69b4c006c77a3fa5997fba4/paper/08-counts.md#87-exact-lookup-with-one-borrowed-bit)
+can change the address internally. Each call finishes before any affected
+bit is reused.
 
-```math
- |x,y,w\rangle\longmapsto |x,y\oplus f(x),w\rangle
-```
-
-with phase one. The address may change internally. Each call finishes
-before a dependent wire is reused. We use the
-[one-spare and banked costs of §§8.5–8.7](https://github.com/GoGoKo699/Borrowed-Qubit-State-Preparation/blob/2ce466285f4e5f46c69b4c006c77a3fa5997fba4/paper/08-counts.md#85-selecting-a-block-of-a-truth-table)
-as detailed in Section 5. A general scalar query may need a spare wire.
-We exhibit it even for $`B=0`$.
-
-**Rotation table.** Write $`R_P(t)=e^{-itP}`$ for $`P=Y,Z`$. This takes
-argument $`2t`$ in the half-angle convention of
-[§§11.1–11.2](https://github.com/GoGoKo699/Borrowed-Qubit-State-Preparation/blob/2ce466285f4e5f46c69b4c006c77a3fa5997fba4/paper/11-rotations.md#111-a-fixed-alphabet).
-For each address choose an approximating word in the fixed alphabet
-there at error at most $`\delta`$. The spectral-gap covering bound gives
-length $`O(1+\log(1/\delta))`$ in the literal operator metric. For certified
-angles, one can search by increasing length, evaluating every distance
-to additive accuracy $`\delta/8`$ and accepting estimates at most
-$`3\delta/4`$. A word within $`\delta/2`$ ensures termination at the
-claimed length. This is a circuit bound with no preprocessing time claim.
-
-Pad the words with identities. With $`A=THT`$, the matrix product
-$`A X_f A^\dagger X_f`$ implements $`AXA^\dagger X`$ on true rows and
-identity elsewhere. Hadamard conjugation and actual adjoints supply
-the other letters. The four nonidentity predicates per position require
-at most eight exact scalar queries plus a constant number of local gates.
-The result is an exact direct sum of the chosen words, tensored with
-identity on every helper. The maximum row error bounds the whole table.
-Rows fixed to identity by design use the empty word. This requires no
-equality test on the supplied angles.
+**Rotation table.** Write $`R_P(t)=e^{-itP}`$ for $`P=Y,Z`$.
+Supply argument $`2t`$ in the [companion paper's convention](https://github.com/GoGoKo699/Borrowed-Qubit-State-Preparation/blob/2ce466285f4e5f46c69b4c006c77a3fa5997fba4/paper/11-rotations.md).
+At precision parameter $`k\ge6`$ its §§11.1–11.2 select a word of
+$`O(k)`$ letters per row. Each position needs at most eight scalar XORs
+and constant local work. A row prescribed to be identity can use the
+empty word. For wide registers §§11.3–11.7 instead synthesize a word
+$`A_x`$ for the half angle and realize $`A_x X A_x^\dagger X`$ on row
+$`x`$. Translating the eight key bits through all their values removes
+their initialization. In either case the implemented operator is a direct
+sum tensored with identity on the work. The maximum row error is at most
+$`2^{-k-16}`$, including numerical evaluation.
 
 ## 2. Preserve every column of the real frame
 
@@ -118,7 +112,8 @@ bits may be entangled with each other, the target and a reference.
 
 **Root.** With no prefix to lend, write $`z=hz'`$ and let the XOR test
 only $`z'=0`$, using $`h`$ as its spare. Address the half-angle table by
-$`h`$. Use the desired word on $`h=0`$ and the exact empty word on
+$`h`$. Use scalar letters at this root, with the desired word on
+$`h=0`$ and the exact empty word on
 $`h=1`$. The one-bit letter predicates are affine and need no helper.
 On $`h=1`$ even a firing XOR is canceled by its second visit.
 
@@ -140,151 +135,217 @@ prescribed real operator to within $`2\sum_s\delta_s`$.
 
 ## 3. Charge the common phase
 
-For $`D=\mathrm{diag}(e^{i\phi_j})`$, take a rational approximation to
-$`\sum_j\phi_j/(2\pi)`$ within $`1/64`$ and round it to a nearest integer
-$`m`$, breaking ties either way. Subtract $`2\pi m`$ from **one** leaf
-phase. This leaves the exact diagonal unchanged. The adjusted sum has
-magnitude at most $`2\pi(1/2+1/64)=33\pi/32`$. No exact comparison of
-real inputs is required.
+**Finite input.** Measure angles in turns modulo one. For suffix length
+$`s`$ set $`k_s=L+2\lceil\log(s+1)\rceil`$. Supply each magnitude angle
+with $`k_s+9`$ fractional bits and each leaf phase with $`L+9`$ bits,
+within one last unit in circular distance. A rotation changes in operator
+norm by at most the change of its angle in radians. At each level the
+error is a maximum over rows. The phase diagonal costs one more maximum.
+Thus the cost of replacing the input by the supplied dyadics is at most
 
-Let $`\mu_x`$ be the mean of the adjusted phases below prefix $`x`$.
-At each level use a prefix table on the next bit with no suffix test,
+```math
+ 2\pi\,\eta\,2^{-9}\left(1+\sum_{j=1}^\infty j^{-2}\right)
+ \lt 6\pi\,\eta/512 .
+```
+
+There are $`N/2^{s+1}`$ samples at each level and at most $`N`$ leaf
+phases, hence $`O(NL)`$ bits in total.
+
+**A finer phase grid.** Put $`h=\min\{B,3\}`$ and let $`t_j`$ denote
+the sampled phases in turns. Round $`2^h\sum_j t_j`$ to a nearest integer
+$`m`$ by exact dyadic arithmetic, breaking ties either way. Subtract
+$`m/2^h`$ from the first leaf. The new mean has magnitude at most
+$`1/(2^{h+1}N)`$ turns. Section 4 restores the subtracted phase exactly.
+Only for that restoration may one reduce $`m`$ modulo $`2^h`$.
+
+Let $`\mu_x`$ be the mean **in radians** of the adjusted leaf phases
+below prefix $`x`$. At each level apply a prefix table with no suffix test,
 
 ```math
  R_Z\bigl((\mu_{x1}-\mu_{x0})/2\bigr).
 ```
 
-On child $`j`$ the phase angle is $`\mu_{xj}-\mu_x`$. These differences
-telescope along every path. The ideal product equals
-$`e^{-i\mu_{\emptyset}}D`$, at literal operator distance at most
-$`33\pi/(32N)`$ from $`D`$. The empty-prefix operation is local. At
-intermediate levels borrow a suffix bit and at the last level use the
-split above. Form all means and differences before any periodic reduction.
+The phase on child $`j`$ is $`\mu_{xj}-\mu_x`$. The sum down a path
+is the desired adjusted leaf angle minus the common mean. Omitting this
+mean costs at most $`\pi/(2^h N)`$. Form the means before any periodic
+reduction. Use a local word at the empty prefix, a suffix spare at
+interior levels and the split of Section 2 at the last level.
 
-Each synthesized table approximates the entire intended operator. We
-telescope the product even when the approximate tables are not diagonal.
-With $`\delta_s=2^{-12}/(s+1)^2`$, including numerical evaluation, there
-are at most two rotation visits for each family of layers at each $`s`$.
-For $`N\ge256`$ this gives
+**Total error.** Use Section 1 with $`k=k_s`$ so each table error is
+at most $`\delta_s=\eta/(64(s+1)^2)`$. There are at most two visits
+per level for the real factor and two for the diagonal. Telescope the
+full products, allowing noncommuting errors. For $`n+h\ge L+2`$,
 
 ```math
 \begin{aligned}
 \|U-F\|_{\rm op}
-&\le 4\sum_{s=0}^{n-1}\delta_s+\frac{33\pi}{32N}\\
-&\lt \frac{8}{4096}+\frac{33\cdot22}{32\cdot256\cdot7}
-\lt \frac1{64}.
+&\le 4\sum_s\delta_s+\frac{\pi}{2^h N}+\frac{6\pi\eta}{512}\\
+&\lt \eta\left(\frac18+\frac\pi4+\frac{6\pi}{512}\right)\lt\eta.
 \end{aligned}
 ```
 
-We used $`\sum_{j\ge1}j^{-2}\lt2`$ and $`\pi\lt22/7`$. Each completed
-operation factors exactly on its external work. Sequential reuse gives
-$`V=U\otimes I_b`$ with no leakage term.
+<a id="4-why-seven-qubits-do-not-suffice-uniformly"></a>
 
-## 4. Why seven qubits do not suffice uniformly
+## 4. Why three borrowed wires are enough for the phase
 
-At $`n=7`$ and $`B=0`$, take all magnitude angles zero and every leaf
-phase equal to $`\pi/N`$. The legal target is $`F=e^{i\pi/N}I_N`$, with
-determinant $`-1`$. Every native generator on seven wires has determinant
-one. Single-qubit determinants are eighth roots raised to $`2^6`$ and
-the two-qubit CNOT determinant is $`-1`$ raised to $`2^5`$.
+**Construction.** After the rotation tables apply $`\zeta_h^f`$ for
+$`\zeta_h=e^{2\pi i/2^h}`$ and $`f=[x=0^n]`$ exactly $`m\bmod 2^h`$ times.
+Complement the logical controls to turn $`f`$ into a conjunction.
+For $`h=0`$ there is nothing to apply. For $`h=1`$ use H on one
+conjunct, an X on that bit controlled by all the others, then H again.
+The controlled X has one spare.
 
-The principal eigenangles of $`F^\dagger V`$ sum to an odd multiple of
-$`\pi`$, so at least one has magnitude at least $`\pi/N`$. Hence
+For $`h=2,3`$ XOR $`f`$ into one unknown bit $`d`$, using another as a
+spare. Apply S or T respectively, undo the XOR and apply the inverse
+phase gate to $`d`$. The phase acquired is
 
 ```math
- \|V-F\|_{\rm op}\ge 2\sin(\pi/256)\gt 1/64 .
+ \zeta_h^{(d\oplus f)-d}=\zeta_h^f\,\zeta_{h-1}^{-df}.
 ```
 
-The last inequality follows from strict concavity of sine on the first
-quadrant. This is a literal-phase obstruction at zero spare wires.
-It suffices for sharpness of the common threshold. It gives no lower
-bound for a phase-insensitive task or for real frames alone.
+Recurse on the conjunction $`df`$ using the remaining $`h-1`$ borrowed
+wires. This cancels exactly the unwanted factor. Undo the complements.
+The basis identity, including all phases, implies the operator identity
+even on a superposition of borrowed values.
+
+**Necessity.** For $`n\ge4`$ every native generator has determinant
+one on $`n+b`$ wires. The single-qubit determinant is an eighth root
+raised to $`2^{n+b-1}`$, and the CNOT determinant is a sign raised to
+$`2^{n+b-2}`$. Thus $`(\det U)^{2^b}=1`$. Even at smaller widths
+$`\det V`$ is an eighth root, so $`\det U`$ always has power-of-two
+order. The entries of $`U`$ come from the circuit since $`V=U\otimes I_b`$,
+hence $`\det U\in\mathbb Q(e^{i\pi/4})`$, a field of degree four.
+A primitive $`2^j`$-th root for $`j\ge1`$ has degree $`2^{j-1}`$,
+by Eisenstein at two after translating $`X^{2^{j-1}}+1`$ by one.
+Consequently the order is at most eight, however many wires one borrows.
+
+Take $`g=h`$ for $`n\ge4`$ and $`g=3`$ otherwise. All allowed logical
+determinants are $`2^g`$-th roots of unity. Set all magnitude angles to
+zero and take the legal target $`F=e^{i\pi/(N2^g)}I_N`$. Its determinant
+lies halfway between neighboring grid points. The principal eigenangles
+of $`F^\dagger U`$ sum to an odd multiple of $`\pi/2^g`$, so at least
+one has magnitude at least $`\pi/(N2^g)`$. If the stated condition
+fails then $`n+g\le L+1`$, also for $`n\lt 4`$. Strict concavity gives
+
+```math
+ \|U-F\|_{\rm op}\ge 2\sin\!\left(\frac{\pi}{2N2^g}\right)
+ \gt 2^{1-n-g}\ge\eta .
+```
+
+**Exact error floor.** More generally, for $`n\ge4`$ let $`\Delta`$ be
+the angular distance of $`\det F`$ to the nearest $`2^h`$-th root of
+unity. Over all allowed finite circuits, without a gate cap,
+
+```math
+ \inf_U \|U-F\|_{\rm op}=2\sin\bigl(\Delta/(2N)\bigr).
+```
+
+The eigenangle argument gives the lower bound. For the reverse inequality
+use successively finer samples and scalar words in Sections 1–3. Each
+real layer has determinant one. Thus the omitted mean for a sampled frame
+has absolute value equal to its determinant distance in radians divided by
+$`N`$. Section 4 restores the chosen grid phase exactly. The sample and
+word errors tend to zero and the distance to the grid is continuous,
+including at ties. The infimum need not be attained. In particular it
+is zero for real frames.
 
 ## 5. Sum the costs at the actual query widths
 
-Use $`M=2^r`$ for one query. If $`B\lt C_0(n+2)`$, use the single logical
-spare identified in Section 2. The [one-spare theorem](https://github.com/GoGoKo699/Borrowed-Qubit-State-Preparation/blob/2ce466285f4e5f46c69b4c006c77a3fa5997fba4/paper/08-counts.md#87-exact-lookup-with-one-borrowed-bit)
-gives the following orders, including the affine cases by adjusting constants.
+Let $`r`$ be the address length of a rotation table and $`M=2^r`$.
+Each arity occurs a bounded number of times. The endpoint splits change
+it by at most one. For a table take $`k=k_s=O(L+\log(n-r+2))`$.
+The suffix XORs occur twice per suffix length. The phase correction
+adds constantly many XORs with at most $`n+2`$ controls. Count these
+Boolean queries with $`k=1`$ in the cost sums.
+
+**Narrow registers.** For $`B\lt C_0(n+2)`$ use the logical spares in
+Section 2 and the designated phase spares in Section 4. By the
+[one-spare bounds](https://github.com/GoGoKo699/Borrowed-Qubit-State-Preparation/blob/2ce466285f4e5f46c69b4c006c77a3fa5997fba4/paper/08-counts.md#87-exact-lookup-with-one-borrowed-bit),
+the costs including the $`O(k)`$ letters are
 
 ```math
- T_r=O(M/(r+1)),\quad S_r=O(M/\log(r+2)),\quad
- D_r=O(M/(r+1)^2).
+ T_r=O(Mk/(r+1)),\quad S_r=O(Mk/\log(r+2)),\quad
+ D_r=O(Mk/(r+1)^2).
 ```
 
-Otherwise reuse the external bank of $`B`$ wires for **every** query,
-including both suffix tests. The absolute $`C_0`$ is chosen as in
-[§8.6](https://github.com/GoGoKo699/Borrowed-Qubit-State-Preparation/blob/2ce466285f4e5f46c69b4c006c77a3fa5997fba4/paper/08-counts.md#86-fitting-a-specified-budget).
-Its indicator size is of order $`\min\{\sqrt M,B\}`$. The two cases of
-that bound give
+Use direct local gates for bounded arity. Here $`W=\Theta(n)`$.
 
-```math
-\begin{aligned}
- T_r&=O(\sqrt M+M/B),\\
- S_r&=O(M/(r+1)+M/\log(B+2)),\\
- D_r&=O(d(n)+M/B^2).
-\end{aligned}
-```
-
-There are $`O(\log(n-r+2))`$ calls at each arity $`r`$. Prefix words have
-$`O(\log(s+2))`$ positions, and each suffix length occurs at only one
-level with two XOR visits. The shifted root and terminal arities change
-only constant multiplicities. Local gates outside the queries cost
-$`O(n\log(n+2))`$ in total.
-
-For each exponential numerator $`2^{\alpha r}`$ above, put $`j=n-r`$.
-On $`r\ge n/2`$ the denominators depending on $`r`$ are comparable to
-their values at $`n`$, and the series
-$`\sum_{j\ge0}2^{-\alpha j}\log(j+2)`$ converges. Smaller arities
-are exponentially cheaper even after polynomial factors. Thus the
-narrow sums are $`O(N/n)`$, $`O(N/\log(n+2))`$ and $`O(N/n^2)`$.
-In this range $`W=\Theta(n)`$. The wide sums are
+**Wide registers.** For $`B\ge C_0(n+2)`$, feasibility gives
+$`L\le n+1`$ and $`k=O(n)`$. Thus the [allocation in §§12.1–12.4](https://github.com/GoGoKo699/Borrowed-Qubit-State-Preparation/blob/2ce466285f4e5f46c69b4c006c77a3fa5997fba4/paper/12-word-lookup.md#124-fitting-the-rotation-words-at-every-width)
+works with a sufficiently large absolute $`C_0`$. Give half the bank to
+queries. Use chunk capacity $`k`$, hence a constant number of chunks.
+A mask query has $`r+O(1)`$ address bits including the lanes and
+$`\Theta(k)`$ target bits including padding. The remaining bank covers
+the core, key, spare and padding. For the suffix and phase XORs use
+banked scalar queries, keeping live controls and targets outside the
+pool. With $`W_r=\min\{B,\sqrt{Mk}\}`$ the resulting bounds are
 
 ```math
 \begin{aligned}
- T&=O(\sqrt N+N/B),\\
- S&=O(N/n+N/\log(B+2)),\\
- D_T&=O(N/B^2+n\log(n+2)d(n)).
+ T_r&=O(k+\sqrt{Mk}+Mk/B),\\
+ S_r&=O(k+Mk/\log(W_r+2)),\\
+ D_r&=O(k+d(n)+Mk/B^2).
 \end{aligned}
 ```
 
-Here $`q=\Theta(B)`$. The local costs fit in these estimates, which give
-the stated bounds. Counting calls at the full $`n`$-bit price at every
-level would lose the geometric saving.
+The scalar root words also fit these bounds. For $`r\ge n/2`$ the
+arity-dependent denominators in both cases are comparable to their
+values at full width. In particular $`\log(W_r+2)=\Theta(\log(W+2))`$
+in the wide case. Sum from the deepest level using
+$`\sum_{j\ge0}2^{-j/2}(1+\log(j+2))\lt \infty`$. For $`r\lt n/2`$ the
+exponential numerators save more than any polynomial loss. The additive
+terms sum to $`O(n(L+\log(n+2)+d(n)))`$, absorbed by both count bounds.
+This gives the three stated estimates on the same circuit.
+
+### Deterministic compilation
+
+Supply $`B`$ capped at $`\lceil\sqrt{NL}\rceil`$, which preserves
+$`h,W`$ and the depth order. Compute all means in turns with $`O(n)`$-bit
+dyadics. For each table use the [shared synthesis net of §12.6](https://github.com/GoGoKo699/Borrowed-Qubit-State-Preparation/blob/2ce466285f4e5f46c69b4c006c77a3fa5997fba4/paper/12-word-lookup.md#126-deterministic-synthesis-time)
+with budget $`2^n`$ for constructing the net, even at short addresses.
+Since $`k_s=O(n)`$, boundedly many refinements give $`O(k_s)`$ letters
+per row in polynomial time after this preparation. Apply the actual
+layout search and native scheduling of §§8.10 and 12.5 separately to
+each arity. For $`B\ge4(n+2)`$ try the full capacity and descending bank
+sizes. If it fails use the scalar method, in which case $`B=O(n)`$.
+The search and scheduling cost $`2^r\,\mathrm{poly}(n)`$ per table,
+including the actual adjoints. The total is $`N\,\mathrm{poly}(n)`$
+bit operations, charging addresses, operands and output. This is an
+algorithmic bound for the layerwise proof.
 
 ## 6. Matching lower bounds for each family
 
-Choose equal magnitudes, with positive signs on even leaves and arbitrary
-signs on odd leaves. The real chart realizes them with earlier angles
-$`\pi/4`$ and final angles $`\pi/4`$ or $`7\pi/4`$. The complex chart
-uses all angles $`\pi/4`$ and phases zero or $`\pi`$. Greedily select
-binary strings of length $`N/2`$, deleting Hamming balls of radius
-$`\lceil N/8\rceil-1`$. Their volumes are at most
-$`2^{(N/2)h_2(1/4)}`$, with $`h_2`$ the binary entropy. This leaves at
-least $`2^{cN}`$ selected strings for an absolute $`c\gt0`$.
-At Hamming distance $`h`$ the state-column overlap is
-$`1-2h/N\in[0,3/4]`$. Their trace distances exceed $`2/64`$.
-Thus even after discarding work a single output density matrix on the
-all-zero input cannot approximate two of these targets.
+One packing works for both charts. Use $`\pi/4`$ up to the last level
+and zero leaf phases. Independently choose each final angle from
+
+```math
+ \{16\eta j:0\le j\lt 2^{L-4}\}.
+```
+
+All angles lie in $`[0,1)`$ radians. For $`m=N/2`$ and alphabet size
+$`a=2^{L-4}`$, greedily delete balls of Hamming radius
+$`\lceil m/4\rceil-1`$. Each ball has at most $`2^m a^{m/4}`$ words,
+so at least $`2^{m(3(L-4)/4-1)}\ge2^{NL/24}`$ words are selected.
+The first-column overlap is an average of cosines of the angle differences.
+It lies between zero and $`1-(1-\cos(16\eta))/4`$. Thus the trace
+distance is at least $`\sin(8\eta)/\sqrt2>2\eta`$. One output density
+matrix on the all-zero input, even after discarding work, covers at most
+one word. This also proves the $`\Omega(NL)`$ worst-case description bound.
 
 Apply the [Pauli records of §8.9](https://github.com/GoGoKo699/Borrowed-Qubit-State-Preparation/blob/2ce466285f4e5f46c69b4c006c77a3fa5997fba4/paper/08-counts.md#89-a-common-hard-target-across-budgets)
-to that input. Only the record lengths are needed. The packing here
-replaces the complex Haar measure argument there.
+to that input. Moving Cliffords to the end, record the signed rotation
+Paulis and the inverse images of the $`2n`$ output generators. This costs
+$`O(q(T+2n))`$ bits. At unrestricted width, pairwise commutation, the
+kernel of the X masks and the phases of its basis products cost
+$`O((T+2n)^2)`$ bits. An elementary word costs
+$`O((S+1)\log(2+\min\{q,n+2S\}))`$ bits after relabeling helpers by first use.
 
-* Move Cliffords to the end. Record the signed rotation Paulis and
-  the inverse images of the $`2n`$ output generators. These determine
-  the output density matrix with $`O(q(T+2n))`$ bits. Alternatively
-  record pairwise commutation, a basis of the kernel of the X masks
-  and the phases of those basis products on zero. These determine
-  every ordered product expectation in $`O((T+2n)^2)`$ bits at any width.
-  Comparing the shorter description to $`cN`$ forces worst-case
-  $`T=\Omega(N/W)`$, since $`n=o(\sqrt N)`$.
-* For at most $`S`$ gates relabel auxiliary wires by first use. At most
-  $`2S`$ are touched. The description takes
-  $`O((S+1)\log(2+\min\{q,n+2S\}))`$ bits. When $`q\le\sqrt N`$ use
-  the $`q`$ cap. Otherwise assume $`S\le N`$ since larger sizes already
-  suffice for the lower bound. Then the logarithm is $`O(n)`$.
-  This yields worst-case $`S=\Omega(N/\log(W+2))`$.
-
-These are asymptotic bounds with absolute constants. Finally
-$`T\le qD_T`$ gives the matching worst-case depth for $`B=0`$.
-At square-root width it leaves the [depth question](OPEN_PROBLEM.md) open.
+For $`q\le\sqrt{NL}`$ use the width bounds, and for all larger widths
+use the two width-independent records, taking $`S\le NL`$ without loss
+in counting short words. With sufficiently small absolute constants,
+each count below its claimed order gives a record shorter than $`NL/48`$ bits for
+large $`n`$. A union over both counts, the at most $`\sqrt{NL}`$
+narrow widths and one unrestricted class leaves a common hard frame
+at each precision for **all** feasible budgets. Finally $`T\le qD_T`$
+gives the matching depth range. At square-root width and fixed accuracy
+the [optimal depth](OPEN_PROBLEM.md) remains open.

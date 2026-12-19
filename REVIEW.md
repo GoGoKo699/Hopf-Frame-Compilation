@@ -71,7 +71,7 @@ $`|0^n\rangle|\omega\rangle`$, where $`|\omega\rangle`$ is an arbitrary
 joint state of the borrowed qubits and reference. The output is within
 $`1/64`$ in vector norm of $`J_1(|\psi\rangle|\omega\rangle)`$.
 This restriction adds no gates or wires. For certified amplitudes the
-[finite-precision reduction](manuscript/PUBLICATION_SCOPE.md#theorem-2)
+[finite-precision reduction](manuscript/PUBLICATION_SCOPE.md#theorem-1)
 splits the error budget between choosing the angles and compiling the
 frame, avoiding an exact zero test.
 
@@ -312,10 +312,11 @@ proof gives no sublogarithmic T-depth guarantee.
 
 ## 9. Discussion
 
-The [zero-clean frame construction](docs/ZERO_CLEAN_FRAMES.md) returns
-every borrowed wire exactly and attains both optimal counts at every
-budget for $`n\ge8`$. It pays for a separate rotation table at each
-level. Theorem 2 uses one initialized helper to avoid this sequential cost.
+The [zero-clean frame construction](docs/ZERO_CLEAN_FRAMES.md) processes
+the levels sequentially. With exact borrowed return, each of the first
+three borrowed wires halves the spacing of attainable determinant phases.
+Further wires can reduce the counts but cannot refine that spacing.
+Theorem 2 uses a different return guarantee and one initialized helper.
 
 Can the T-depth be bounded by a constant with these simultaneous
 resources? The question remains open for state preparation and for

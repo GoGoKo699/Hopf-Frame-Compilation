@@ -35,8 +35,9 @@ also covers the supporting results A–D and their separate contracts.
 The [zero-clean proof](ZERO_CLEAN_FRAMES.md) has a
 [separate test module](../tests/test_zero_clean_frames.py). It compares
 the full layer product with the recursive marker construction and checks
-off-axis perturbations, cancellation, phase rounding, sign choices and
-a native letter with an arbitrary spare. Run
+off-axis perturbations, cancellation, quantized inputs and phase ties.
+It checks the exact recursive phase on all borrowed values and the
+packing at several precisions. Run
 `python -m unittest tests.test_zero_clean_frames`. The query costs,
 entropy bounds and determinant obstruction are analytic.
 
