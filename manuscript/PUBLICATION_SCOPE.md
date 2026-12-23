@@ -14,7 +14,8 @@ optimal in the worst case. Its proof uses the word lookup behind
 Theorem 3. Theorem 1 follows by restricting the input to one column.
 The numbering is stable across editions.
 
-The [separate zero-clean theorem](#complete-frames-without-initialized-helpers)
+The [fixed-precision corollary](../docs/JOINT_RETURN_FRAMES.md) removes
+the initialized helper for both families. The [separate layerwise theorem](#complete-frames-without-initialized-helpers)
 determines when exact borrowed return is possible at each precision.
 The [supporting results](#supporting-results) retain the separate exact and
 variable-precision guarantees under their original labels A–D.
@@ -57,6 +58,24 @@ entangled borrowed inputs, clean leakage and joint work return. The
 fix all marker columns even at singular coordinates. Both gate counts
 are worst-case optimal for each family.
 
+**Corollary with zero initialized helpers.** For every fixed integer
+$`L\ge6`$, both families admit a circuit on the data and $`b=O_L(\sqrt N)`$
+arbitrary borrowed qubits alone, with
+
+```math
+\begin{aligned}
+\|\widehat W-W\otimes I_b\|_{\rm op}&\lt 2^{-L},\\
+T&=O_L(\sqrt N),\\
+G+T&=O_L(N/n),\qquad D_T=O_L(d(n)).
+\end{aligned}
+```
+
+The [proof](../docs/JOINT_RETURN_FRAMES.md) uses the fixed-precision
+one-helper transfer inside two conjugations per stage on trailing data bits.
+It adds the leaf phases by modular addition on an arbitrary borrowed word.
+Both count lower bounds persist since the one-helper model allows
+leaving its helper untouched.
+
 <a id="theorem-1"></a>
 
 ### Theorem 1. Arbitrary quantum state preparation
@@ -92,6 +111,9 @@ amplitude subvectors. A zero parent allows any continuation. Leaf phases
 supply the complex arguments, with any phase at zero leaves. This gives
 $`W|0^n\rangle=|\psi\rangle`$. Restrict the operator estimate to that
 input and tensor with the identity on the reference.
+
+The same restriction applied to the corollary removes the clean qubit
+from both sides of the estimate, with the same asymptotic bounds.
 
 Given certified amplitudes, one can avoid deciding exact zeros.
 Enumerate a dense set of rational angle and phase tuples. At step $`k`$,
@@ -182,8 +204,9 @@ D_T&=O(NL/q^2+n(L+\log_2(n+2)+d(n))).
 The [layerwise construction](../docs/ZERO_CLEAN_FRAMES.md) has optimal
 worst-case counts at every feasible budget, and optimal depth whenever
 $`NL/q^2=\Omega(n(L+\log(n+2)+d(n)))`$. Its finite input and
-classical time bounds apply only to that construction. For sublogarithmic
-T-depth at fixed accuracy use Theorem 2 under its own workspace contract.
+classical time bounds apply only to that construction. The [sublogarithmic
+corollary](../docs/JOINT_RETURN_FRAMES.md) allows joint return error and
+therefore has no such determinant threshold.
 
 <a id="four-principal-results"></a>
 

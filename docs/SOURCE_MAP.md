@@ -11,7 +11,12 @@ The [paper](../manuscript/README.md) uses three main results. The
 | 1. Arbitrary states | [First-column reduction](../REVIEW.md#3-from-state-preparation-to-hopf-frames) and [count lower bounds](../manuscript/PUBLICATION_SCOPE.md#proof-of-the-main-results) | The Hopf chart supplies the amplitudes. [Gosset, Kothari and Wu, Theorem 4.1](https://arxiv.org/pdf/2411.04790v3) bounds the T-count even after discarding work. |
 | 3. Exact lookup | [Relative labels](../research/depth/RELATIVE_CLOCK_EXTRACTION.md), [signed clocks](../research/depth/SIGNED_CLOCK_ALIGNMENT.md) and [recursive shifts](../research/depth/SHIFTED_KEY_ROUTING.md) | The [bilinear allocation](../research/depth/PARALLEL_BILINEAR_WORD_QUERY.md) converts indicators into word queries. The Boolean theorem takes one output bit. |
 
-The [zero-clean frame theorem](ZERO_CLEAN_FRAMES.md) imports the
+The [joint-return corollary](JOINT_RETURN_FRAMES.md) uses the local
+fixed-precision transfer and exact lookup. Its real-layer cancellation
+originated in the [live update construction](https://github.com/GoGoKo699/Hopf-Coherent-Updates/blob/46e02e31d6e2a8970e8a7c52e50b2d0d59bbec3c/science/gates.md#real-traversals-without-initialized-helpers).
+The proof here also handles arbitrary leaf phases.
+
+The [exact-return frame theorem](ZERO_CLEAN_FRAMES.md) imports the
 [scalar query and counting results](https://github.com/GoGoKo699/Borrowed-Qubit-State-Preparation/blob/2ce466285f4e5f46c69b4c006c77a3fa5997fba4/paper/08-counts.md),
 [word queries and scheduling](https://github.com/GoGoKo699/Borrowed-Qubit-State-Preparation/blob/2ce466285f4e5f46c69b4c006c77a3fa5997fba4/paper/12-word-lookup.md)
 and [rotation synthesis](https://github.com/GoGoKo699/Borrowed-Qubit-State-Preparation/blob/2ce466285f4e5f46c69b4c006c77a3fa5997fba4/paper/11-rotations.md)

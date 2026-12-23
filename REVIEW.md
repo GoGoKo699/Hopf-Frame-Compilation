@@ -34,13 +34,12 @@ for the specified target.
 
 | Theorem | Task | Clean ancillas | Borrowed qubits | T gates | T-depth |
 |---|---|---:|---:|---:|---:|
-| 2 | Implement a complete real or phase-dressed complex magnitude frame | 1 | $`O(\sqrt N)`$ | $`O(\sqrt N)`$ | $`O(d(n))`$ |
-| 1 | Prepare an arbitrary complex pure state | 1 | $`O(\sqrt N)`$ | $`O(\sqrt N)`$ | $`O(d(n))`$ |
+| 2 | Implement a complete real or phase-dressed complex magnitude frame | 0 | $`O(\sqrt N)`$ | $`O(\sqrt N)`$ | $`O(d(n))`$ |
+| 1 | Prepare an arbitrary complex pure state | 0 | $`O(\sqrt N)`$ | $`O(\sqrt N)`$ | $`O(d(n))`$ |
 | 3 | XOR one prescribed Boolean table entry into an arbitrary target | 0 | $`O(\sqrt N)`$ | $`O(\sqrt N)`$ | $`O(d(n))`$ |
 
-Theorems 1 and 2 use $`O(N/n)`$ elementary gates in total. Their error
-limit of $`1/64`$ includes the joint return of the clean and borrowed
-qubits. Theorem 3 is exact, including workspace return and literal phase.
+Rows 1 and 2 include the [helper-removal corollary](docs/JOINT_RETURN_FRAMES.md).
+They use $`O(N/n)`$ total gates. The error $`1/64`$ includes borrowed return. Theorem 3 is exact, including workspace return and literal phase.
 
 <a id="1-why-the-complete-operator-is-the-target"></a>
 
@@ -293,6 +292,13 @@ G=O\!\left(\frac{q^2+qt}{\log_2(q+2)}\right).
 Here $`q=\Theta(\sqrt N)`$ and $`t=O(\sqrt N)`$, so $`G+t=O(N/n)`$.
 This finishes Theorem 2 and hence Theorem 1.
 
+**Removing the helper.** The [fixed-precision reduction](docs/JOINT_RETURN_FRAMES.md)
+uses trailing data bits as a clock. Adjacent clock positions cancel all
+but one layer, and a sign reverses that layer off the zero suffix.
+Only two such stages are needed before finishing the short remaining
+tree directly. A borrowed modular register supplies the leaf phases.
+Resynthesis applies to the resulting full circuit as well.
+
 **Why both counts are sharp.** Fix borrowed inputs to zero. The
 [Gosset–Kothari–Wu state lower bound](https://arxiv.org/abs/2411.04790)
 applies after tracing out work, giving $`\Omega(\sqrt N)`$ T gates.
@@ -316,7 +322,7 @@ The [zero-clean frame construction](docs/ZERO_CLEAN_FRAMES.md) processes
 the levels sequentially. With exact borrowed return, each of the first
 three borrowed wires halves the spacing of attainable determinant phases.
 Further wires can reduce the counts but cannot refine that spacing.
-Theorem 2 uses a different return guarantee and one initialized helper.
+The fast circuit allows joint return error.
 
 Can the T-depth be bounded by a constant with these simultaneous
 resources? The question remains open for state preparation and for

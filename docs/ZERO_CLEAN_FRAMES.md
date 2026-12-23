@@ -57,9 +57,9 @@ $`O(NL)`$ input bits and $`N\,\mathrm{poly}(n)`$ classical bit operations
 under the sampling guarantee in Section 3.
 
 The price is a sequential pass over the levels. At fixed accuracy and
-square-root width [Theorem 2](../manuscript/PUBLICATION_SCOPE.md#theorem-2)
-achieves sublogarithmic depth using one clean qubit and a joint error
-guarantee. Its proof is independent of this result.
+square-root width, [sublogarithmic depth](JOINT_RETURN_FRAMES.md) also
+uses zero initialized helpers if the joint error can include borrowed
+return. That proof is independent of the exact factorization here.
 
 ## 1. Two ingredients that act on arbitrary inputs
 

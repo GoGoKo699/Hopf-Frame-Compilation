@@ -32,7 +32,12 @@ also covers the supporting results A–D and their separate contracts.
 | 1. State preparation | [Restrict the complete frame to its first column](../REVIEW.md#3-from-state-preparation-to-hopf-frames). The joint vector error includes return of all work. | The [frame tests](../tests/test_frames.py) include the three-qubit example with a trivial state column and a complex right subtree. The [walkthrough](../scripts/reviewer_walkthrough.py) checks the marker convention. The general restriction and count lower bounds are analytic. |
 | 3. Exact lookup | [Align signed clocks](../research/depth/SIGNED_CLOCK_ALIGNMENT.md), [recurse on shorter keys](../research/depth/SHIFTED_KEY_ROUTING.md) and use the [word allocation](../research/depth/PARALLEL_BILINEAR_WORD_QUERY.md). | [Indicator replays](../scripts/certificates/indicator_transfer/README.md) check extraction, phase correction, key selection and alignment. The all-size recurrence and volume bounds are analytic. |
 
-The [zero-clean proof](ZERO_CLEAN_FRAMES.md) has a
+The [joint-return corollary](JOINT_RETURN_FRAMES.md) has [operator checks](../tests/test_joint_return_frames.py)
+for nonzero clock sectors, helper leakage, selected digits and literal
+leaf phases. Run `python -m unittest tests.test_joint_return_frames`.
+The tests model completed queries and one-helper circuits.
+
+The [exact-return proof](ZERO_CLEAN_FRAMES.md) has a
 [separate test module](../tests/test_zero_clean_frames.py). It compares
 the full layer product with the recursive marker construction and checks
 off-axis perturbations, cancellation, quantized inputs and phase ties.

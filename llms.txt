@@ -6,13 +6,13 @@ Canonical repository: https://github.com/GoGoKo699/Hopf-Frame-Compilation
 
 ## Three main theorems
 
-Write N = 2^n. In Theorems 1 and 2 a single measurement-free Clifford+T circuit for each target uses one clean ancilla, O(sqrt(N)) borrowed qubits, O(sqrt(N)) T gates, O(N/n) total elementary gates and 2^{O(sqrt(log log(n+4)))} T-depth. Work return is included in the joint error. Optimal T-depth remains open.
+For N = 2^n, the [fixed-precision corollary](https://raw.githubusercontent.com/GoGoKo699/Hopf-Frame-Compilation/main/docs/JOINT_RETURN_FRAMES.md) gives both tasks with zero initialized helpers, O(sqrt(N)) borrowed qubits, O(sqrt(N)) T gates, O(N/n) total elementary gates and 2^{O(sqrt(log log(n+4)))} T-depth. Work return is included in the joint error. Optimal T-depth remains open.
 
-- Theorem 2. [Complete Hopf frames](https://raw.githubusercontent.com/GoGoKo699/Hopf-Frame-Compilation/main/manuscript/PUBLICATION_SCOPE.md#theorem-2). Full operator guarantee for real and phase-dressed complex magnitude frames. [Query transfer](https://raw.githubusercontent.com/GoGoKo699/Hopf-Frame-Compilation/main/research/depth/QUERY_DEPTH_FRAME_TRANSFER.md) uses the full word lookup below. The seven-layer worst-case lower bound is for complete frames with one clean ancilla, for sufficiently large n.
+- Theorem 2. [Complete Hopf frames](https://raw.githubusercontent.com/GoGoKo699/Hopf-Frame-Compilation/main/manuscript/PUBLICATION_SCOPE.md#theorem-2). Full operator guarantee for real and phase-dressed complex magnitude frames. [Query transfer](https://raw.githubusercontent.com/GoGoKo699/Hopf-Frame-Compilation/main/research/depth/QUERY_DEPTH_FRAME_TRANSFER.md) uses the full word lookup below. For large n, some frames need seven layers or more even with one clean ancilla.
 - Theorem 1. [Arbitrary quantum state preparation](https://raw.githubusercontent.com/GoGoKo699/Hopf-Frame-Compilation/main/manuscript/PUBLICATION_SCOPE.md#theorem-1). Joint vector error includes an arbitrary borrowed register and any reference. [First-column reduction](https://raw.githubusercontent.com/GoGoKo699/Hopf-Frame-Compilation/main/REVIEW.md#3-from-state-preparation-to-hopf-frames).
 - Theorem 3. [Exact Boolean lookup](https://raw.githubusercontent.com/GoGoKo699/Hopf-Frame-Compilation/main/manuscript/PUBLICATION_SCOPE.md#theorem-3). Zero initialized ancillas, O(sqrt(N)) borrowed qubits and T gates, same depth order, exact return. [Bilinear word allocation](https://raw.githubusercontent.com/GoGoKo699/Hopf-Frame-Compilation/main/research/depth/PARALLEL_BILINEAR_WORD_QUERY.md#4-an-allocation-at-every-sufficient-dirty-width) covers all output lengths and sufficient widths.
 
-- [Complete frames without initialized helpers](https://raw.githubusercontent.com/GoGoKo699/Hopf-Frame-Compilation/main/docs/ZERO_CLEAN_FRAMES.md). Error 2^{-L}, integer L >= 6, exact borrowed return. Every phase-dressed frame is feasible iff n+min(B,3) >= L+2. Both families then have optimal worst-case T-count Theta(NL/W) and size Theta(NL/log(W+2)), W = min(n+B,sqrt(NL)). Layerwise construction with O(NL) input bits and N poly(n) classical time.
+- [Exact return, zero initialized helpers](https://raw.githubusercontent.com/GoGoKo699/Hopf-Frame-Compilation/main/docs/ZERO_CLEAN_FRAMES.md). Error 2^{-L}, integer L >= 6. Every phase-dressed frame is feasible iff n+min(B,3) >= L+2. Both families then have optimal worst-case T-count Theta(NL/W) and size Theta(NL/log(W+2)), W = min(n+B,sqrt(NL)). Layerwise construction with O(NL) input bits and N poly(n) classical time.
 - [The Cost of Initialization in Quantum State Preparation](https://github.com/GoGoKo699/Borrowed-Qubit-State-Preparation). Direct state preparation, exact borrowed return, variable precision and the initialization depth separation. Both papers use signed clocks.
 
 ## Hopf-independent Clifford+T results
@@ -25,7 +25,7 @@ Write N = 2^n. In Theorems 1 and 2 a single measurement-free Clifford+T circuit 
 
 ## Start by task
 
-- [Nine-section walkthrough](https://raw.githubusercontent.com/GoGoKo699/Hopf-Frame-Compilation/main/REVIEW.md) and [proof map](https://raw.githubusercontent.com/GoGoKo699/Hopf-Frame-Compilation/main/docs/README.md#proof-chapters) lead to proof chapters. The [publication scope](https://raw.githubusercontent.com/GoGoKo699/Hopf-Frame-Compilation/main/manuscript/PUBLICATION_SCOPE.md#supporting-results) retains supporting results A–D on exact compilation, precision, clean and dirty width, and simultaneous count and depth.
+- [Nine-section walkthrough](https://raw.githubusercontent.com/GoGoKo699/Hopf-Frame-Compilation/main/REVIEW.md) and [proof map](https://raw.githubusercontent.com/GoGoKo699/Hopf-Frame-Compilation/main/docs/README.md#proof-chapters) accompany the [publication scope](https://raw.githubusercontent.com/GoGoKo699/Hopf-Frame-Compilation/main/manuscript/PUBLICATION_SCOPE.md#supporting-results) for supporting results A–D.
 
 ## Complete-frame results and open question
 

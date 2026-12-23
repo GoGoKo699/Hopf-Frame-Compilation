@@ -20,12 +20,13 @@ gate count. Write $`N=2^n`$. The same circuit achieves all five bounds.
 | Native T-depth | $`2^{O(\sqrt{\log\log(n+4)})}=(\log n)^{o(1)}`$ |
 | T gates, including inverses | $`O(\sqrt N)`$ |
 | Total elementary gates, including Cliffords | $`O(N/n)`$ |
-| Initialized ancillas | One |
+| Initialized ancillas | [Zero](docs/JOINT_RETURN_FRAMES.md) |
 | Borrowed qubits | $`O(\sqrt N)`$ |
 
 T-depth counts parallel layers of T or inverse-T gates with arbitrary
 Clifford circuits between them. Those Cliffords count toward total size.
-The optimal T-depth remains open.
+Borrowed qubits may start entangled with a reference. Their return is
+included in the operator error. The optimal T-depth remains open.
 
 [Read the nine sections](REVIEW.md) · [Theorem statements](manuscript/PUBLICATION_SCOPE.md) · [Paper structure](manuscript/README.md) · [Proof map](docs/README.md) · [Verification](docs/VERIFICATION.md)
 
@@ -64,6 +65,7 @@ phase-dressed family. Then
 The supplied parameters fix these columns even at a singular chart.
 The gate-count comparison with state preparation is a worst-case statement.
 
+The proof first compiles with one initialized helper, then removes it.
 For every prescribed real frame or phase-dressed complex magnitude frame
 $`W=D_{\rm ph}W_{\mathbb R}`$, the circuit $`V`$ obeys
 
@@ -74,7 +76,14 @@ $`W=D_{\rm ph}W_{\mathbb R}`$, the circuit $`V`$ obeys
 Here $`J_1`$ appends the clean zero qubit and $`b`$ counts borrowed qubits.
 The guarantee covers every logical input and superposition, literal phases,
 leakage and joint work return, including entanglement with a reference.
-Restricting the input to $`|0^n\rangle`$ proves Theorem 1.
+The [fixed-precision corollary](docs/JOINT_RETURN_FRAMES.md) uses trailing
+data bits to remove the helper. Its guarantee on the full space is
+
+```math
+ \|\widehat W-W\otimes I_b\|_{\rm op}\lt 1/64.
+```
+
+Restricting either construction to $`|0^n\rangle`$ gives state preparation.
 
 [Frame definition](docs/HOPF_INTERFACE.md) · [Full statement](manuscript/PUBLICATION_SCOPE.md#theorem-2) · [From queries to frames](research/depth/QUERY_DEPTH_FRAME_TRANSFER.md)
 
@@ -83,12 +92,13 @@ Restricting the input to $`|0^n\rangle`$ proves Theorem 1.
 **First-column corollary of Theorem 2.**
 
 Every complex $`n`$-qubit pure state $`|\psi\rangle`$ can be prepared
-from an all-zero system register with the resources above. For every
+from an all-zero system register. For every
 joint state $`|\chi\rangle`$ of the borrowed register and an external
-reference, the output is within vector norm $`1/64`$ of
+reference, the circuit with no initialized helper comes within vector
+norm $`1/64`$ of
 
 ```math
- |\psi\rangle\,|0\rangle_{\rm clean}\,|\chi\rangle .
+ |\psi\rangle\,|\chi\rangle .
 ```
 
 This single error bound includes the return of all workspace. To see
@@ -146,10 +156,14 @@ and may be expensive. The bounds concern quantum circuits.
 <a id="two-clean-count-theorem-and-remaining-depth-gap"></a>
 <a id="one-clean-count-frontier-and-remaining-depth-gap"></a>
 
-## What if no helpers start at zero?
+<a id="what-if-no-helpers-start-at-zero"></a>
 
-With exact borrowed return and no initialized helpers, the determinant
-limits the phase we can implement. At error $`1/64`$ the
+## What changes if borrowed qubits must return exactly?
+
+The fast circuit above approximates the frame and the borrowed identity
+jointly. Requiring the circuit to factor **exactly** as $`U\otimes I_b`$
+leaves only the logical approximation error. With zero initialized helpers,
+the determinant limits the phase we can implement. At error $`1/64`$ the
 [sharp minimum](docs/ZERO_CLEAN_FRAMES.md) for the phase-dressed family is
 
 | Logical qubits | 8 or more | 7 | 6 | 5 | 4 or fewer |
@@ -162,15 +176,14 @@ both families attain optimal worst-case counts of $`\Theta(NL/W)`$ T
 gates and $`\Theta(NL/\log_2(W+2))`$ total gates with
 $`W=\min\{n+B,\sqrt{NL}\}`$. The [layerwise compiler](docs/ZERO_CLEAN_FRAMES.md#deterministic-compilation)
 takes $`O(NL)`$ input bits and $`N\,\mathrm{poly}(n)`$ classical bit
-operations. It processes levels sequentially. Theorem 2 uses one clean
-qubit for its sublogarithmic T-depth.
+operations. It processes levels sequentially.
 
 ## Can the T-depth be constant?
 
 The question is open for complete frames under the simultaneous bounds
 of Theorem 2. It is also open for its state corollary. For sufficiently large $`n`$, some real
 and phase-dressed frames require [at least seven T layers](research/depth/REAL_PAIRED_LIFT_REJECTION.md)
-with one clean qubit at error $`1/64`$. This lower bound concerns the
+with at most one clean qubit at error $`1/64`$. This lower bound concerns the
 complete operator. A first-column preparation may use a different completion.
 See the [depth frontier](docs/OPEN_PROBLEM.md#current-status).
 

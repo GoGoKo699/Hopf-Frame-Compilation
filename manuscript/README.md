@@ -15,7 +15,7 @@ used for gradient readout. We compile every prescribed real or phase-dressed
 complex magnitude frame to operator error $`1/64`$ in
 $`2^{O(\sqrt{\log\log(n+4)})}`$ native T layers. With $`N=2^n`$ the
 same measurement-free circuit uses $`O(\sqrt N)`$ T gates and $`O(N/n)`$
-elementary gates, both worst-case optimal. It uses one initialized helper
+elementary gates, both worst-case optimal. It uses no initialized helpers
 and $`O(\sqrt N)`$ borrowed qubits. The error includes all workspace.
 Exact lookup by relative clock readings supplies the depth improvement.
 Arbitrary state preparation follows by selecting the first column.
@@ -56,7 +56,7 @@ The [word-query interface](../research/depth/QUERY_DEPTH_FRAME_TRANSFER.md#1-a-p
 
 ### 7. [From coherent lookup to complete frames](../REVIEW.md#7-from-coherent-lookup-to-complete-frames)
 
-The [frame transfer](../research/depth/QUERY_DEPTH_FRAME_TRANSFER.md) accounts for selectors, the terminal table and reuse of the clean flag.
+The [frame transfer](../research/depth/QUERY_DEPTH_FRAME_TRANSFER.md) accounts for selectors, the terminal table and reuse of the clean flag. The [fixed-precision corollary](../docs/JOINT_RETURN_FRAMES.md) removes this flag using the trailing data bits.
 
 ### 8. [Simultaneously optimal gate counts](../REVIEW.md#8-simultaneously-optimal-gate-counts)
 
