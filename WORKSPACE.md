@@ -22,6 +22,10 @@ output lengths and widths. After Clifford resynthesis, restrict the
 complete operator to its state column. Only the query promises exact
 workspace return among the three theorems.
 
+For [zero initialized helpers at fixed precision](docs/JOINT_RETURN_FRAMES.md),
+check cancellation on all suffixes and literal phases on every borrowed
+word. The error includes the joint return of the borrowed register.
+
 For the [separate exact-return result](docs/ZERO_CLEAN_FRAMES.md),
 check the determinant restriction, recursive leaf phase and variable
 table widths against the [finite tests](tests/test_zero_clean_frames.py).
@@ -43,7 +47,7 @@ registers with only the address shared.
 
 ## Destination and strongest established statements
 
-For $`N=2^n`$, with one clean qubit and full error at most $`1/64`$,
+For $`N=2^n`$, with no initialized helpers and full error at most $`1/64`$,
 both prescribed families have a single native circuit with
 
 ```math

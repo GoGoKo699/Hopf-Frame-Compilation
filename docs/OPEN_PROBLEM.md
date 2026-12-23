@@ -10,16 +10,16 @@
 [Theorems and supporting results](../manuscript/PUBLICATION_SCOPE.md) · [Proof map](README.md#proof-chapters) · [Research catalogue](../research/README.md) · [Continuing workspace](../WORKSPACE.md)
 
 **Can every prescribed Hopf frame be compiled in constant T-depth? Can an arbitrary state be prepared in constant T-depth?**
-Both questions remain open at error $`1/64`$ with one clean ancilla, $`O(\sqrt N)`$ borrowed qubits, $`O(\sqrt N)`$ T gates and $`O(N/n)`$ total elementary gates, where $`N=2^n`$.
+Both questions remain open at error $`1/64`$ with zero or one clean ancilla, $`O(\sqrt N)`$ borrowed qubits, $`O(\sqrt N)`$ T gates and $`O(N/n)`$ total elementary gates, where $`N=2^n`$.
 
 ## Current status
 
 | Target | Established native T-depth and scope |
 |---|---|
-| Theorem 2 · Complete frames | The [recursive signed-clock construction](../research/depth/SHIFTED_KEY_ROUTING.md) gives $`2^{O(\sqrt{\log\log(n+4)})}`$ depth for both families. The [seven-layer worst-case lower bound](#constant-depth-frontier) holds for sufficiently large $`n`$ with one clean ancilla, even at arbitrary finite dirty width and gate counts. The bound is independent of system size. |
+| Theorem 2 · Complete frames | The [recursive signed-clock construction](../research/depth/SHIFTED_KEY_ROUTING.md) gives $`2^{O(\sqrt{\log\log(n+4)})}`$ depth for both families. [Removing the helper](JOINT_RETURN_FRAMES.md) preserves these orders under joint return error. The [seven-layer worst-case lower bound](#constant-depth-frontier) holds for sufficiently large $`n`$ with one clean ancilla, even at arbitrary finite dirty width and gate counts. The bound is independent of system size. |
 | Theorem 1 · Arbitrary pure states | $`2^{O(\sqrt{\log\log(n+4)})}=o(\log n)`$. Restrict a [phase-dressed frame](HOPF_INTERFACE.md#6-phase-dressed-complex-magnitude-frame) to the zero system input. The error includes joint work return. A state preparer may choose any completion, so the frame lower bound does not transfer. |
 | Theorem 3 · Exact Boolean lookup | [Relative clock readout](../research/depth/RELATIVE_CLOCK_WINDOWS.md) and [alignment](../research/depth/SIGNED_CLOCK_ALIGNMENT.md) enable a [general word query](#exact-word-queries-and-frame-depth) with zero clean ancillas and exact return. For one output bit, $`O(\sqrt N)`$ borrowed qubits and T gates suffice at the same depth bound. The frame construction uses multiple output lengths and widths. |
-| [Zero-clean complete frames](ZERO_CLEAN_FRAMES.md) | For integer $`L\ge6`$, exact borrowed return and error $`2^{-L}`$, the sharp phase-dressed condition is $`n+\min\{B,3\}\ge L+2`$. Both counts are optimal in that range. Depth matches $`\Theta(NL/(n+B)^2)`$ when the width term dominates. |
+| [Exact borrowed return](ZERO_CLEAN_FRAMES.md) | For integer $`L\ge6`$, exact borrowed return and error $`2^{-L}`$, the sharp phase-dressed condition is $`n+\min\{B,3\}\ge L+2`$. Both counts are optimal in that range. Depth matches $`\Theta(NL/(n+B)^2)`$ when the width term dominates. |
 | Gate counts | [Clifford resynthesis](../research/depth/CLIFFORD_COUNT_AT_SQUARE_ROOT_WIDTH.md) gives the sharp worst-case gate counts for Theorems 1 and 2 without increasing T-depth. The optimal depth order remains open for both. |
 
 ### Complete-frame contract and precision tradeoffs
