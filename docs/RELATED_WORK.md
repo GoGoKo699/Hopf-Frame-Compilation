@@ -33,9 +33,13 @@ Ruge Lin, [The Cost of Initialization in Quantum State Preparation](https://gith
 develops a direct construction for a single vector. The output wires
 start at zero, and the circuit can choose the remaining columns.
 The paper obtains exact borrowed return and determines both optimal
-gate counts across workspace and precision. Its depth separation uses
-growing precision. It leaves the fixed-accuracy, borrowed-only
-constant-depth question open.
+gate counts across workspace and precision. Initialization can reduce
+T-depth even at [fixed error](https://github.com/GoGoKo699/Borrowed-Qubit-State-Preparation/blob/main/paper/02-results.md#28-initialization-at-fixed-accuracy).
+At $`1/64`$, typical homogeneous cubic phase states take one T layer
+with initialized helpers and four with borrowed helpers alone. Under
+shared near-minimal Hadamard and T budgets, borrowed depth grows linearly in $`n`$. These
+target-specific bounds leave open whether constant T-depth suffices
+for every state at the general worst-case counts and square-root width.
 
 The two proofs share signed-clock extraction, alignment and recursive
 routing. The [companion provenance map](https://github.com/GoGoKo699/Borrowed-Qubit-State-Preparation/blob/2ce466285f4e5f46c69b4c006c77a3fa5997fba4/PROVENANCE.md)

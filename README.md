@@ -224,6 +224,10 @@ shows how changing the other columns changes the decoded gradient.
 use the actual compiled circuit and adjoint. The [state-based supplement](supplements/state_based_qbp/README.md)
 changes the decoder and has a separate guarantee.
 
+Here the compiler receives the angles. When an objective determines the
+new angles and keeps them hidden, [Hopf Coherent Updates](https://github.com/GoGoKo699/Hopf-Coherent-Updates/blob/main/science/next-qbp.md)
+asks how many objective calls the next gradient readout needs.
+
 ## Evidence and reproduction
 
 The results are analytic. [Finite checks](docs/VERIFICATION.md) exercise

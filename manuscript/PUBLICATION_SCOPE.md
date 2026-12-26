@@ -16,7 +16,9 @@ The numbering is stable across editions.
 
 The [fixed-precision corollary](../docs/JOINT_RETURN_FRAMES.md) removes
 the initialized helper for both families. The [separate layerwise theorem](#complete-frames-without-initialized-helpers)
-determines when exact borrowed return is possible at each precision.
+determines when every phase-dressed frame admits exact borrowed return.
+The same condition suffices for the real family. Necessity for real
+frames alone does not follow from the determinant argument.
 The [supporting results](#supporting-results) retain the separate exact and
 variable-precision guarantees under their original labels A–D.
 

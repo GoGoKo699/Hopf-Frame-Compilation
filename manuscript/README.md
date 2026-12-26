@@ -21,8 +21,9 @@ Exact lookup by relative clock readings supplies the depth improvement.
 Arbitrary state preparation follows by selecting the first column.
 
 With no initialized helpers and exact borrowed return, the determinant
-sets a sharp precision threshold. A separate construction attains both
-optimal counts throughout the feasible range by processing levels in order.
+sets a sharp precision threshold for compiling every phase-dressed frame.
+Throughout that range a separate layerwise construction attains both
+optimal counts for real and phase-dressed frames.
 
 ## Paper order
 
