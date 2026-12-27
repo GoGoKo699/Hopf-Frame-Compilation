@@ -29,17 +29,18 @@ precision state. The bounds concern quantum resources. The classical
 searches terminate for certified input data and can be very expensive.
 
 Write $`d(n)=2^{C\sqrt{\log_2\log_2(n+4)}}`$ for a sufficiently large
-absolute constant $`C`$. Each row gives simultaneous bounds on one circuit
-for the specified target.
+absolute constant $`C`$. All three tasks admit zero initialized helpers,
+$`O(\sqrt N)`$ borrowed qubits, $`O(\sqrt N)`$ T gates and $`O(d(n))`$
+T-depth simultaneously. The distinction is what the circuit must preserve.
 
-| Theorem | Task | Clean ancillas | Borrowed qubits | T gates | T-depth |
-|---|---|---:|---:|---:|---:|
-| 2 | Implement a complete real or phase-dressed complex magnitude frame | 0 | $`O(\sqrt N)`$ | $`O(\sqrt N)`$ | $`O(d(n))`$ |
-| 1 | Prepare an arbitrary complex pure state | 0 | $`O(\sqrt N)`$ | $`O(\sqrt N)`$ | $`O(d(n))`$ |
-| 3 | XOR one prescribed Boolean table entry into an arbitrary target | 0 | $`O(\sqrt N)`$ | $`O(\sqrt N)`$ | $`O(d(n))`$ |
+| Theorem | Required action | Guarantee |
+|---|---|---|
+| 2 | Implement a real or phase-dressed complex magnitude frame | Joint operator error below $`1/64`$ |
+| 1 | Prepare an arbitrary complex pure state | Joint vector error below $`1/64`$ |
+| 3 | XOR one prescribed Boolean table entry into an arbitrary target | Exact, including literal phase and workspace return |
 
-Rows 1 and 2 include the [helper-removal corollary](docs/JOINT_RETURN_FRAMES.md).
-They use $`O(N/n)`$ total gates. The error $`1/64`$ includes borrowed return. Theorem 3 is exact, including workspace return and literal phase.
+The first two rows use the [helper-removal corollary](docs/JOINT_RETURN_FRAMES.md)
+and $`O(N/n)`$ total gates. Both errors include borrowed return.
 
 <a id="1-why-the-complete-operator-is-the-target"></a>
 
@@ -57,18 +58,15 @@ $`D_\phi`$ supplies the leaf phases. One may choose any continuation
 below a zero-weight node and any phase at a zero leaf for this reduction.
 For a prescribed frame those choices are part of the input.
 
-Let $`W=D_\phi W_{\mathbb R}`$ be this frame, $`b`$ the number of
-borrowed qubits and $`J_1`$ the insertion of one clean zero. Theorem 2
-bounds the compiled unitary $`V`$ by
+For $`W=D_\phi W_{\mathbb R}`$, tensor the [joint operator bound](docs/JOINT_RETURN_FRAMES.md)
+with the identity on any reference. Evaluating it on the state input gives
 
 ```math
-\|VJ_1-J_1(W\otimes I_b)\|_{\rm op}\le 1/64.
+\left\|(\widehat W\otimes I_{\rm ref})|0^n\rangle|\omega\rangle
+      -|\psi\rangle|\omega\rangle\right\|\lt 1/64
 ```
 
-Tensor with the identity on any reference and evaluate on
-$`|0^n\rangle|\omega\rangle`$, where $`|\omega\rangle`$ is an arbitrary
-joint state of the borrowed qubits and reference. The output is within
-$`1/64`$ in vector norm of $`J_1(|\psi\rangle|\omega\rangle)`$.
+for every joint state $`|\omega\rangle`$ of borrowed work and reference.
 This restriction adds no gates or wires. For certified amplitudes the
 [finite-precision reduction](manuscript/PUBLICATION_SCOPE.md#theorem-1)
 splits the error budget between choosing the angles and compiling the
@@ -277,6 +275,13 @@ the resulting circuit has $`T=O(\sqrt N)`$, $`G=O(N)`$ and
 D_T=O(N/b^2+d(2n+10)+\log\log(n+4))=O(d(n)).
 ```
 
+**Removing the helper.** At fixed precision the [zero-helper construction](docs/JOINT_RETURN_FRAMES.md)
+uses trailing data bits as a clock. Adjacent clock positions cancel all
+but one layer, and a sign reverses that layer off the zero suffix.
+Two such stages suffice before finishing the short remaining tree directly.
+A borrowed modular register supplies the leaf phases. This construction
+also meets the width, T-count and T-depth bounds needed for resynthesis.
+
 ## 8. Simultaneously optimal gate counts
 
 [Clifford resynthesis](research/depth/CLIFFORD_COUNT_AT_SQUARE_ROOT_WIDTH.md)
@@ -291,13 +296,6 @@ G=O\!\left(\frac{q^2+qt}{\log_2(q+2)}\right).
 
 Here $`q=\Theta(\sqrt N)`$ and $`t=O(\sqrt N)`$, so $`G+t=O(N/n)`$.
 This finishes Theorem 2 and hence Theorem 1.
-
-**Removing the helper.** The [fixed-precision reduction](docs/JOINT_RETURN_FRAMES.md)
-uses trailing data bits as a clock. Adjacent clock positions cancel all
-but one layer, and a sign reverses that layer off the zero suffix.
-Only two such stages are needed before finishing the short remaining
-tree directly. A borrowed modular register supplies the leaf phases.
-Resynthesis applies to the resulting full circuit as well.
 
 **Why both counts are sharp.** Fix borrowed inputs to zero. The
 [Gosset–Kothari–Wu state lower bound](https://arxiv.org/abs/2411.04790)

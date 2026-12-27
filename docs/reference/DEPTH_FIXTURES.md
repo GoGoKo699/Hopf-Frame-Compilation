@@ -51,6 +51,8 @@ synthesis, full source-error and dirty-reference guarantees, finite
 cutoffs, and resource bounds follow from the analytic proof; no scalable
 emitter or scientific receipt is added.
 
+<a id="r86-r90"></a>
+
 The [interval-dilation theorem R86](../../research/depth/INTERVAL_DILATION_DEPTH.md)
 has seven [bounded fixtures](../../tests/test_interval_dilation_depth.py):
 
@@ -255,6 +257,8 @@ real/complex splices are analytic and independently reviewed. The
 [bootstrap session record](../../research/depth/CATALOGUE_BOOTSTRAP_SESSION_RESULT.md)
 records validation and integration; no immutable receipt is regenerated.
 
+<a id="r96"></a>
+
 The [R96 all-precision theorem](../../research/depth/ALL_PRECISION_LINEAR_DEPTH.md)
 has [four bounded capped-reference fixtures](../../tests/test_fast_capped_geometric_reference.py)
 for its [fast geometric reference component](../../research/depth/FAST_CAPPED_GEOMETRIC_REFERENCE.md):
@@ -309,6 +313,8 @@ qubit and the original real/complex widths; finite tests do not certify
 its asymptotic bounds or unrestricted depth optimality. No scientific
 receipt, new external premise or general native emitter is added.
 Selected manuscript Result D remains R79.
+
+<a id="r95"></a>
 
 The [R95 logarithmic-precision theorem](../../research/depth/LOGARITHMIC_PRECISION_DEPTH.md)
 has [four bounded fixtures](../../tests/test_coarse_flag_sparse_correction.py)
@@ -412,6 +418,8 @@ reference search, or new immutable scientific receipt is asserted. The
 supporting-family result does not itself improve the unrestricted
 frontier; R86, R87, R89, and R90 supply the later fixed-accuracy general
 improvements.
+
+<a id="r78-r79"></a>
 
 The [precision-uniform subtree theorem R79](../../research/depth/UNIFORM_SUBTREE_DEPTH.md)
 reuses R78's decoder and R72's one-clean terminal and fallback words.

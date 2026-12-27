@@ -2,10 +2,8 @@
 
 [← QBP consequence](QBP_CONSEQUENCE.md) · [Complete narrative](../REVIEW.md) · [Source map →](SOURCE_MAP.md)
 
-The repository uses executable checks to test the conventions and constructions
-that are easiest to get wrong: column labels, chronological order, relative
-phases, coherent routing, work-register cleanup, and simultaneous resource
-peaks.  The asymptotic theorem itself is established analytically.
+Use the [claim index](#claim-to-evidence-index) to find a check, or
+[reproduce the checks](#9-reproduce-the-checks) from the repository root.
 
 ## 1. Evidence levels
 
@@ -15,9 +13,6 @@ peaks.  The asymptotic theorem itself is established analytically.
 | explicit construction | a complete reversible or logical-gate schedule is supplied |
 | imported exact synthesis | an elementary compiler theorem is used under its stated model |
 | finite regression check | independently constructed matrices, states, schedules, or ledgers are compared |
-
-These levels are kept distinct.  A matrix test does not prove an asymptotic
-bound, and an asymptotic bound does not certify an implementation's bit order.
 
 ## Claim-to-evidence index
 
@@ -53,20 +48,12 @@ entropy bounds and determinant obstruction are analytic.
 | Complex six-layer lower bound R106 | [Choi-measurement proof](../research/depth/CHOI_SIX_LAYER_LOWER_BOUND.md#six-layer-lower-bound) | [Exact certificate replay](../scripts/verify_choi_six_layer_certificate.py), with [sources and provenance](../scripts/certificates/choi_six_layer/README.md) | Exhaustive four-bit finite certificate supplies the local envelope in the analytic packing argument. Five-layer moment compression, concentration and the sufficiently-large-n one-clean theorem remain analytic; real-only and growing-depth claims are separate. |
 | Signed two-bank depth floors | [Two-bank law and depth application](../research/depth/TWO_BANK_SIGNED_LAW.md#depth-floors) | [Real contrast and signed Gaussian replays](../research/depth/TWO_BANK_SIGNED_LAW.md#6-reproduction), plus the R106 complex certificate | The bounded cases give local inequalities and test chronological phases. Signed record compression and the width-independent packing are analytic. |
 | Real seven-layer floor | [Paired real-block proof](../research/depth/REAL_PAIRED_LIFT_REJECTION.md) | [Paired-lift replay](../scripts/certificates/native_depth_frontier/verify_real_paired_lift.py) | Exact local binomial certificates and bounded coherent rectangles supplement the all-size incidence and signed-record arguments. |
-| Sharp Clifford count at square-root allocation | [Exact interlayer resynthesis](../research/depth/CLIFFORD_COUNT_AT_SQUARE_ROOT_WIDTH.md) | [Clifford frame replay](../scripts/certificates/native_depth_frontier/verify_clifford_frames.py) | Bounded checks test frame changes, whole-word comparisons and literal scalars. Elimination and the packing lower bound are analytic. |
 | A: exact complete frame | [Compiler theorem](COMPILER_THEOREM.md) | Exact-frame, strict-zero, decoder, router, and resource suites in §§2–8 below | UCG and multi-controlled-X elementary synthesis are imported |
 | B: sufficient-clean matching T count | [Fault-tolerant compiler](FAULT_TOLERANT_COMPILER.md) | [Four exact receipt suites](../verification/fault_tolerant/README.md), resource ledgers, and full-input approximation checks | Finite kernels and analytic resource proxies; no general native frame emitter |
 | C: one-clean count frontier | [Growing-source theorem](../research/endpoint/GROWING_SOURCE_COMPILER.md#11-precision-uniform-one-clean-count), [banked frontier](../research/endpoint/GROWING_SOURCE_COMPILER.md#12-optimal-banked-count-frontier), [one-clean baseline](ONE_CLEAN_COMPILER.md) | [Operator-source checks](../tests/test_operator_source_compiler.py), native phase and query checks; bounded growing-source, conjugate-recovery and bank-allocation diagnostics | Finite emitted components and supplied diagnostic matrices; no general native frame emitter; full joint return error is included |
-| D: one-clean optimal count and T-depth | [Precision-uniform subtree theorem, R79](../research/depth/UNIFORM_SUBTREE_DEPTH.md), using [R78's decoder](../research/depth/SUBTREE_PROJECTOR_DECODER.md) and [R72's one-clean interfaces](../research/depth/ONE_CLEAN_DEPTH.md) | [Exact subtree and bounded spectral-decoder checks](../tests/test_subtree_projector_decoder.py), [one-clean native words](../tests/test_one_clean_compiler.py), and retained shared-binary-source, conjugate-recovery, blocked-query, dirty-indicator, and uniform-allocation suites | Analytic absolute precision ledger, enlarged protected bank, terminal and width/precision splices, and full-isometry composition; no new circuit identity or fixture. Finite checks do not certify unbounded precision, asymptotic cutoffs, or emit every variable-size frame |
-| All-precision general depth R96 | [All-precision depth theorem](../research/depth/ALL_PRECISION_LINEAR_DEPTH.md), using [the global stage](../research/depth/GLOBAL_BORROWED_PRECISION_STAGE.md), [fast references](../research/depth/FAST_CAPPED_GEOMETRIC_REFERENCE.md), [polynomial-precision bridge](../research/depth/POLYNOMIAL_PRECISION_DEPTH.md), and [direct-prefix terminal](../research/depth/DIRECT_PREFIX_HIGH_PRECISION_TERMINAL.md) | [Four bounded capped-reference checks](../tests/test_fast_capped_geometric_reference.py); retained native grouped-terminal controls, growing-source/recovery, R91 query and R94 payload checks | The global address/reserve ledger, common fine grammar, separate precision/coarse support, instruction schedule, simultaneous widths, all-precision splice and full-isometry error are analytic. Dense comparison completions are verification objects; no new general emitter or scientific receipt |
-| Logarithmic-precision general depth R95 | [Full-flag depth theorem](../research/depth/LOGARITHMIC_PRECISION_DEPTH.md), using [sparse correction](../research/depth/COARSE_FLAG_SPARSE_CORRECTION.md), [small-workspace sources](../research/depth/SMALL_WORKSPACE_DESCENDANT_SOURCE.md), and [the relaxed-count local compiler](../research/depth/RELAXED_COUNT_LOCAL_DEPTH.md) | [Four bounded sparse-correction checks](../tests/test_coarse_flag_sparse_correction.py) for the live root, signed Schur sources, complete-work recovery, actual inverses and leakage; retained native/source, R91 query and R94 payload tests | Dense source completions are verification objects. Native source scheduling, the two-stage local construction, catalogue absorption, full-isometry composition and uniform resource bounds remain analytic; no general native emitter or new scientific receipt |
-| Fixed-accuracy logarithmic general depth R90 | [Dirty catalogue terminal](../research/depth/DIRTY_CATALOGUE_TERMINAL.md), using R89 coarse reductions | [Bounded catalogue checks](../tests/test_dirty_catalogue_terminal.py) of dirty program selection, two-array commutator return, literal native factors, reference inputs, and the one-array failure, plus retained coarse/query evidence | Analytic fixed-number reduction, zero-clean local synthesis, selected-factor error, catalogue absorption and literal-width splice; fixed-L constants. No efficient preprocessing, depth optimality, or scalable native emitter is certified by these finite checks |
-| Retained causal compact-coin theorem R89 | [Causal compact-coin proof](../research/depth/CAUSAL_COMPACT_COIN_DEPTH.md), with compact coins and subset primitives | [Four bounded causal-batching fixtures](../tests/test_causal_compact_coin_depth.py), [seven compact-coin checks](../tests/test_compact_coin_flags.py), and [two subset-routing checks](../tests/test_short_label_subset_routing.py), plus retained source, query, routing, and terminal evidence | Analytic catalogue existence, complete coarse flags, native simultaneous ledger, prefix recursion, full-isometry error, and literal-width splice; fixed-L constants. Its coarse reductions support R90 |
-| Retained product-coin theorem R87 | [Product-coin proof](../research/depth/COIN_DILATION_DEPTH.md), using retained rounding and selected routing | [Seven bounded coin-dilation fixtures](../tests/test_coin_dilation_depth.py), plus retained source, query, coarse-recovery, and terminal checks | Analytic product partition, spectral-band readout, paid source and actual inverse, full-isometry error, and original literal-width splice; fixed-L constants. Its fine decoder supports R89 |
-| Retained terminal R88 and contiguous routing | [Prefix-selected terminal proof](../research/depth/PREFIX_SELECTED_COIN_TERMINAL.md), [contiguous-layout specialization](../research/depth/SELECTED_DIRTY_ROUTING.md#7-a-logarithmic-depth-specialization-for-contiguous-intervals) | [Three bounded selected-terminal fixtures](../tests/test_prefix_selected_coin_terminal.py) and [three logical routing fixtures](../tests/test_interval_barrel_routing.py) | Analytic recursive errors, native query/source and routing ledgers, literal-width splice, and arbitrary dirty/reference contract; sharp queries and fallback support R89's stronger terminal bound |
-| Interval-dilation predecessor R86 | [Interval-dilation proof](../research/depth/INTERVAL_DILATION_DEPTH.md), with [selected dirty routing](../research/depth/SELECTED_DIRTY_ROUTING.md) | [Seven bounded interval-dilation fixtures](../tests/test_interval_dilation_depth.py), plus retained source, query, recovery, and terminal checks | Analytic absolute-norm Haar estimate, paid local compiler, global sign/zero rounding, full-isometry composition, and literal-width splice; fixed-L constants. Bounded matrices do not emit the general native compiler or prove asymptotics |
-| Retained linear-precision depth predecessor | [Complete construction](../research/depth/SUBLINEAR_T_DEPTH.md#10-a-precision-uniform-extension-through-linear-precision), [shared-gradient recovery](../research/depth/SHARED_GRADIENT_RECOVERY.md), [shared binary terminal source](../research/depth/SHARED_BINARY_TERMINAL.md) | [Bounded all-column recovery](../tests/test_sublinear_depth_recovery.py), [native calibration](../tests/test_phase_gradient_calibration.py), [shared-gradient checks](../tests/test_shared_gradient_recovery.py), [shared binary terminal checks](../tests/test_shared_binary_terminal.py), [native coarse-program checks](../tests/test_grouped_terminal_depth.py), and retained query/indicator suites | Absolute constants in the stated linear-precision range; analytic source, invariant-sector recovery, uniform workspace splice and native schedule; finite checks are not a general compiler |
-| Fixed-accuracy polylogarithmic corollary | [Subtree-projector decoder, R78](../research/depth/SUBTREE_PROJECTOR_DECODER.md) | [Exact subtree and bounded spectral-decoder checks](../tests/test_subtree_projector_decoder.py), plus retained source/query/one-clean suites | Analytic full-mode reflection, reversible search, native ledger and width splice; retained as the decoder proof and fixed-accuracy consequence of R79. Finite fixtures do not emit a native descendant loader or prove asymptotics |
+| D. Optimal count and simultaneous depth | [R79](../research/depth/UNIFORM_SUBTREE_DEPTH.md) uses the R78 decoder and R72 terminal | [Subtree and spectral tests](../tests/test_subtree_projector_decoder.py), [one-clean words](../tests/test_one_clean_compiler.py) and [R78–R79 fixture records](reference/DEPTH_FIXTURES.md#r78-r79) | All-precision allocation, terminal composition and width splices are analytic. |
+| All-precision depth | [R96](../research/depth/ALL_PRECISION_LINEAR_DEPTH.md) | [Capped references](../tests/test_fast_capped_geometric_reference.py) and [R96 fixtures](reference/DEPTH_FIXTURES.md#r96) | Dense completions test comparisons. The simultaneous resource bounds and full-isometry error are analytic. |
+| Earlier depth schedules | [R95](../research/depth/LOGARITHMIC_PRECISION_DEPTH.md) and [R90](../research/depth/DIRTY_CATALOGUE_TERMINAL.md) | [Sparse correction](reference/DEPTH_FIXTURES.md#r95) and [dilation, routing and catalogue checks, R86–R90](reference/DEPTH_FIXTURES.md#r86-r90) | R95 treats logarithmic precision. The earlier schedules use fixed-precision constants. |
 | Entry-indexed normalization barrier | [Encoding limit](../research/depth/ENTRY_INDEXED_ENCODING_LIMIT.md) | Exact Haar spectrum, explicit optimal factorization and nuclear-norm dual witness | Analytic proof for the stated factorization contract; no unrestricted native-depth or recovery-query lower bound |
 | Zero-clean five-layer obstruction | [Operator rigidity, R75](../research/depth/FOUR_LAYER_OPERATOR_RIGIDITY.md) | [Exact image orbit, native split words, Clifford boundaries, and common-commutant audits](../tests/test_four_layer_operator_rigidity.py) | The [full-space scalar gap](../research/depth/FOUR_LAYER_SCALAR_GAP.md) holds at arbitrary dirty width. [Typical deepest-corner frames](../research/depth/ROBUST_DECISION_BIAS.md#complete-return-four-band-floor) require at least five layers at fixed clean count and small fixed error. |
 | Fixed-clean four-layer rank requirement | [Initialized-sector rigidity, R74](../research/depth/FOUR_LAYER_CROSSING_RANK.md#51-quantitative-rigidity-on-the-initialized-sector) | [Symplectic, weighted-phase, and initialized-projector audits](../tests/test_four_layer_crossing_rank.py) | Analytic [linear precision bound](../research/depth/FOUR_LAYER_LINEAR_PRECISION.md) $`\Omega_a(L)`$ for the R74 witness. Whether four layers can approximate this rotation arbitrarily accurately with one clean qubit remains open. |
@@ -86,25 +73,15 @@ arithmetic. The all-size depth claims follow from the linked proofs.
 
 ### One-clean count evidence
 
-Result C's [one-clean theorem](../research/endpoint/GROWING_SOURCE_COMPILER.md#11-precision-uniform-one-clean-count)
-and [banked frontier](../research/endpoint/GROWING_SOURCE_COMPILER.md#12-optimal-banked-count-frontier)
-cover every logical column, literal phase, returned clean work, arbitrary
-dirty input and external reference. The [claim ledger](../manuscript/PUBLICATION_SCOPE.md)
-states the exact thresholds, matching ranges and sharper two-clean complex endpoint.
-
-The [count-source checks](reference/SOURCE_AND_OPERATOR_FIXTURES.md#count-source-checks)
-record non-dyadic precision scales, phase dressing and conjugate recovery,
-including supplied-matrix and native-emission limits. Those finite checks
-do not establish the all-size compiler or its resource bound.
+[Count-source checks](reference/SOURCE_AND_OPERATOR_FIXTURES.md#count-source-checks)
+cover non-dyadic scales, phase dressing and conjugate recovery. Compare
+the [base and banked ranges](../manuscript/PUBLICATION_SCOPE.md#result-c-the-one-clean-count-theorem)
+before applying the lower bounds.
 
 ### Subtree-projector decoder evidence
 
-The [complete-frame depth checks](reference/DEPTH_FIXTURES.md)
-record R78–R96's decoder, orientation, dilation, routing, sparse-correction
-and precision fixtures. Each retains its own negative controls, finite
-range, return contract and analytic-versus-implemented boundary. Result D
-uses R78's retained decoder; R79's all-precision composition adds no new
-circuit identity or fixture.
+[R78 and R79](reference/DEPTH_FIXTURES.md#r78-r79) share the same decoder.
+The precision-dependent cost argument in R79 introduces no new circuit identity.
 
 ### Sublinear-depth evidence
 
@@ -117,21 +94,10 @@ loader or certify asymptotic cutoffs and preprocessing.
 ### Detailed evidence records
 
 The [verification catalogue](reference/VERIFICATION_CATALOGUE.md#reading-index)
-routes to the per-fixture descriptions, negative controls, and software boundaries
-for the supporting constructions and earlier routes. The
-[count, query and operator fixtures](reference/SOURCE_AND_OPERATOR_FIXTURES.md)
-cover packed diagonals, source borrowing, tree reductions, refinement and
-forest compilers, operator stability, and representation restrictions. The
-[endpoint source and representation map](reference/VERIFICATION_CATALOGUE.md#endpoint-source-and-representation-checks)
-links the additional source, bank, recovery, encoding, and reflection
-fixtures to their proof and module homes. These records retain their stated
-interface restrictions; they are not additional claims of A–D or unrestricted
-circuit lower bounds.
-
-The separate [state-based QBP coverage](reference/VERIFICATION_CATALOGUE.md#state-based-qbp-coverage)
-records its changed decoder and bounded native integration. Use the
-[test index](../tests/README.md) to find executable suites and
-[§9](#9-reproduce-the-checks) to reproduce the checks.
+connects modules, negative controls and implementation limits. See the
+[endpoint fixtures](reference/VERIFICATION_CATALOGUE.md#endpoint-source-and-representation-checks)
+for source and representation restrictions and the [state-based QBP checks](reference/VERIFICATION_CATALOGUE.md#state-based-qbp-coverage)
+for the separate changed decoder.
 
 ## 2. What is represented locally
 
@@ -334,26 +300,17 @@ Files:
 
 ## 9. Reproduce the checks
 
-Use Python 3.11 or 3.13. From the repository root:
+With Python 3.11 or 3.13, install the dependencies from the repository root.
 
 ```bash
 python -m venv .venv
 source .venv/bin/activate
-python -m pip install --upgrade pip
 python -m pip install -r requirements.txt
-python scripts/reviewer_walkthrough.py
-python validate.py
-python scripts/verify_fault_tolerant.py
 ```
 
-The last two commands run the deterministic unittest collection and the
-four separate exact receipt suites. Resource ledgers and offline provenance:
-
-```bash
-python scripts/unified_resource_ledger.py --n 12
-python scripts/strict_zero_echo_ledger.py --n 12
-python scripts/check_upstream_sync.py --offline
-```
+The [validation instructions](../scripts/README.md#research-validation)
+give the focused checks and complete command sequence, including native
+examples, resource ledgers and offline provenance.
 
 The [rendering guide](../assets/README.md#rendering-checks) covers diagrams,
 Markdown, MathJax, and native MathML; [detailed coverage](reference/VERIFICATION_CATALOGUE.md#rendering-checks)
@@ -380,24 +337,12 @@ The proof should be assessed in four separate steps:
 
 ## 11. Fault-tolerant evidence and approximate QBP
 
-The [fault-tolerant theorem](FAULT_TOLERANT_COMPILER.md) separates the analytic
-resource proof from the [focused finite checks](../verification/fault_tolerant/README.md).
-Run `python scripts/verify_fault_tolerant.py` from the repository root. Four
-stdlib-only suites reproduce the retained exact Gray-source, shift-kernel,
-resource, and reflection receipts without changing their saved reference files.
-The runner compares scientific receipt fields and separately verifies the
-deterministic source-file hashes, whose values changed when the sources were
-relocated into this repository.
-
-| Standalone receipt suite | What it checks | Evidence boundary |
-|---|---|---|
-| Gray geometric source | Emitted logical source words, actual inverse, scratch return, reference witnesses, and gate-count recurrences | Finite clean-scratch fixtures; the full source is not emitted as an elementary Clifford+T circuit |
-| Shift kernel | Complete finite kernel columns, actual inverses, source defects, failure tracking, and negative controls | Small fixed parameters, without the production residual construction or emitted outer amplification |
-| Shift resource | Exact rational scales, coefficient rounding, scalar error budgets, and resource ledgers | Analytic proxies and inequalities; the rows are not measured gate counts |
-| Geometric reflection | Small source/reflection matrices, exact Pauli-transfer arithmetic, and algebraic norm separation | Supporting source-cost evidence and a kernel-suite dependency; no additive lower bound follows from these fixtures |
-
-The [receipt map](../verification/fault_tolerant/README.md) records the exact
-fixture ranges, source dependencies, and provenance for all four suites.
+For the [fault-tolerant theorem](FAULT_TOLERANT_COMPILER.md),
+`python scripts/verify_fault_tolerant.py` replays the exact Gray-source,
+shift-kernel, resource and reflection checks. The [receipt map](../verification/fault_tolerant/README.md#what-the-suites-establish)
+lists the fixture ranges and limits. The runner checks scientific fields
+and [source hashes](../verification/fault_tolerant/README.md#saved-evidence-and-dependency-closure)
+separately, leaving the saved receipts unchanged.
 
 The [approximation bridge](QBP_APPROXIMATION.md) has tests for full-input error,
 actual-adjoint transfer, leakage, reference-entangled borrowed inputs, and
