@@ -229,19 +229,15 @@ not enlarge the selected compiler claims.
 
 ## Run the suite
 
-```bash
-python validate.py
-```
+`python validate.py` runs all discovered tests. Use `--jobs 4` to run
+modules concurrently or `--quick` for a short sanity check. The
+[validation procedure](../scripts/README.md#research-validation) covers
+targeted selection and the separate exact receipt suites.
 
-The validation entry point prints the Python and NumPy versions and executes the
-complete unittest collection. The standalone exact receipt suites are run
-separately with `python scripts/verify_fault_tolerant.py`.
-
-The shorter orientation is:
-
-```bash
-python scripts/reviewer_walkthrough.py
-```
+Six slow field tests share repeated additions and multiplications of
+immutable exact scalars within each test. The [bounded caches](exact_matrices.py)
+use the original operators on a miss and restore them on exit. No circuit,
+column, expected output or pass result is cached.
 
 The [verification map](../docs/VERIFICATION.md) explains which statements are
 proved analytically, represented as explicit schedules, imported from the

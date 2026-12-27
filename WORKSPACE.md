@@ -118,8 +118,21 @@ and receipt hashes; change mechanisms when complete synthesis restores the old c
 Check worktree status and remote, fetch main, and compare it to the proof chain above.
 Preserve unrelated work. Follow the proof links for the chosen operation.
 
-[Research validation](scripts/README.md#research-validation) owns focused
-iteration checks and the complete ten-command final gate. Complete focused
+Use `python validate.py --quick --quiet` for routine sanity checks and
+`--target` for the affected modules. [Research validation](scripts/README.md#research-validation)
+owns the complete ten-command local gate.
+
+The [validation workflow](.github/workflows/validation.yml) runs full
+discovery on main and on manual dispatch. On a pull request, only
+edits to existing regular Markdown files or the root `llms.txt` qualify
+for quick discovery. The tested merge must have the expected base as
+its first parent. Any uncertainty, addition, deletion, rename or mode
+change triggers full discovery. Both Python versions, the separate
+certificate, examples, receipts, ledgers and provenance checks remain
+active. The [presentation workflow](.github/workflows/presentation.yml)
+checks the full corpus.
+
+Complete focused
 [visual checks](assets/README.md#rendering-checks) before the memory-heavy
 numerical suite; full presentation CI covers the corpus. For proof moves,
 compare mathematics and audit old and new links. Record exact-tree receipts

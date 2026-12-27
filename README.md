@@ -199,12 +199,13 @@ general elementary circuit emitter for the full asymptotic construction.
 python -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requirements.txt
-python -m unittest tests.test_frames
+python validate.py --quick --quiet
 python scripts/certificates/indicator_transfer/verify_signed_clock_alignment.py
 python scripts/certificates/indicator_transfer/verify_shifted_key_routing.py
 python scripts/certificates/native_depth_frontier/verify_clifford_frames.py
-python validate.py --quiet
 ```
+
+For the entire test collection run `python validate.py --jobs 4`.
 
 [Full verification procedure](scripts/README.md#research-validation) · [Research catalogue](research/README.md) · [Audit order](WORKSPACE.md) · [Source map](docs/SOURCE_MAP.md) · [Retrieval index](llms.txt)
 
