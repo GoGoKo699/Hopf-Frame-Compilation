@@ -19,8 +19,9 @@ Run from the repository root. Choose the smallest useful check while editing.
 Use `--list` to inspect the selection without running it. With `--jobs`,
 each discovered module runs intact in one process. The summary reports
 the slowest groups. Use fewer workers on machines with limited memory.
-The default is one. With several processes set `OPENBLAS_NUM_THREADS=1`
-and `OMP_NUM_THREADS=1` to avoid competing thread pools.
+The default is one process. To avoid competing thread pools, the runner
+sets `OPENBLAS_NUM_THREADS`, `OMP_NUM_THREADS` and `MKL_NUM_THREADS` to
+one before loading NumPy unless you have set them yourself.
 
 The [verification catalogue](../docs/reference/VERIFICATION_CATALOGUE.md#catalogue-index)
 records what each fixture proves. [WORKSPACE](../WORKSPACE.md) tracks the current question.

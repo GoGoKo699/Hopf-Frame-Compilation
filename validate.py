@@ -6,14 +6,13 @@ import argparse
 from concurrent.futures import ProcessPoolExecutor, as_completed
 import io
 import multiprocessing
+import os
 from pathlib import Path
 import platform
 import subprocess
 import sys
 import time
 import unittest
-
-import numpy as np
 
 ROOT = Path(__file__).resolve().parent
 # All document readers, then small scientific checks of the main contracts.
@@ -144,6 +143,12 @@ def main(argv=None):
     args = parse_args(argv)
     if not __debug__:
         sys.exit("Tests require assertions. Run Python without optimization.")
+    # Small matrix checks lose time to thread pools, even in a single process.
+    # Set defaults before loading NumPy. Spawned workers inherit them.
+    for variable in ("OPENBLAS_NUM_THREADS", "OMP_NUM_THREADS", "MKL_NUM_THREADS"):
+        os.environ.setdefault(variable, "1")
+    import numpy as np
+
     quick = args.quick or (args.pr_base and document_pr(args.pr_base))
     names = QUICK if quick else args.target
     try:
