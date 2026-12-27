@@ -117,8 +117,9 @@ Given certified amplitudes, one can avoid deciding exact zeros.
 Enumerate a dense set of rational angle and phase tuples. At step $`k`$,
 refine the first $`k`$ vector error estimates to accuracy $`2^{-k}`$.
 Stop when a first column is certified within $`1/128`$ of the target. Continuity and density guarantee
-termination. The [fixed-precision transfer](../research/depth/QUERY_DEPTH_FRAME_TRANSFER.md#1-a-precise-query-hypothesis-and-conditional-theorem)
-at $`L=7`$ spends at most another $`1/128`$, with the same asymptotic
+termination. At $`L=7`$, the [one-helper transfer](../research/depth/QUERY_DEPTH_FRAME_TRANSFER.md#1-a-precise-query-hypothesis-and-conditional-theorem)
+or its [zero-helper corollary](../docs/JOINT_RETURN_FRAMES.md) spends at most
+another $`1/128`$ with the same asymptotic
 bounds. This choice of completion applies only when preparing a state.
 
 For a direct preparation using no initialized helpers and exact borrowed
@@ -235,6 +236,8 @@ h=1+\lceil\log_2(L+n+2)\rceil.
 
 All four results apply to both real and phase-dressed complex magnitude
 frames. Upper bounds hold for every prescribed parameter tuple.
+Matching lower bounds concern the worst case within each family.
+Finite-precision synthesis assumes certified evaluation of the angles and phases.
 $`T^\star`$ denotes the worst-case minimum T-count within each family.
 
 | Result | Guarantee | Workspace |

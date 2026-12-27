@@ -99,8 +99,9 @@ borrowed qubits. It returns the arbitrary workspace $`w`$ exactly,
 including phases. This is the one-bit case of the [word lookup theorem](manuscript/PUBLICATION_SCOPE.md#theorem-3).
 
 [Signed clocks](research/depth/SIGNED_CLOCK_ALIGNMENT.md) count address
-mismatches in common units by comparing unknown clock labels. The counter
-returns to its initial reading precisely on a match.
+mismatches in common units by comparing unknown clock labels. The two
+readings agree precisely on a match. The circuit then restores the
+counter on every input.
 
 ## How the bounds fit together
 

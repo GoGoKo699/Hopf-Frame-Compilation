@@ -75,7 +75,7 @@ For sufficiently large fixed $`u`$, the construction uses $`O(L/\log^u(L+2))`$ c
 to achieve $`O(\log^{u+1}(L+2))`$ depth with the same counts and dirty thresholds.
 
 **Improvements with one clean qubit.**
-[R99](../research/depth/PROGRAMMED_ROTATION_DEPTH.md) gives the same budgets
+[R99](../research/depth/PROGRAMMED_ROTATION_DEPTH.md) retains R96’s count and workspace bounds
 with depth $`O(NL/b^2+\ell+\log_2^2(L+2))`$ through $`L\le cn`$.
 [R100](../research/depth/GEOMETRIC_CHUNK_DEPTH.md) retains them for
 $`n^{1/4}\le L\le2^{c'n}`$ with $`s=\log_2(L+2)`$ and depth
