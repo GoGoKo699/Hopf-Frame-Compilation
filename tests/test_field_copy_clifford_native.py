@@ -8,7 +8,8 @@ from fractions import Fraction
 import unittest
 
 from tests.exact_matrices import (
-    CO, CZ, Gate, add, adjoint, apply_word, eye, multiply, native_columns, scale,
+    CO, CZ, Gate, add, adjoint, apply_word, cached_exact_arithmetic, eye,
+    multiply, native_columns, scale,
 )
 from tests.test_bent_query_baseline import _compact_ccz
 from tests.test_dirty_indicator_depth import _exact_phase_action
@@ -117,6 +118,7 @@ def _decoder_indicator_word():
 
 
 class FieldCopyCliffordNativeTests(unittest.TestCase):
+    @cached_exact_arithmetic()
     def test_native_control_core_and_all_sector_factors(self):
         r, orbit = _seed_and_orbit()
         p = _pauli(4, 1)
@@ -150,6 +152,7 @@ class FieldCopyCliffordNativeTests(unittest.TestCase):
                                   else wanted[row & 15][col & 15] if row & 16 else CZ)
                         self.assertEqual(actual[row][col], target)
 
+    @cached_exact_arithmetic()
     def test_complete_copy_all_output_x_sectors_and_actual_inverse(self):
         _, orbit = _seed_and_orbit()
         blocks = {}
@@ -219,6 +222,7 @@ class FieldCopyCliffordNativeTests(unittest.TestCase):
         # private to the final six-wire indicator: seven dirty wires total.
         self.assertEqual(13 - 2 - 4, 7)
 
+    @cached_exact_arithmetic()
     def test_assembled_indicator_wiring_and_return_in_both_directions(self):
         # Component identities prove every column. These independent full
         # native-word executions additionally audit the common allocation,

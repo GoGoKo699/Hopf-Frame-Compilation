@@ -3,8 +3,12 @@
 Native gate action is delegated to the existing sparse gate-word evaluator.
 These helpers provide no synthesis algorithm or asymptotic resource claim.
 """
+from contextlib import ExitStack, contextmanager
+from fractions import Fraction
+from functools import lru_cache, wraps
 from pathlib import Path
 import sys
+from unittest.mock import patch
 
 # These retained fixtures intentionally support standalone execution. Keep
 # their source/receipt hashes unchanged and restore the import path at once.
@@ -15,6 +19,29 @@ try:
     from gray_geometric import Gate, apply_word
 finally:
     sys.path.pop(0)
+
+
+@contextmanager
+def cached_exact_arithmetic():
+    """Reuse immutable scalar results within a serial native-word check.
+
+    All gates still run on every column. Cache misses use the original exact
+    operators. Leave other operand types (including lists) to their parsers.
+    """
+    def memoize(operation):
+        cached = lru_cache(maxsize=4096, typed=True)(operation)
+
+        @wraps(operation)
+        def binary(self, other):
+            if type(self) is CQ2 and type(other) in (CQ2, Q2, int, Fraction):
+                return cached(self, other)
+            return operation(self, other)
+        return binary
+
+    with ExitStack() as stack:
+        for name in ('__add__', '__mul__'):
+            stack.enter_context(patch.object(CQ2, name, memoize(getattr(CQ2, name))))
+        yield
 
 
 def zeros(rows, columns=None):

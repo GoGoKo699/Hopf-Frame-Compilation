@@ -8,7 +8,8 @@ from fractions import Fraction
 import unittest
 
 from tests.exact_matrices import (
-    CO, CZ, Q2, Gate, add, adjoint, apply_word, eye, multiply, native_columns, scale,
+    CO, CZ, Q2, Gate, add, adjoint, apply_word, cached_exact_arithmetic, eye,
+    multiply, native_columns, scale,
 )
 from tests.test_field_copy_clifford_native import _fixed_query, _three_cube_query
 from tests.test_field_copy_clifford_pilot import _pauli
@@ -160,6 +161,7 @@ class FlatFieldBankNativeTests(unittest.TestCase):
             self.assertEqual(native_columns(4, _inverse(word)),
                              adjoint(native_columns(4, word)))
 
+    @cached_exact_arithmetic()
     def test_complete_copy_all_columns_and_actual_inverse(self):
         word = copy_word()
         for j, reflection in enumerate(ORBIT):
@@ -177,6 +179,7 @@ class FlatFieldBankNativeTests(unittest.TestCase):
                             if blocks[other ^ output][row][carrier] != CZ}
                 self.assertEqual(apply_word(gates, {column: CO}), expected)
 
+    @cached_exact_arithmetic()
     def test_direct_indicator_every_input_and_actual_inverse(self):
         word = indicator_word()
         for actual in (word, _inverse(word)):
@@ -206,6 +209,7 @@ class FlatFieldBankNativeTests(unittest.TestCase):
         self.assertEqual(ledger(indicator_word())[3] - 2 - 4, 3)
         self.assertEqual(ledger(copy_indicator_word())[3] - 2 - 4, 7)
 
+    @cached_exact_arithmetic()
     def test_encoded_echo_native_wiring_and_return(self):
         word = copy_indicator_word()
         for actual in (word, _inverse(word)):
