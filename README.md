@@ -32,8 +32,7 @@ included in the operator error. The optimal T-depth remains open.
 
 ## Three main theorems
 
-Theorem 2 is the main result. The theorem numbers follow the [original
-statements](https://github.com/GoGoKo699/Hopf-Frame-Compilation/tree/v1.1.0).
+The numbering follows the [original statements](https://github.com/GoGoKo699/Hopf-Frame-Compilation/tree/v1.1.0).
 
 <a id="target-and-resource-contract"></a>
 
@@ -52,67 +51,39 @@ With $`\lambda(j)`$ the marker of tree node $`j`$, the complete operator satisfi
   <img src="assets/state-vs-frame.svg" width="900" alt="State preparation specifies one column. A Hopf frame specifies the state and every marker column." />
 </p>
 
-The distinction matters even for the simplest state. Set the root angle
-and all left-subtree angles and phases to zero. The right subtree can
-still prepare any $`(n-1)`$-qubit state $`|\phi\rangle`$ in the
-phase-dressed family. Then
+Set the root angle and all left-subtree angles and phases to zero.
+The right subtree can still encode any $`(n-1)`$-qubit state
+$`|\phi\rangle`$ in the phase-dressed family.
 
 ```math
  W|0^n\rangle=|0^n\rangle,\qquad
  W|10^{n-1}\rangle=|1\rangle|\phi\rangle .
 ```
 
-The supplied parameters fix these columns even at a singular chart.
-The gate-count comparison with state preparation is a worst-case statement.
-
-The proof first compiles with one initialized helper, then removes it.
-For every prescribed real frame or phase-dressed complex magnitude frame
-$`W=D_{\rm ph}W_{\mathbb R}`$, the circuit $`V`$ obeys
-
-```math
- \|VJ_1-J_1(W\otimes I_b)\|_{\rm op}\le 1/64 .
-```
-
-Here $`J_1`$ appends the clean zero qubit and $`b`$ counts borrowed qubits.
-The guarantee covers every logical input and superposition, literal phases,
-leakage and joint work return, including entanglement with a reference.
-The [fixed-precision corollary](docs/JOINT_RETURN_FRAMES.md) uses trailing
-data bits to remove the helper. Its guarantee on the full space is
+Even at this singular point, the [supplied parameters](docs/HOPF_INTERFACE.md)
+fix the second output. For either a real frame or its phase-dressed
+version $`W=D_{\rm ph}W_{\mathbb R}`$, the [fixed-precision corollary](docs/JOINT_RETURN_FRAMES.md)
+of [Theorem 2](manuscript/PUBLICATION_SCOPE.md#theorem-2) gives
 
 ```math
  \|\widehat W-W\otimes I_b\|_{\rm op}\lt 1/64.
 ```
 
-Restricting either construction to $`|0^n\rangle`$ gives state preparation.
-
-[Frame definition](docs/HOPF_INTERFACE.md) · [Full statement](manuscript/PUBLICATION_SCOPE.md#theorem-2) · [From queries to frames](research/depth/QUERY_DEPTH_FRAME_TRANSFER.md)
+This bound covers literal phases and every superposition of logical
+inputs and borrowed work on $`b`$ qubits.
 
 ### Theorem 1. Quantum state preparation
 
-**First-column corollary of Theorem 2.**
+**First-column corollary of Theorem 2.** Choose the rotations from
+the branch norms of the desired complex state $`|\psi\rangle`$
+and supply the leaf phases. On input $`|0^n\rangle|\chi\rangle`$,
+the [same circuit](manuscript/PUBLICATION_SCOPE.md#theorem-1) comes
+within vector norm $`1/64`$ of $`|\psi\rangle|\chi\rangle`$ for
+every joint state $`|\chi\rangle`$ of borrowed work and a reference.
 
-Every complex $`n`$-qubit pure state $`|\psi\rangle`$ can be prepared
-from an all-zero system register. For every
-joint state $`|\chi\rangle`$ of the borrowed register and an external
-reference, the circuit with no initialized helper comes within vector
-norm $`1/64`$ of
-
-```math
- |\psi\rangle\,|\chi\rangle .
-```
-
-This single error bound includes the return of all workspace. To see
-why the result holds for arbitrary amplitudes, split the state recursively
-by its first bit. The norms of the two branches determine a real rotation
-at each node. The phases of the leaves recover the complex amplitudes.
-The resulting state is the first column of the frame in Theorem 2.
-
-[State reduction and input assumptions](manuscript/PUBLICATION_SCOPE.md#theorem-1) · [Gate-count lower bounds](research/depth/CLIFFORD_COUNT_AT_SQUARE_ROOT_WIDTH.md#arbitrary-pure-state-preparation-at-fixed-accuracy)
-
-For state preparation alone, [The Cost of Initialization in Quantum State
-Preparation](https://github.com/GoGoKo699/Borrowed-Qubit-State-Preparation) gives a direct construction with no initialized helpers
-and exact borrowed return. It treats every workspace budget and variable
-precision. The two proofs share the [signed-clock lookup](docs/RELATED_WORK.md#shared-lookup-and-state-preparation).
+When the other columns are free, the [companion construction](https://github.com/GoGoKo699/Borrowed-Qubit-State-Preparation)
+returns borrowed work **exactly** for every workspace budget, even as
+precision varies. Both proofs use [signed clocks](docs/RELATED_WORK.md#shared-lookup-and-state-preparation).
 
 ### Theorem 3. Exact coherent lookup
 
@@ -126,28 +97,23 @@ ancillas** implements
 at the same T-depth order, with $`O(\sqrt N)`$ T gates and $`O(\sqrt N)`$
 borrowed qubits. It returns the arbitrary workspace $`w`$ exactly,
 including phases. This is the one-bit case of the [word lookup theorem](manuscript/PUBLICATION_SCOPE.md#theorem-3).
-The frame compiler uses the general word version.
 
-The key is to compare unknown clock readings. Each table row counts
-mismatches with the address. Ratios between clock labels put all
-contributions in common units. Comparing a counter before and after
-the sum removes its unknown starting value. A match can thus be detected
-exactly without initializing the counters.
-
-[Clock alignment](research/depth/SIGNED_CLOCK_ALIGNMENT.md) · [Recursive depth reduction](research/depth/SHIFTED_KEY_ROUTING.md) · [Word queries](research/depth/PARALLEL_BILINEAR_WORD_QUERY.md)
+[Signed clocks](research/depth/SIGNED_CLOCK_ALIGNMENT.md) count address
+mismatches in common units by comparing unknown clock labels. The counter
+returns to its initial reading precisely on a match.
 
 ## How the bounds fit together
 
-The proof starts with exact lookup. [Paired routing](research/depth/PAIRED_PERMUTATION_ROUTING.md)
-keeps the transfer to the complete frame below logarithmic T-depth.
+[Recursive routing](research/depth/SHIFTED_KEY_ROUTING.md) reduces lookup
+depth. The [frame transfer](research/depth/QUERY_DEPTH_FRAME_TRANSFER.md)
+uses [word queries](research/depth/PARALLEL_BILINEAR_WORD_QUERY.md) at several
+widths and [paired routing](research/depth/PAIRED_PERMUTATION_ROUTING.md).
 [Clifford resynthesis](research/depth/CLIFFORD_COUNT_AT_SQUARE_ROOT_WIDTH.md#claim)
-then reduces the elementary gate count without increasing T-depth or
-changing the unitary. Finally, choosing the first column gives state preparation.
+then reduces total size while preserving the unitary and T-depth bound.
 
-The circuit pays for source preparation, lookups and actual inverses.
-There are no measurements, resets, postselection, QRAM or free precision
-states. The classical preprocessing terminates for certified input data
-and may be expensive. The bounds concern quantum circuits.
+The circuit pays for sources, lookups and actual inverses. It uses no
+resets, postselection, QRAM or free precision states. Classical
+preprocessing terminates for certified data and may be expensive.
 
 <a id="additional-resource-points-and-remaining-depth-gap"></a>
 <a id="two-open-resource-gaps"></a>
@@ -160,11 +126,9 @@ and may be expensive. The bounds concern quantum circuits.
 
 ## What changes if borrowed qubits must return exactly?
 
-The fast circuit above approximates the frame and the borrowed identity
-jointly. Requiring the circuit to factor **exactly** as $`U\otimes I_b`$
-leaves only the logical approximation error. With zero initialized helpers,
-the determinant limits the phase we can implement. At error $`1/64`$ the
-[sharp minimum](docs/ZERO_CLEAN_FRAMES.md) for the phase-dressed family is
+With zero initialized helpers, requiring $`\widehat W=U\otimes I_b`$
+exactly limits the attainable determinant phases. To cover the entire
+phase-dressed family at error $`1/64`$, the [sharp minimum](docs/ZERO_CLEAN_FRAMES.md) is
 
 | Logical qubits | 8 or more | 7 | 6 | 5 | 4 or fewer |
 |---|---|---|---|---|---|
@@ -191,19 +155,19 @@ See the [depth frontier](docs/OPEN_PROBLEM.md#current-status).
 
 ## Supporting results and applications
 
-The [supporting results](manuscript/PUBLICATION_SCOPE.md#supporting-results)
-retain the original A–D labels and their separate resource assumptions.
+[Results A–D](manuscript/PUBLICATION_SCOPE.md#supporting-results) use different gate sets or workspace budgets.
 
-| Result | Scope |
-|---|---|
-| [A. Exact synthesis](docs/COMPILER_THEOREM.md) | Optimal size and total depth for every clean budget $`m\ge0`$ using arbitrary one-qubit gates and CNOTs, with the Yuan–Zhang toolkit |
-| [B. Sufficient clean work](docs/FAULT_TOLERANT_COMPILER.md) | Matching T-count as precision and width vary |
-| [C. One clean qubit](research/endpoint/GROWING_SOURCE_COMPILER.md#11-precision-uniform-one-clean-count) | Precision-uniform T-count with explicit borrowed-space thresholds |
-| [D. Count and depth](research/depth/UNIFORM_SUBTREE_DEPTH.md) | Simultaneous bounds at variable precision and the [earlier baseline](docs/UNIFORM_PRECISION_DEPTH.md) |
-
-For A, the upper bounds hold for every parameter tuple and the matching
-lower bounds hold in the worst case over the Hopf-frame family, uniformly
-in the clean-workspace budget.
+- **A.** The [exact compiler](docs/COMPILER_THEOREM.md) uses Yuan–Zhang's
+  toolkit for every clean budget $`m\ge0`$. With arbitrary one-qubit gates
+  and CNOTs, the size and depth upper bounds hold for every parameter tuple.
+  Matching lower bounds hold in the worst case over the Hopf-frame family,
+  uniformly in the clean-workspace budget.
+- **B and C.** The optimal T-count at variable precision holds with
+  [sufficient clean work](docs/FAULT_TOLERANT_COMPILER.md) or
+  [one clean qubit](research/endpoint/GROWING_SOURCE_COMPILER.md#11-precision-uniform-one-clean-count)
+  at the respective width thresholds.
+- **D.** [Simultaneous count and depth](research/depth/UNIFORM_SUBTREE_DEPTH.md)
+  at variable precision extend the [earlier bound](docs/UNIFORM_PRECISION_DEPTH.md).
 
 ### Hopf-independent Clifford+T results
 
@@ -218,15 +182,11 @@ in the clean-workspace budget.
 
 ### Operational consequence
 
-The [two-qubit example](docs/COMPILER_BOUNDARIES.md#2-two-qubit-global-state-column-counterexample)
-shows how changing the other columns changes the decoded gradient.
-[Fixed-decoder QBP](docs/QBP_CONSEQUENCE.md) and its [error analysis](docs/QBP_APPROXIMATION.md)
-use the actual compiled circuit and adjoint. The [state-based supplement](supplements/state_based_qbp/README.md)
-changes the decoder and has a separate guarantee.
-
-Here the compiler receives the angles. When an objective determines the
-new angles and keeps them hidden, [Hopf Coherent Updates](https://github.com/GoGoKo699/Hopf-Coherent-Updates/blob/main/science/next-qbp.md)
-asks how many objective calls the next gradient readout needs.
+Changing a marker column can [change the decoded gradient](docs/COMPILER_BOUNDARIES.md#2-two-qubit-global-state-column-counterexample).
+[Fixed-decoder QBP](docs/QBP_CONSEQUENCE.md) uses the compiled circuit
+and its [actual adjoint](docs/QBP_APPROXIMATION.md). The [state-based supplement](supplements/state_based_qbp/README.md)
+changes the decoder. When the new angles are hidden, [Hopf Coherent Updates](https://github.com/GoGoKo699/Hopf-Coherent-Updates/blob/main/science/next-qbp.md)
+counts objective calls for the next response.
 
 ## Evidence and reproduction
 
@@ -245,11 +205,7 @@ python scripts/certificates/native_depth_frontier/verify_clifford_frames.py
 python validate.py --quiet
 ```
 
-[Full verification procedure](scripts/README.md#research-validation) · [Lookup checks](scripts/certificates/indicator_transfer/README.md) · [Fault-tolerant fixtures](verification/fault_tolerant/README.md) · [Source map](docs/SOURCE_MAP.md) · [Related work](docs/RELATED_WORK.md)
-
-The [research catalogue](research/README.md) preserves earlier constructions
-and scoped limitations. [WORKSPACE](WORKSPACE.md) gives the audit order.
-[llms.txt](llms.txt) indexes statements and proofs for retrieval.
+[Full verification procedure](scripts/README.md#research-validation) · [Research catalogue](research/README.md) · [Audit order](WORKSPACE.md) · [Source map](docs/SOURCE_MAP.md) · [Retrieval index](llms.txt)
 
 Hopf geometry and gradient records originate in
 [Hopf-ansatz](https://github.com/GoGoKo699/Hopf-ansatz) and

@@ -3,75 +3,34 @@
 <a id="mandate"></a>
 
 Work only in **GoGoKo699/Hopf-Frame-Compilation**. Modification and merge
-are authorized. The paper is **Sublogarithmic T-Depth for Complete Hopf Frames**.
-Start from the [nine-section plan](manuscript/README.md), the
-[proof walkthrough](REVIEW.md) and the [three theorem statements](manuscript/PUBLICATION_SCOPE.md).
-The signed-clock proof settles the sublogarithmic question. The remaining
-constant-depth questions for states and frames are distinct. The
-changed-decoder supplement remains separate.
+are authorized. For the paper, see the [nine-section plan](manuscript/README.md)
+and [proof walkthrough](REVIEW.md).
 
 <a id="current-checkpoint-native-source-scope-and-complete-readout"></a>
 
 ## Current checkpoint
 
-Theorem 2 on complete frames is central. Theorem 1 is its state
-corollary. The theorem numbers and original anchors remain stable.
-To check the proof, start with the word queries underlying Theorem 3. The
-[transfer](research/depth/QUERY_DEPTH_FRAME_TRANSFER.md) needs several
-output lengths and widths. After Clifford resynthesis, restrict the
-complete operator to its state column. Only the query promises exact
-workspace return among the three theorems.
-
-For [zero initialized helpers at fixed precision](docs/JOINT_RETURN_FRAMES.md),
-check cancellation on all suffixes and literal phases on every borrowed
-word. The error includes the joint return of the borrowed register.
-
-For the [separate exact-return result](docs/ZERO_CLEAN_FRAMES.md),
-check the determinant restriction, recursive leaf phase and variable
-table widths against the [finite tests](tests/test_zero_clean_frames.py).
-At error $`2^{-L}`$, $`L\ge6`$, the sharp phase-dressed condition with
-no clean qubit is $`n+\min\{B,3\}\ge L+2`$. The
-[companion paper](https://github.com/GoGoKo699/Borrowed-Qubit-State-Preparation) treats state preparation and initialization.
-The [source map](docs/SOURCE_MAP.md) distinguishes the shared clocks
-from the later rotation and lookup arguments.
-
-The sublogarithmic construction compares **ratios** of unknown Fourier labels. Within
-each row, a tree of pairwise ratios lets all distributed clocks contribute
-the same odd multiple of the mismatch count. The counter starts at an
-unknown label. Comparing its old and new values in units of the root
-clock detects a match exactly. The final bit is independent of the
-entire clock sector. Distinct rows can therefore run on disjoint private
-registers with only the address shared.
+The signed-clock proof settles sublogarithmic T-depth. Whether constant
+depth suffices remains open separately for complete frames and states.
+No further research target is assumed.
 
 <a id="current-depth-frontier"></a>
 
 ## Destination and strongest established statements
 
-For $`N=2^n`$, with no initialized helpers and full error at most $`1/64`$,
-both prescribed families have a single native circuit with
+Use the [resource frontier](docs/OPEN_PROBLEM.md#current-status) for
+current bounds and the [theorem statements](manuscript/PUBLICATION_SCOPE.md)
+for precise hypotheses. Three distinctions matter when resuming work.
 
-```math
- \begin{aligned}
- D_T&=2^{O(\sqrt{\log\log(n+4)})}=(\log n)^{o(1)},\\
- T,\ b_{\rm dirty}&=O(\sqrt N),\qquad G=O(N/n).
- \end{aligned}
-```
-
-This includes all columns, literal phase, arbitrary dirty inputs and
-references, leakage and work return. It uses terminating classical
-preprocessing with no efficiency claim. The construction is asymptotic.
-Its auxiliary table sizes can be very large.
-
-The [direct proof](research/depth/SIGNED_CLOCK_ALIGNMENT.md) already gives
-$`O(\sqrt{\log(n+2)}\,(\log\log(n+4))^4)`$. The stronger bound uses
-[recursive key routing](research/depth/SHIFTED_KEY_ROUTING.md).
-
-The [resource frontier](docs/OPEN_PROBLEM.md#current-status) distinguishes
-this result from [R96](research/depth/ALL_PRECISION_LINEAR_DEPTH.md) at
-growing precision. R79 is supporting Result D. In older records,
-“selected Result D” and “Results A–D” refer to the
-[supporting results](manuscript/PUBLICATION_SCOPE.md#supporting-results).
-The seven-layer lower bound is specific to the complete-frame problem.
+- Theorem 2 prescribes every column. Theorem 1 restricts it to the
+  state input. Only the complete frame has the seven-layer lower bound.
+- Theorem 3 returns work exactly. The fast frame and its state corollary
+  include return in the joint error. The [companion state paper](https://github.com/GoGoKo699/Borrowed-Qubit-State-Preparation)
+  permits a free completion and returns borrowed work exactly.
+- The [fixed-accuracy transfer](research/depth/QUERY_DEPTH_FRAME_TRANSFER.md)
+  uses word queries at several lengths and widths. At growing precision
+  see [R96](research/depth/ALL_PRECISION_LINEAR_DEPTH.md). The label
+  [Result D](manuscript/PUBLICATION_SCOPE.md#supporting-results) refers to R79.
 
 <a id="main-unfinished-route-and-exact-missing-operation"></a>
 <a id="research-plan-prove-a-complete-decision-mechanism-before-extending-a-word"></a>
@@ -86,7 +45,13 @@ The seven-layer lower bound is specific to the complete-frame problem.
 4. [Alignment](research/depth/SIGNED_CLOCK_ALIGNMENT.md) uses three edge matchings, four visits to the joint ratio shift and exact displaced indicators. Check the arithmetic sign, all actual adjoints and disjoint T targets across rows.
 5. [Normalization and frame transfer](research/depth/SIGNED_CLOCK_ALIGNMENT.md#5-normalization-and-fixed-accuracy-frames) use three balanced blocks, the R91 allocation, R98 and exact Clifford resynthesis. The source is exact, so the frame approximation budget is unchanged.
 6. [Recursive improvement](research/depth/SHIFTED_KEY_ROUTING.md) replaces the ternary step with reversible binary shifts. Check the collision count, the strictly smaller input arities, the constant number of recursive table layers and the final volume induction.
-7. [State preparation and counts](manuscript/PUBLICATION_SCOPE.md#proof-of-the-main-results) follow from the phase-dressed frame and the separate state lower bounds. Distinguish the joint vector error from the independent exact-reset construction using initialized ancillas.
+7. [Removing the helper](docs/JOINT_RETURN_FRAMES.md) requires cancellation on every suffix and literal phases on every borrowed word. Check the [state restriction and count lower bounds](manuscript/PUBLICATION_SCOPE.md#proof-of-the-main-results) separately from exact initialized reset.
+
+For the independent [exact-return compiler](docs/ZERO_CLEAN_FRAMES.md),
+check the determinant restriction, recursive leaf phase and variable table
+widths against the [finite tests](tests/test_zero_clean_frames.py).
+The [source map](docs/SOURCE_MAP.md) tracks the shared clocks and later
+rotation and lookup arguments.
 
 ### Internal audit of [3e1dde48](https://github.com/GoGoKo699/Hopf-Frame-Compilation/commit/3e1dde48c768f49893c5a673bf825fba2048fee3)
 
@@ -103,10 +68,7 @@ uses at most 80 sequential child indicator visits per promoted relative
 XOR. Count the physical slots before recursing. The guard in Section 4
 ensures strict descent.
 
-The [finite replays](scripts/certificates/indicator_transfer/README.md)
-verify individual steps at small sizes. The universal claims rest on
-the analytical proofs. External technical review remains
-advisable before relying on the result for publication.
+[Finite replays](scripts/certificates/indicator_transfer/README.md) check these steps at small sizes.
 
 <a id="the-two-useful-source-interfaces"></a>
 <a id="other-retained-results-and-alternatives"></a>
@@ -114,19 +76,12 @@ advisable before relying on the result for publication.
 
 ## Stopped routes, reopening conditions and superseded instructions
 
-The earlier [shared-clock readout M](research/depth/COHERENT_COUNTER_SOURCE.md#signed-clock-translates)
-is no longer needed. Its direct simultaneous implementation was not
-used. Independent short lists of its original shifted predicates
-still fail. Alignment instead modifies the power of every clock using
-data from neighboring clocks and compares to the original counter.
-The list obstruction does not cover those operations.
-
-The [route register](research/ROUTE_DECISIONS.md) and [history](research/ROUTE_HISTORY.md)
-retain the earlier approaches. Statements that a sublogarithmic source
-is missing refer to their local construction or to the earlier state
-of the project. The proof above supersedes those general status claims.
-The [signed packing](research/depth/FULL_SIGN_CHOI_PACKING.md) remains
-relevant to optimality. No further research target is assumed here.
+Independent short lists of the [original shifted predicates](research/depth/COHERENT_COUNTER_SOURCE.md#signed-clock-translates)
+still fail. Alignment changes each clock power using neighboring labels,
+outside that obstruction. For earlier routes see the [decisions](research/ROUTE_DECISIONS.md)
+and [history](research/ROUTE_HISTORY.md). Claims there that a general
+sublogarithmic source is missing are superseded. [Signed packing](research/depth/FULL_SIGN_CHOI_PACKING.md)
+remains relevant to optimality.
 
 <a id="research-decision-and-stopping-rules"></a>
 <a id="continuing-toward-the-general-answer"></a>
