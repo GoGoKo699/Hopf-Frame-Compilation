@@ -2,6 +2,7 @@ name: validation
 
 on:
   push:
+    branches: [main]
   pull_request:
   workflow_dispatch:
 
@@ -14,6 +15,10 @@ concurrency:
 
 jobs:
   analytic:
+    env:
+      OPENBLAS_NUM_THREADS: "1"
+      OMP_NUM_THREADS: "1"
+      MKL_NUM_THREADS: "1"
     strategy:
       fail-fast: false
       matrix:
@@ -21,6 +26,9 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 2
+          persist-credentials: false
       - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
         with:
           python-version: ${{ matrix.python-version }}
@@ -40,7 +48,9 @@ jobs:
       - name: Reproduce both native complex-gradient streams
         run: python scripts/complex_coarse_native_example.py
       - name: Run deterministic validation
-        run: python validate.py
+        env:
+          PR_BASE: ${{ github.event.pull_request.base.sha }}
+        run: python validate.py --jobs 4 --pr-base "$PR_BASE"
       - name: Reproduce fault-tolerant exact fixtures and budgets
         run: python scripts/verify_fault_tolerant.py
       - name: Exercise unified Yuan--Zhang resource ledger

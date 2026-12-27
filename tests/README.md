@@ -154,6 +154,7 @@ routes to the remaining suites and their detailed evidence contracts.
 | [`test_literature_policy.py`](test_literature_policy.py) | Does the active proof use one compiler framework and maintain the declared contribution boundary? |
 | [`test_reviewer_narrative.py`](test_reviewer_narrative.py) | Do the primary reading route, diagrams, links, terminology, and source-version statements remain coherent? |
 | [`test_repository_navigation.py`](test_repository_navigation.py) | Do public entry anchors remain compatible, research and test catalogues stay complete, and entry pages retain their routing role? |
+| [Validation runner](test_validation.py) | Do short runs require an explicit scope, parallel failures surface, and cached exact operations preserve their values? |
 | [`test_math_typography.py`](test_math_typography.py) | Do notation, quantifiers, adjoints, and mathematical prose retain their intended meaning? |
 | [`test_hyphen_inline_math.py`](test_hyphen_inline_math.py) | Does inline mathematics next to a word hyphen use the protected GitHub syntax? |
 | [`test_presentation.py`](test_presentation.py) | Does the presentation checker detect damaged math handoffs, diagram overflow, overlapping labels, and obscured connectors? |
@@ -228,19 +229,15 @@ not enlarge the selected compiler claims.
 
 ## Run the suite
 
-```bash
-python validate.py
-```
+`python validate.py` runs all discovered tests. Use `--jobs 4` to run
+modules concurrently or `--quick` for a short sanity check. The
+[validation procedure](../scripts/README.md#research-validation) covers
+targeted selection and the separate exact receipt suites.
 
-The validation entry point prints the Python and NumPy versions and executes the
-complete unittest collection. The standalone exact receipt suites are run
-separately with `python scripts/verify_fault_tolerant.py`.
-
-The shorter orientation is:
-
-```bash
-python scripts/reviewer_walkthrough.py
-```
+Six slow field tests share repeated additions and multiplications of
+immutable exact scalars within each test. The [bounded caches](exact_matrices.py)
+use the original operators on a miss and restore them on exit. No circuit,
+column, expected output or pass result is cached.
 
 The [verification map](../docs/VERIFICATION.md) explains which statements are
 proved analytically, represented as explicit schedules, imported from the

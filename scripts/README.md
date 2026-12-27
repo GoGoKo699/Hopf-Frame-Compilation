@@ -8,10 +8,22 @@ replace the analytic proof.
 
 ## Research validation
 
-Run commands from the repository root. During an edit, select the affected
-modules below; the [verification catalogue](../docs/reference/VERIFICATION_CATALOGUE.md#catalogue-index)
-owns their detailed evidence contracts and maps the other research components.
-Use [WORKSPACE](../WORKSPACE.md) for the current question, not this command map.
+Run from the repository root. Choose the smallest useful check while editing.
+
+| Purpose | Command | Coverage |
+|---|---|---|
+| Quick sanity check | `python validate.py --quick --quiet` | Navigation, typography, presentation rules, provenance and small checks of frames, joint error, exact return and the certificate runner |
+| Targeted check | `python validate.py --target tests.test_frames tests.test_joint_return_frames` | The named modules. A dotted class or method name works too. |
+| Full collection | `python validate.py --jobs 4` | All discovered tests, including the quick checks. No selection flag means full discovery. |
+
+Use `--list` to inspect the selection without running it. With `--jobs`,
+each discovered module runs intact in one process. The summary reports
+the slowest groups. Use fewer workers on machines with limited memory.
+The default is one. With several processes set `OPENBLAS_NUM_THREADS=1`
+and `OMP_NUM_THREADS=1` to avoid competing thread pools.
+
+The [verification catalogue](../docs/reference/VERIFICATION_CATALOGUE.md#catalogue-index)
+records what each fixture proves. [WORKSPACE](../WORKSPACE.md) tracks the current question.
 
 | Changed material | Focused checks |
 | --- | --- |
@@ -31,15 +43,9 @@ Use [WORKSPACE](../WORKSPACE.md) for the current question, not this command map.
 | [Weak complete-probe domain](../research/depth/WEAK_PROBE_PAULI_DOMAIN.md) | [`test_weak_probe_pauli_domain`](../tests/test_weak_probe_pauli_domain.py) |
 | [Clifford-sector degree barrier](../research/depth/FIELD_SECTOR_DEGREE_BARRIER.md) and signed helper tableaux | [`test_field_sector_degree`](../tests/test_field_sector_degree.py), [`test_field_sector_tableaux`](../tests/test_field_sector_tableaux.py) |
 
-For example, the working-document checks run with:
-
-```bash
-python -m unittest tests.test_repository_navigation tests.test_reviewer_narrative tests.test_math_typography tests.test_presentation
-```
-
-Use the same `python -m unittest tests.<module>` form for the affected scientific
-suites. A bounded fixture checks its stated identities and implementation;
-the linked proof retains responsibility for all-size claims and scope.
+A short run checks the chosen scope only. The full collection includes
+every discovered module. The independent certificate, fixture and
+[presentation checks](#visual-checks) cover additional evidence.
 
 Before merging, run the complete local gate on the final reviewed tree:
 
@@ -49,7 +55,7 @@ python scripts/reviewer_walkthrough.py
 python scripts/coarse_frame_native_example.py
 python scripts/complex_coarse_native_example.py
 python scripts/residual_qbp_native_example.py --q 16
-python validate.py --quiet
+python validate.py --jobs 4 --quiet
 python scripts/verify_fault_tolerant.py
 python scripts/check_upstream_sync.py --offline
 python scripts/unified_resource_ledger.py --n 12 --format json
@@ -176,11 +182,7 @@ listed in [`SYNC.md`](../SYNC.md) and
 
 ## Complete deterministic suite
 
-```bash
-python validate.py
-```
-
-The complete test map is in [`tests/README.md`](../tests/README.md).
+See the [full command sequence](#research-validation) and [test map](../tests/README.md).
 
 ## Fault-tolerant checks
 
