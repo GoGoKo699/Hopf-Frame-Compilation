@@ -20,6 +20,17 @@ phase restoration and precision-dependent frame packing are proved here.
 The [source comparison](../RELATED_WORK.md#shared-lookup-and-state-preparation)
 identifies the earlier Hopf ingredients.
 
+### Guarded counting
+
+[Høyer and Špalek, Theorem 20](https://arxiv.org/pdf/quant-ph/0208043#page=14)
+treat exact weight with unbounded fan-out and [Takahashi and Tani](https://arxiv.org/abs/1112.6063)
+treat exact OR. Their [uninitialized-qubit work](https://arxiv.org/abs/1608.07020)
+allows initialized scratch. These are comparisons. The [guarded count](../../research/depth/GUARDED_COUNT.md)
+uses local clock primitives and [four passes](../../research/depth/LOG_STAR_FRAMES.md)
+convert its result to an approximate XOR. The [exact-return transfer](../../research/depth/EXACT_WORK_TRANSFER.md)
+uses [the companion scalar alphabet, Section 11](https://github.com/GoGoKo699/Borrowed-Qubit-State-Preparation/blob/4c28a155471e461e75ba60279fbda2743103633a/paper/11-rotations.md)
+and the exact word-query route. No uniform-in-precision improvement is inferred.
+
 ## Catalogue index
 
 | Material | Location | Reading status |

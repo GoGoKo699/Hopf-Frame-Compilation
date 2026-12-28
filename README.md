@@ -17,16 +17,18 @@ gate count. Write $`N=2^n`$. The same circuit achieves all five bounds.
 
 | Resource | Bound |
 |---|---|
-| Native T-depth | $`2^{O(\sqrt{\log\log(n+4)})}=(\log n)^{o(1)}`$ |
+| Native T-depth | $`2^{O(1+\log^* n)}`$ |
 | T gates, including inverses | $`O(\sqrt N)`$ |
 | Total elementary gates, including Cliffords | $`O(N/n)`$ |
-| Initialized ancillas | [Zero](docs/JOINT_RETURN_FRAMES.md) |
+| Initialized ancillas | [Zero](research/depth/LOG_STAR_FRAMES.md) |
 | Borrowed qubits | $`O(\sqrt N)`$ |
 
 T-depth counts parallel layers of T or inverse-T gates with arbitrary
 Clifford circuits between them. Those Cliffords count toward total size.
 Borrowed qubits may start entangled with a reference. Their return is
 included in the operator error. The optimal T-depth remains open.
+Here $`\log^* n`$ counts binary logarithms to reach at most one.
+The bound grows more slowly than any fixed iterated logarithm.
 
 [Read the nine sections](REVIEW.md) · [Theorem statements](manuscript/PUBLICATION_SCOPE.md) · [Paper structure](manuscript/README.md) · [Proof map](docs/README.md) · [Verification](docs/VERIFICATION.md)
 
@@ -62,7 +64,7 @@ $`|\phi\rangle`$ in the phase-dressed family.
 
 Even at this singular point, the [supplied parameters](docs/HOPF_INTERFACE.md)
 fix the second output. For either a real frame or its phase-dressed
-version $`W=D_{\rm ph}W_{\mathbb R}`$, the [fixed-precision corollary](docs/JOINT_RETURN_FRAMES.md)
+version $`W=D_{\rm ph}W_{\mathbb R}`$, the [fixed-precision construction](research/depth/LOG_STAR_FRAMES.md)
 of [Theorem 2](manuscript/PUBLICATION_SCOPE.md#theorem-2) gives
 
 ```math
@@ -94,7 +96,7 @@ ancillas** implements
  |x,y,w\rangle\longmapsto|x,y\oplus f(x),w\rangle
 ```
 
-at the same T-depth order, with $`O(\sqrt N)`$ T gates and $`O(\sqrt N)`$
+at T-depth $`2^{O(\sqrt{\log\log(n+4)})}`$, with $`O(\sqrt N)`$ T gates and $`O(\sqrt N)`$
 borrowed qubits. It returns the arbitrary workspace $`w`$ exactly,
 including phases. This is the one-bit case of the [word lookup theorem](manuscript/PUBLICATION_SCOPE.md#theorem-3).
 
@@ -105,10 +107,16 @@ counter on every input.
 
 ## How the bounds fit together
 
-[Recursive routing](research/depth/SHIFTED_KEY_ROUTING.md) reduces lookup
-depth. The [frame transfer](research/depth/QUERY_DEPTH_FRAME_TRANSFER.md)
-uses [word queries](research/depth/PARALLEL_BILINEAR_WORD_QUERY.md) at several
-widths and [paired routing](research/depth/PAIRED_PERMUTATION_ROUTING.md).
+The [exact lookup](research/depth/SHIFTED_KEY_ROUTING.md) supports
+[frame synthesis](research/depth/QUERY_DEPTH_FRAME_TRANSFER.md) through
+[variable-width word queries](research/depth/PARALLEL_BILINEAR_WORD_QUERY.md).
+
+For the faster joint guarantee a [guarded count](research/depth/GUARDED_COUNT.md)
+makes failures silent. Only the matching row can contribute to a given
+output character. In [four passes](research/depth/LOG_STAR_FRAMES.md#four-pass)
+the circuit tests that row in two bases. The overlap of the failure
+subspaces controls the error on every input. Removing the helper at
+each early stage keeps the long tables small enough for the count bounds.
 [Clifford resynthesis](research/depth/CLIFFORD_COUNT_AT_SQUARE_ROOT_WIDTH.md#claim)
 then reduces total size while preserving the unitary and T-depth bound.
 
@@ -142,6 +150,17 @@ gates and $`\Theta(NL/\log_2(W+2))`$ total gates with
 $`W=\min\{n+B,\sqrt{NL}\}`$. The [layerwise compiler](docs/ZERO_CLEAN_FRAMES.md#deterministic-compilation)
 takes $`O(NL)`$ input bits and $`N\,\mathrm{poly}(n)`$ classical bit
 operations. It processes levels sequentially.
+
+For **fixed** $`L`$, the [faster exact-return construction](research/depth/EXACT_WORK_TRANSFER.md)
+uses a clock on logical wires. At $`w=\min\{n+B,\sqrt N\}`$ it gives
+
+```math
+ D_T=O_L\!\left(N/w^2+2^{C\sqrt{\log_2\log_2(n+4)}}\right).
+```
+
+It preserves the count orders and covers every real frame at any
+budget. Only the logical unitary incurs approximation error.
+Whether the faster joint depth also permits exact return remains open.
 
 ## Can the T-depth be constant?
 

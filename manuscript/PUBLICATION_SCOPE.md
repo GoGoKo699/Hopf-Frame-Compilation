@@ -9,14 +9,12 @@
 ## The central claim
 
 [Theorem 2](#theorem-2) compiles prescribed frames in sublogarithmic
-native T-depth with both gate counts worst-case optimal. It uses the
-word queries behind [Theorem 3](#theorem-3) and implies the state
-preparation result, [Theorem 1](#theorem-1). The numbering is stable.
-
-With no initialized helpers, distinguish [joint return error](../docs/JOINT_RETURN_FRAMES.md)
-at fixed precision from the [exact-return threshold](#complete-frames-without-initialized-helpers).
-The threshold suffices for both families. The determinant proves
-necessity only for the phase-dressed family.
+native T-depth with both counts worst-case optimal. The
+[guarded construction](../research/depth/LOG_STAR_FRAMES.md) gives the fastest
+joint guarantee. Restriction to the first column gives [Theorem 1](#theorem-1).
+[Theorem 3](#theorem-3) supplies exact queries for the separate
+[exact-return construction](#complete-frames-without-initialized-helpers).
+The theorem numbers are stable.
 
 ## Model and main results
 
@@ -29,7 +27,8 @@ charge sources, table queries and their actual inverses. They require
 no resets, postselection or QRAM. Certified classical preprocessing
 is outside the quantum gate counts and can be expensive.
 
-Use a common nondecreasing depth bound
+Write $`\log^*n`$ for the number of binary logarithms needed to reach
+at most one. For exact queries and the exact-return construction use
 $`d(n)=2^{C\sqrt{\log_2\log_2(n+4)}}`$ for a sufficiently large absolute
 constant $`C`$. Thus $`d(n)=(\log n)^{o(1)}=o(\log n)`$.
 
@@ -43,7 +42,7 @@ One circuit $`V`$ uses one clean ancilla and $`b=O(\sqrt N)`$ borrowed
 qubits. It satisfies all of the following bounds together.
 
 ```math
-T=O(\sqrt N),\qquad G+T=O(N/n),\qquad D_T=O(d(n)).
+T=O(\sqrt N),\qquad G+T=O(N/n),\qquad D_T=2^{O(1+\log^* n)}.
 ```
 
 ```math
@@ -64,15 +63,15 @@ arbitrary borrowed qubits alone, with
 \begin{aligned}
 \|\widehat W-W\otimes I_b\|_{\rm op}&\lt 2^{-L},\\
 T&=O_L(\sqrt N),\\
-G+T&=O_L(N/n),\qquad D_T=O_L(d(n)).
+G+T&=O_L(N/n),\qquad D_T=2^{O_L(1+\log^* n)}.
 \end{aligned}
 ```
 
-The [proof](../docs/JOINT_RETURN_FRAMES.md) uses the fixed-precision
-one-helper transfer inside two conjugations per stage on trailing data bits.
-It adds the leaf phases by modular addition on an arbitrary borrowed word.
-Both count lower bounds persist since the one-helper model allows
-leaving its helper untouched.
+The [zero-helper proof](../research/depth/LOG_STAR_FRAMES.md) gives
+the one-helper statement at $`L=6`$ by leaving the clean wire untouched.
+Both count lower bounds persist under this restriction. The
+[earlier joint-return construction](../docs/JOINT_RETURN_FRAMES.md)
+uses exact lookup and gives $`O_L(d(n))`$ depth.
 
 <a id="theorem-1"></a>
 
@@ -84,7 +83,7 @@ For every complex $`n`$-qubit pure state $`|\psi\rangle`$, one circuit
 $`V`$ uses one clean ancilla and $`b=O(\sqrt N)`$ borrowed qubits with
 
 ```math
-T=O(\sqrt N),\qquad G+T=O(N/n),\qquad D_T=O(d(n)).
+T=O(\sqrt N),\qquad G+T=O(N/n),\qquad D_T=2^{O(1+\log^* n)}.
 ```
 
 For every unit vector
@@ -117,10 +116,9 @@ Given certified amplitudes, one can avoid deciding exact zeros.
 Enumerate a dense set of rational angle and phase tuples. At step $`k`$,
 refine the first $`k`$ vector error estimates to accuracy $`2^{-k}`$.
 Stop when a first column is certified within $`1/128`$ of the target. Continuity and density guarantee
-termination. At $`L=7`$, the [one-helper transfer](../research/depth/QUERY_DEPTH_FRAME_TRANSFER.md#1-a-precise-query-hypothesis-and-conditional-theorem)
-or its [zero-helper corollary](../docs/JOINT_RETURN_FRAMES.md) spends at most
-another $`1/128`$ with the same asymptotic
-bounds. This choice of completion applies only when preparing a state.
+termination. At $`L=7`$, the [joint compiler](../research/depth/LOG_STAR_FRAMES.md)
+spends at most another $`1/128`$ with the same asymptotic bounds.
+This choice of completion applies only when preparing a state.
 
 For a direct preparation using no initialized helpers and exact borrowed
 return, see [The Cost of Initialization in Quantum State Preparation](https://github.com/GoGoKo699/Borrowed-Qubit-State-Preparation).
@@ -153,7 +151,7 @@ D_T=O(d(p)+Ms/B^2).
 
 Here $`C_Q`$ is an absolute constant and a zero-bit address needs only
 a constant row of bit flips. Take $`p=n`$, $`s=1`$ and a sufficiently
-large $`B=\Theta(\sqrt N)`$ for the Boolean statement. Theorem 2
+large $`B=\Theta(\sqrt N)`$ for the Boolean statement. The exact-return compiler
 uses the full word bound at several widths.
 
 ## Proof of the main results
@@ -161,13 +159,18 @@ uses the full word bound at several widths.
 **Upper bounds.** [Recursive key shifts](../research/depth/SHIFTED_KEY_ROUTING.md)
 and [shared-layer fusion](../research/depth/POLYNOMIAL_OVERHEAD_INDICATOR_FUSION.md#fixed-singly-exponential-source-costs-suffice)
 supply the indicators for the [bilinear word allocation](../research/depth/PARALLEL_BILINEAR_WORD_QUERY.md#4-an-allocation-at-every-sufficient-dirty-width).
-Apply the [query-to-frame theorem](../research/depth/QUERY_DEPTH_FRAME_TRANSFER.md#1-a-precise-query-hypothesis-and-conditional-theorem)
-at $`L=6`$ and sufficiently large $`b=\Theta(\sqrt N)`$. Exact queries add
-no error. For both families the resulting depth is
+This proves Theorem 3. The [earlier transfer](../research/depth/QUERY_DEPTH_FRAME_TRANSFER.md#1-a-precise-query-hypothesis-and-conditional-theorem)
+has an additive doubly logarithmic depth cost.
 
-```math
-D_T=O(N/b^2+d(2n+10)+\log_2\log_2(n+4))=O(d(n)).
-```
+For the stronger joint bound, the [guarded count](../research/depth/GUARDED_COUNT.md)
+is exact on every mask sector, with a data-independent failure flag.
+In the [four-pass conversion](../research/depth/LOG_STAR_FRAMES.md#four-pass)
+the matching row has two failure projectors $`P,Q`$. The phase error
+at an active character is exactly $`2\mu\sqrt{2-\mu^2}`$ with
+$`\mu=\|PQ\|_{\mathrm{op}}`$ before replacing the shorter shift queries.
+The [word construction](../research/depth/LOG_STAR_FRAMES.md#word-lookup)
+pays for all recursive calls. Local helper removal, parallel capped
+references and the terminal catalogue then give the asserted joint depth.
 
 At physical width $`q=\Theta(\sqrt N)`$,
 [Clifford resynthesis](../research/depth/CLIFFORD_COUNT_AT_SQUARE_ROOT_WIDTH.md#claim)
@@ -210,9 +213,25 @@ D_T&=O(NL/q^2+n(L+\log_2(n+2)+d(n))).
 The [layerwise construction](../docs/ZERO_CLEAN_FRAMES.md) has optimal
 worst-case counts at every feasible budget, and optimal depth whenever
 $`NL/q^2=\Omega(n(L+\log(n+2)+d(n)))`$. Its finite input and
-classical time bounds apply only to that construction. The [sublogarithmic
-corollary](../docs/JOINT_RETURN_FRAMES.md) allows joint return error and
-therefore has no such determinant threshold.
+classical time bounds apply only to that construction. The [joint approximation](../research/depth/LOG_STAR_FRAMES.md)
+allows small work error and has no such threshold.
+
+**Fixed precision with exact work return.** For fixed $`L`$ put
+$`w=\min\{n+B,\sqrt N\}`$. The [logical-clock construction](../research/depth/EXACT_WORK_TRANSFER.md)
+gives $`\widehat W=U\otimes I_b`$ literally, $`b\le B`$ and
+$`\|U-F\|_{\mathrm{op}}\lt 2^{-L}`$, with
+
+```math
+\begin{aligned}
+ T&=O_L(N/w),\qquad G+T=O_L(N/\log_2(w+2)),\\
+ D_T&=O_L(N/w^2+d(n)).
+\end{aligned}
+```
+
+It covers every real frame at every budget and the phase-dressed family
+in the same sharp range. The proof requires exact word queries and
+factorization on both initial values of the temporary flag. The
+joint bound alone does not imply that identity.
 
 <a id="four-principal-results"></a>
 
@@ -221,7 +240,7 @@ therefore has no such determinant threshold.
 Results A–D give exact-model and variable-precision comparisons for the
 appendices. They use different circuits. In particular, D records the
 all-precision R79 schedule. The fixed-accuracy depth in Theorem 2
-comes from exact queries and the R98 transfer.
+uses the guarded lookup and the local transfer above.
 
 Write $`N=2^n`$, $`n\ge1`$. The exact model uses arbitrary one-qubit gates
 and CNOTs with all-to-all connectivity. Its workspace budget is $`m`$ clean
@@ -462,8 +481,8 @@ asymptotic T-depth remains an [open problem](../docs/OPEN_PROBLEM.md#constant-de
 
 ## Contribution and evidence boundaries
 
-The main proof combines exact signed-clock queries, complete-frame transfer
-and Clifford resynthesis. The Hopf geometry and QBP records come from the
+The two transfers use guarded or exact signed-clock queries and
+Clifford resynthesis. The Hopf geometry and QBP records come from the
 earlier Hopf work. UCG synthesis, dirty lookup, Clifford-algebra
 loaders, geometric weighting, oblivious amplification, and block-product
 compression retain their attribution in the [source map](../docs/SOURCE_MAP.md).

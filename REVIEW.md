@@ -15,7 +15,7 @@ prepared state intact.
 
 Can the compiler preserve the whole operator at the optimal gate counts
 for preparing one state? At error $`1/64`$, Theorem 2 does so with
-**fewer than any positive power of $`\log n`$ T rounds**. Section 3
+**$`2^{O(1+\log^* n)}`$ T rounds**. Section 3
 derives the state corollary. Sections 5–6 construct exact lookup,
 Section 7 compiles the frame and Section 8 proves the count bounds.
 
@@ -29,9 +29,8 @@ precision state. The bounds concern quantum resources. The classical
 searches terminate for certified input data and can be very expensive.
 
 Write $`d(n)=2^{C\sqrt{\log_2\log_2(n+4)}}`$ for a sufficiently large
-absolute constant $`C`$. All three tasks admit zero initialized helpers,
-$`O(\sqrt N)`$ borrowed qubits, $`O(\sqrt N)`$ T gates and $`O(d(n))`$
-T-depth simultaneously. The distinction is what the circuit must preserve.
+absolute constant $`C`$. All three use zero initialized helpers and
+$`O(\sqrt N)`$ T gates and borrowed wires.
 
 | Theorem | Required action | Guarantee |
 |---|---|---|
@@ -39,8 +38,8 @@ T-depth simultaneously. The distinction is what the circuit must preserve.
 | 1 | Prepare an arbitrary complex pure state | Joint vector error below $`1/64`$ |
 | 3 | XOR one prescribed Boolean table entry into an arbitrary target | Exact, including literal phase and workspace return |
 
-The first two rows use the [helper-removal corollary](docs/JOINT_RETURN_FRAMES.md)
-and $`O(N/n)`$ total gates. Both errors include borrowed return.
+The first two rows take $`2^{O(1+\log^*n)}`$ T layers and $`O(N/n)`$
+gates, including work return in the error. Exact lookup takes $`O(d(n))`$ layers.
 
 <a id="1-why-the-complete-operator-is-the-target"></a>
 
@@ -213,7 +212,7 @@ Each evaluation costs constant T-depth and has $`O(\sqrt N)`$ T gates.
 Each bank has length $`O(\sqrt N)`$ and its indicator is visited twice.
 This proves the exact Boolean claim.
 
-**The stronger query used by Theorem 2.** The frame compiler needs a
+**Exact word lookup.** The frame compiler needs a
 whole word and a choice of widths. For $`M_0=2^a`$ rows of $`s\ge1`$
 bits and a budget of $`B\ge C_Q(a+2)`$ additional borrowed qubits,
 the [word allocation](research/depth/PARALLEL_BILINEAR_WORD_QUERY.md#4-an-allocation-at-every-sufficient-dirty-width)
@@ -275,12 +274,12 @@ the resulting circuit has $`T=O(\sqrt N)`$, $`G=O(N)`$ and
 D_T=O(N/b^2+d(2n+10)+\log\log(n+4))=O(d(n)).
 ```
 
-**Removing the helper.** At fixed precision the [zero-helper construction](docs/JOINT_RETURN_FRAMES.md)
-uses trailing data bits as a clock. Adjacent clock positions cancel all
-but one layer, and a sign reverses that layer off the zero suffix.
-Two such stages suffice before finishing the short remaining tree directly.
-A borrowed modular register supplies the leaf phases. This construction
-also meets the width, T-count and T-depth bounds needed for resynthesis.
+**Faster joint approximation.** A [guarded count](research/depth/GUARDED_COUNT.md)
+makes wrong rows silent. For the matching row, [four passes](research/depth/LOG_STAR_FRAMES.md#four-pass)
+in two bases turn small failure overlap into a full operator bound.
+Recursive shifts use one shorter indicator across all rows. Preparing
+capped references in parallel and [removing the helper](docs/JOINT_RETURN_FRAMES.md)
+at each early stage gives $`2^{O(1+\log^* n)}`$ depth before resynthesis.
 
 ## 8. Simultaneously optimal gate counts
 
@@ -320,7 +319,9 @@ The [zero-clean frame construction](docs/ZERO_CLEAN_FRAMES.md) processes
 the levels sequentially. With exact borrowed return, each of the first
 three borrowed wires halves the spacing of attainable determinant phases.
 Further wires can reduce the counts but cannot refine that spacing.
-The fast circuit allows joint return error.
+A [logical clock](research/depth/EXACT_WORK_TRANSFER.md) achieves
+$`O(d(n))`$ depth at fixed precision and square-root width with exact return.
+Exact return at the faster joint depth is open.
 
 Can the T-depth be bounded by a constant with these simultaneous
 resources? The question remains open for state preparation and for

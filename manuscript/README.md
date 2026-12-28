@@ -13,23 +13,25 @@
 A Hopf frame specifies all columns of a unitary, including the directions
 used for gradient readout. We compile every prescribed real or phase-dressed
 complex magnitude frame to operator error $`1/64`$ in
-$`2^{O(\sqrt{\log\log(n+4)})}`$ native T layers. With $`N=2^n`$ the
+$`2^{O(1+\log^* n)}`$ native T layers. With $`N=2^n`$ the
 same measurement-free circuit uses $`O(\sqrt N)`$ T gates and $`O(N/n)`$
 elementary gates, both worst-case optimal. It uses no initialized helpers
 and $`O(\sqrt N)`$ borrowed qubits. The error includes all workspace.
-Exact lookup by relative clock readings supplies the depth improvement.
+Four passes convert a guarded count to a coherent approximate lookup.
 Arbitrary state preparation follows by selecting the first column.
 
 With no initialized helpers and exact borrowed return, the determinant
 sets a sharp precision threshold for compiling every phase-dressed frame.
 Throughout that range a separate layerwise construction attains both
-optimal counts for real and phase-dressed frames.
+optimal counts for real and phase-dressed frames. At fixed accuracy
+and square-root width, [exact work return](../research/depth/EXACT_WORK_TRANSFER.md)
+also permits $`2^{O(\sqrt{\log\log(n+4)})}`$ T-depth.
 
 ## Paper order
 
 The [three theorem numbers](PUBLICATION_SCOPE.md#model-and-main-results)
 are stable. Begin with the frame, then derive the state corollary.
-The proof uses the word queries behind Theorem 3 to establish Theorem 2.
+The two return guarantees use different word queries.
 
 ### 1. [Introduction](../REVIEW.md#1-introduction)
 
@@ -53,11 +55,11 @@ The [word-query interface](../research/depth/QUERY_DEPTH_FRAME_TRANSFER.md#1-a-p
 
 ### 6. [Recursive depth reduction](../REVIEW.md#6-recursive-depth-reduction)
 
-[Smaller indicators](../research/depth/SHIFTED_KEY_ROUTING.md) reduce depth. The [word allocation](../research/depth/PARALLEL_BILINEAR_WORD_QUERY.md) gives Theorem 3 and the queries used next.
+[Smaller indicators](../research/depth/SHIFTED_KEY_ROUTING.md) reduce depth. The [word allocation](../research/depth/PARALLEL_BILINEAR_WORD_QUERY.md) gives Theorem 3. The [guarded count](../research/depth/GUARDED_COUNT.md) leads to the faster [four-pass approximation](../research/depth/LOG_STAR_FRAMES.md#four-pass).
 
 ### 7. [From coherent lookup to complete frames](../REVIEW.md#7-from-coherent-lookup-to-complete-frames)
 
-The [frame transfer](../research/depth/QUERY_DEPTH_FRAME_TRANSFER.md) accounts for selectors, the terminal table and reuse of the clean flag. The [fixed-precision corollary](../docs/JOINT_RETURN_FRAMES.md) removes this flag using the trailing data bits.
+The [frame transfer](../research/depth/QUERY_DEPTH_FRAME_TRANSFER.md) accounts for selectors, the terminal table and reuse of the clean flag. Local [helper removal](../research/depth/LOG_STAR_FRAMES.md) and parallel reference preparation control the joint depth.
 
 ### 8. [Simultaneously optimal gate counts](../REVIEW.md#8-simultaneously-optimal-gate-counts)
 

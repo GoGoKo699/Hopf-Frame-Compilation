@@ -16,11 +16,18 @@ Both questions remain open at error $`1/64`$ with zero or one clean ancilla, $`O
 
 | Target | Established native T-depth and scope |
 |---|---|
-| Theorem 2 · Complete frames | The [recursive signed-clock construction](../research/depth/SHIFTED_KEY_ROUTING.md) gives $`2^{O(\sqrt{\log\log(n+4)})}`$ depth for both families. [Removing the helper](JOINT_RETURN_FRAMES.md) preserves these orders under joint return error. The [seven-layer worst-case lower bound](#constant-depth-frontier) holds for sufficiently large $`n`$ with one clean ancilla, even at arbitrary finite dirty width and gate counts. |
-| Theorem 1 · Arbitrary pure states | $`2^{O(\sqrt{\log\log(n+4)})}=o(\log n)`$. Restrict a [phase-dressed frame](HOPF_INTERFACE.md#6-phase-dressed-complex-magnitude-frame) to the zero system input. The error includes joint work return. A state preparer may choose any completion, so the frame lower bound does not transfer. |
-| Theorem 3 · Exact Boolean lookup | [Relative clock readout](../research/depth/RELATIVE_CLOCK_WINDOWS.md) and [alignment](../research/depth/SIGNED_CLOCK_ALIGNMENT.md) enable a [general word query](#exact-word-queries-and-frame-depth) with zero clean ancillas and exact return. For one output bit, $`O(\sqrt N)`$ borrowed qubits and T gates suffice at the same depth bound. The frame construction uses multiple output lengths and widths. |
+| Theorem 2 · Complete frames | The [four-pass construction](../research/depth/LOG_STAR_FRAMES.md) gives $`2^{O(1+\log^* n)}`$ depth for both families with joint return error and zero clean ancillas. The [seven-layer worst-case lower bound](#constant-depth-frontier) holds for sufficiently large $`n`$ with one clean ancilla, even at arbitrary finite dirty width and gate counts. |
+| Theorem 1 · Arbitrary pure states | $`2^{O(1+\log^* n)}`$. Restrict a [phase-dressed frame](HOPF_INTERFACE.md#6-phase-dressed-complex-magnitude-frame) to the zero system input. The error includes joint work return. A state preparer may choose any completion, so the frame lower bound does not transfer. |
+| Theorem 3 · Exact Boolean lookup | [Relative clock readout](../research/depth/RELATIVE_CLOCK_WINDOWS.md) and [alignment](../research/depth/SIGNED_CLOCK_ALIGNMENT.md) enable a [general word query](#exact-word-queries-and-frame-depth) with zero clean ancillas and exact return. For one output bit, $`O(\sqrt N)`$ borrowed qubits and T gates suffice at $`2^{O(\sqrt{\log\log(n+4)})}`$ depth. The frame construction uses multiple output lengths and widths. |
 | [Exact borrowed return](ZERO_CLEAN_FRAMES.md) | Without initialized helpers and with borrowed budget $`B`$, the sharp phase-dressed condition at error $`2^{-L}`$ for integer $`L\ge6`$ is $`n+\min\{B,3\}\ge L+2`$. Both counts are optimal in that range. Depth matches $`\Theta(NL/(n+B)^2)`$ when the width term dominates. |
 | Gate counts | [Clifford resynthesis](../research/depth/CLIFFORD_COUNT_AT_SQUARE_ROOT_WIDTH.md) gives sharp worst-case gate counts for Theorems 1 and 2 without increasing T-depth. |
+
+For fixed $`L`$, [exact borrowed return](../research/depth/EXACT_WORK_TRANSFER.md)
+costs at most $`O_L(N/w^2+2^{C\sqrt{\log\log(n+4)}})`$ T layers with
+$`w=\min\{n+B,\sqrt N\}`$. This includes all real frames at every budget
+and the phase-dressed family in the stated range. Can the joint bound
+also be achieved with literal work factorization? Here $`\log^*n`$ counts
+iterations of the binary logarithm to reach at most one.
 
 ### Complete-frame contract and precision tradeoffs
 
@@ -106,8 +113,11 @@ deepest-level entries. [Proof and related families](../research/depth/PREFIX_ROT
 
 ## Complete query transfer and constructive target
 
-The signed-clock proof uses exact word lookup. For a sharper bound,
-the transfer overhead matters even if the queries have constant depth.
+The [guarded count](../research/depth/GUARDED_COUNT.md) and
+[approximate lookup](../research/depth/LOG_STAR_FRAMES.md#word-lookup)
+improve the fixed-accuracy joint bound. Parallel short reference columns
+and local helper removal avoid the doubly logarithmic overhead below.
+The exact-return transfer continues to use exact lookup.
 
 ### Exact word queries and frame depth
 
@@ -141,7 +151,13 @@ assumes exact address preservation on every input. The [one-clean decision
 alternative](../research/depth/PRESCRIBED_SCALAR_TABLES.md#one-clean-decision-source)
 allows address motion but requires a uniform spectral gap on the entire
 initialized code. Its [square-root-width transfer](../research/depth/PRESCRIBED_SCALAR_TABLES.md#square-root-width-signed-gap-transfer)
-does not interpolate to every width. A general doubly logarithmic source remains open.
+does not interpolate to every width. For a fixed-error scalar sign, the
+[new word approximation](../research/depth/LOG_STAR_FRAMES.md#word-lookup)
+already works at every eligible width. Sandwich Z on a borrowed bit
+between a one-bit lookup and its adjoint, then apply Z again. At exact
+lookup the old bit cancels and only the prescribed sign remains.
+Two substitutions cost at most twice the lookup error. The corresponding
+doubly logarithmic bound for **exact** general signs remains open.
 
 The [raw-decision bound](../research/depth/BOOLEAN_QUERY_FRAME_REDUCTION.md#raw-decision-count)
 at a fixed Pauli readout requires $`\Omega(2^{p/2})`$ T gates in the worst

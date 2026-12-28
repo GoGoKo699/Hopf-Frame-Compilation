@@ -9,12 +9,14 @@
 The [paper](../manuscript/README.md) centers on complete frames. The
 [zero-clean theorem](../docs/ZERO_CLEAN_FRAMES.md) uses a separate
 level-by-level schedule for the optimal counts at every feasible budget.
-To verify the sublogarithmic T-depth bound, follow the construction in reverse theorem order.
+At fixed precision the following transfers distinguish joint error from exact return.
 
 | Result | Proofs to read together |
 |---|---|
 | Theorem 3 · Exact Boolean lookup | [Clock alignment](depth/SIGNED_CLOCK_ALIGNMENT.md) and [recursive key routing](depth/SHIFTED_KEY_ROUTING.md) supply exact indicators without initialized work. In the [word query](depth/SIGNED_CLOCK_ALIGNMENT.md#5-normalization-and-fixed-accuracy-frames), take one output bit and square-root borrowed width. |
-| Theorem 2 · Complete frames | [Query transfer](depth/QUERY_DEPTH_FRAME_TRANSFER.md) uses the full range of output lengths and width allocations. [Clifford resynthesis](depth/CLIFFORD_COUNT_AT_SQUARE_ROOT_WIDTH.md#claim) retains the depth bound and gives optimal gate counts at fixed accuracy. |
+| Theorem 2 · Joint approximation | [Guarded counting](depth/GUARDED_COUNT.md) and [four-pass conversion](depth/LOG_STAR_FRAMES.md#four-pass) give approximate word lookup, parallel reference preparation and local helper removal. |
+| Exact borrowed return | [Logical clock and total layouts](depth/EXACT_WORK_TRANSFER.md) preserve arbitrary borrowed inputs exactly at fixed precision. |
+| Earlier one-helper bound | [Query transfer](depth/QUERY_DEPTH_FRAME_TRANSFER.md) uses the full range of output lengths and width allocations. [Clifford resynthesis](depth/CLIFFORD_COUNT_AT_SQUARE_ROOT_WIDTH.md#claim) retains the depth bound and gives optimal gate counts at fixed accuracy. |
 | Theorem 1 · Arbitrary pure states | Choose the [phase-dressed frame](../docs/HOPF_INTERFACE.md#6-phase-dressed-complex-magnitude-frame) with the desired first column. This restriction retains the joint approximation guarantee. The [construction with exact work return](depth/CLIFFORD_COUNT_AT_SQUARE_ROOT_WIDTH.md#arbitrary-pure-state-preparation-at-fixed-accuracy) uses initialized ancillas and gives no new depth bound. |
 
 ## Supporting results and research history

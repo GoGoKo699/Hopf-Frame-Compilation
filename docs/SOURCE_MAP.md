@@ -11,7 +11,14 @@ The [paper](../manuscript/README.md) uses three main results. The
 | 1. Arbitrary states | [First-column reduction](../REVIEW.md#3-from-state-preparation-to-hopf-frames) and [count lower bounds](../manuscript/PUBLICATION_SCOPE.md#proof-of-the-main-results) | The Hopf chart supplies the amplitudes. [Gosset, Kothari and Wu, Theorem 4.1](https://arxiv.org/pdf/2411.04790v3) bounds the T-count even after discarding work. |
 | 3. Exact lookup | [Relative labels](../research/depth/RELATIVE_CLOCK_EXTRACTION.md), [signed clocks](../research/depth/SIGNED_CLOCK_ALIGNMENT.md) and [recursive shifts](../research/depth/SHIFTED_KEY_ROUTING.md) | The [bilinear allocation](../research/depth/PARALLEL_BILINEAR_WORD_QUERY.md) converts indicators into word queries. The Boolean theorem takes one output bit. |
 
-The [joint-return corollary](JOINT_RETURN_FRAMES.md) uses the local
+The [guarded count](../research/depth/GUARDED_COUNT.md) uses the
+relative clock primitives. [Four passes](../research/depth/LOG_STAR_FRAMES.md#four-pass)
+and the local early-stage transfer give the joint bound. The
+[exact-work proof](../research/depth/EXACT_WORK_TRANSFER.md) uses the
+[companion rotation alphabet](https://github.com/GoGoKo699/Borrowed-Qubit-State-Preparation/blob/4c28a155471e461e75ba60279fbda2743103633a/paper/11-rotations.md)
+and a logical clock. See the [comparison](reference/SOURCE_CATALOGUE.md#guarded-counting).
+
+The [earlier joint-return corollary](JOINT_RETURN_FRAMES.md) uses the local
 fixed-precision transfer and exact lookup. Its real-layer cancellation
 originated in the [live update construction](https://github.com/GoGoKo699/Hopf-Coherent-Updates/blob/46e02e31d6e2a8970e8a7c52e50b2d0d59bbec3c/science/gates.md#real-traversals-without-initialized-helpers).
 The proof here also handles arbitrary leaf phases.
