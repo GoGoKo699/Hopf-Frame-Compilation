@@ -13,7 +13,9 @@ To verify the construction, follow the dependencies below. The
 | 1. Read relative clocks | [Extraction](../research/depth/RELATIVE_CLOCK_EXTRACTION.md) and [windows](../research/depth/RELATIVE_CLOCK_WINDOWS.md) recover a relative label. [Ternary routing](../research/depth/TERNARY_KEY_ROUTING.md) removes initialized work. [Signed clocks](../research/depth/SIGNED_CLOCK_ALIGNMENT.md) test equality with unknown initial labels. |
 | 2. Reduce depth | [Shifted keys](../research/depth/SHIFTED_KEY_ROUTING.md#4-the-decreasing-recursion) reduce the address at each recursive call. [Normalization](../research/depth/SHIFTED_KEY_ROUTING.md#5-final-normalization) and [shared-layer fusion](../research/depth/POLYNOMIAL_OVERHEAD_INDICATOR_FUSION.md#fixed-singly-exponential-source-costs-suffice) give a complete indicator. |
 | 3. Read a word | The [bilinear allocation](../research/depth/PARALLEL_BILINEAR_WORD_QUERY.md#4-an-allocation-at-every-sufficient-dirty-width) supplies [exact word queries](../research/depth/SIGNED_CLOCK_ALIGNMENT.md#5-normalization-and-fixed-accuracy-frames). One output bit gives [Theorem 3](../manuscript/PUBLICATION_SCOPE.md#theorem-3). |
-| 4. Compile every column | [R98](../research/depth/QUERY_DEPTH_FRAME_TRANSFER.md#1-a-precise-query-hypothesis-and-conditional-theorem) uses several output lengths and widths. It charges [paired permutations](../research/depth/PAIRED_PERMUTATION_ROUTING.md), the terminal circuit and literal phases. [Clifford resynthesis](../research/depth/CLIFFORD_COUNT_AT_SQUARE_ROOT_WIDTH.md#claim) completes [Theorem 2](../manuscript/PUBLICATION_SCOPE.md#theorem-2) without adding T layers. |
+| 4a. Joint approximation | [Guarded counts](../research/depth/GUARDED_COUNT.md), [four passes and local transfer](../research/depth/LOG_STAR_FRAMES.md) give the fastest fixed-precision bound. The exact indicator in step 2 supplies a fallback. |
+| 4b. Exact work return | [Total layouts and a logical clock](../research/depth/EXACT_WORK_TRANSFER.md) require exact word queries on every input. |
+| Earlier frame transfer | [R98](../research/depth/QUERY_DEPTH_FRAME_TRANSFER.md#1-a-precise-query-hypothesis-and-conditional-theorem) uses several output lengths and widths. It charges [paired permutations](../research/depth/PAIRED_PERMUTATION_ROUTING.md), the terminal circuit and literal phases. [Clifford resynthesis](../research/depth/CLIFFORD_COUNT_AT_SQUARE_ROOT_WIDTH.md#claim) applies to all versions of [Theorem 2](../manuscript/PUBLICATION_SCOPE.md#theorem-2) without adding T layers. |
 | 5. Select the first column | Choose [magnitudes and leaf phases](HOPF_INTERFACE.md#6-phase-dressed-complex-magnitude-frame) and restrict to the [state column](HOPF_INTERFACE.md#state-column) for [Theorem 1](../manuscript/PUBLICATION_SCOPE.md#theorem-1). |
 | 6. Check optimality | The [frame](FAULT_TOLERANT_COMPILER.md#10-matching-lower-bounds-and-their-lineage) and [state](../manuscript/PUBLICATION_SCOPE.md#proof-of-the-main-results) count lower bounds have different proofs. The [seven-layer lower bound](OPEN_PROBLEM.md#constant-depth-frontier) concerns complete frames. |
 
@@ -21,7 +23,7 @@ To verify the construction, follow the dependencies below. The
 
 The [common error contract](../manuscript/PUBLICATION_SCOPE.md#the-common-error-contract)
 covers all columns, literal phases, leakage and entangled borrowed inputs.
-The [fixed-precision corollary](JOINT_RETURN_FRAMES.md) removes the clean helper
+The [earlier fixed-precision corollary](JOINT_RETURN_FRAMES.md) removes the clean helper
 with joint return error. [Exact borrowed return](ZERO_CLEAN_FRAMES.md) has a
 separate phase threshold and depth guarantee. The [state construction with
 exact initialized return](../research/depth/CLIFFORD_COUNT_AT_SQUARE_ROOT_WIDTH.md#arbitrary-pure-state-preparation-at-fixed-accuracy)

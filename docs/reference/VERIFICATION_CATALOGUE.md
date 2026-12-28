@@ -12,6 +12,10 @@ not prove universal statements or asymptotic optimality.
 
 ## Prescribed tables and complete-frame depth
 
+- [Guarded count and four-pass checks](../../tests/test_guarded_count.py) exercise a suspended mask, observer validation, signed powers and the two-basis error on finite Walsh matrices. The 256 outside calls belong to one non-base guarded count. The 384 shorter indicators belong to a full three-block reduction.
+- [Exact Gram identities](../../scripts/certificates/indicator_transfer/verify_four_pass.py) follow by bivariate interpolation with rational arithmetic. This covers every principal angle and compares the four- and six-pass words.
+- [Work-return checks](../../tests/test_exact_work_transfer.py) include a leaking flag, malformed selectors and a phase error invisible in basis probabilities. The [full-space factorization](../../research/depth/EXACT_WORK_TRANSFER.md) and [depth recurrence](../../research/depth/LOG_STAR_FRAMES.md) require the analytic proofs.
+
 | Analytic result | Finite fixtures |
 | --- | --- |
 | [Complete frames with joint return error](../JOINT_RETURN_FRAMES.md) | [Operator checks](../../tests/test_joint_return_frames.py) cover full clock cycles, arbitrary completions, leakage, borrowed digit controls and phase wraparound. |

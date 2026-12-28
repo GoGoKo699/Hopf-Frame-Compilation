@@ -10,9 +10,12 @@ and [proof walkthrough](REVIEW.md).
 
 ## Current checkpoint
 
-The signed-clock proof settles sublogarithmic T-depth. Whether constant
-depth suffices remains open separately for complete frames and states.
-No further research target is assumed.
+At fixed accuracy the [four-pass construction](research/depth/LOG_STAR_FRAMES.md)
+gives $`2^{O(1+\log^* n)}`$ T-depth with joint return error. With
+[exact borrowed return](research/depth/EXACT_WORK_TRANSFER.md) the
+square-root-width upper bound is $`2^{O(\sqrt{\log\log(n+4)})}`$.
+Combining the two guarantees is open. Constant depth remains open
+separately for complete frames and for states.
 
 <a id="current-depth-frontier"></a>
 
@@ -38,6 +41,15 @@ for precise hypotheses. Three distinctions matter when resuming work.
 <a id="next-task--find-a-jointly-accessible-family-of-translates"></a>
 
 ## Proof and audit order
+
+For the fastest joint bound check the [guarded count](research/depth/GUARDED_COUNT.md#outside-visits)
+first. The 256 visits are to its outside XOR. Separately check the
+[four-pass error](research/depth/LOG_STAR_FRAMES.md#four-pass), 384 shorter
+indicator visits per reduction, local helper removal and the terminal ledger.
+For exact return check [every physical selector](research/depth/EXACT_WORK_TRANSFER.md)
+and the fully logical clock, including flag-one inputs.
+
+Both proofs use parts of the earlier exact query route.
 
 1. [Relative extraction](research/depth/RELATIVE_CLOCK_EXTRACTION.md) uses a short probe list. Check that the success event tests the ratio and that the symmetrized success probability is dyadic. One coherent amplification step is then exact.
 2. [Relative windows](research/depth/RELATIVE_CLOCK_WINDOWS.md) correct the **entire** residual numerator phase. Check that the extracted digits occupy retired wires and the small initialized bank is reused.

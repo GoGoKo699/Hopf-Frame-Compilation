@@ -4,12 +4,12 @@
 
 The paper asks how few sequential T layers suffice for a complete
 prescribed frame at optimal gate counts. [Theorem 2](../manuscript/PUBLICATION_SCOPE.md#theorem-2)
-uses the word version of the exact lookup in Theorem 3. Restricting
+uses [guarded counting](../research/depth/GUARDED_COUNT.md) for its fastest joint bound. Restricting
 the frame to its first column yields Theorem 1.
 
 [Gosset, Kothari and Wu](https://arxiv.org/pdf/2411.04790v3) give the
 optimal T-count for arbitrary states. Their Theorem 4.1 supplies the
-T-count lower bound used here. Our depth construction combines
+T-count lower bound used here. The earlier exact-query route combines
 [signed-clock queries](../research/depth/SIGNED_CLOCK_ALIGNMENT.md),
 [recursive routing](../research/depth/SHIFTED_KEY_ROUTING.md) and
 [frame synthesis](../research/depth/QUERY_DEPTH_FRAME_TRANSFER.md).
@@ -18,6 +18,16 @@ preserves the depth bound and brings the total count to optimal order.
 Applying the same rewrite to the earlier state-preparation circuit
 separately answers its authors' simultaneous-count question with exact
 ancilla reset. The two constructions have different workspace guarantees.
+
+[Høyer and Špalek](https://arxiv.org/abs/quant-ph/0208043) give
+log-star depth for exact-weight tests with unbounded fan-out.
+[Takahashi and Tani](https://arxiv.org/abs/1608.07020) use uninitialized
+work alongside logarithmically many initialized auxiliaries for symmetric
+functions. The [four-pass transfer](../research/depth/LOG_STAR_FRAMES.md)
+addresses a different combination of requirements. The entire prescribed
+operator is approximated with no clean ancillas, native T layers and
+simultaneous count bounds. [Exact work return](../research/depth/EXACT_WORK_TRANSFER.md)
+uses a separate depth estimate.
 
 The sections below trace the ingredients and supporting Results A–D.
 No priority claim follows from a bounded literature search. The
